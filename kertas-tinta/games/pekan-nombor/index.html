@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ms-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ed">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Baling dadu, jawab soalan matematik dan bina tiga mercu tanda dalam Pekan Nombor.">
+  <title>Pekan Nombor — Permainan Matematik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gaya.css">
+  <script src="soalan.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Pekan <strong>Nombor</strong></span></div>
+      <div class="bar-actions">
+        <button type="button" class="top-button help-button" id="help" aria-label="Cara main"><span aria-hidden="true">ⓘ</span><span class="help-text">Cara main</span></button>
+        <button type="button" class="top-button icon-button" id="sound" aria-label="Bunyi" aria-pressed="false"></button>
+        <button type="button" class="top-button icon-button" id="settings" aria-label="Tetapan">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> PERMAINAN PAPAN MATEMATIK</p>
+        <h1>Pekan <em>Nombor</em><span>.</span></h1>
+        <p>Baling dadu, jawab soalan dan bina pekan impian anda.</p>
+      </div>
+      <div class="level" id="level"></div>
+    </div>
+
+    <div class="game">
+      <section class="board-wrap" aria-label="Papan permainan">
+        <div class="board" id="board">
+          <div class="district" id="district">
+            <img src="assets/pekan.jpg" alt="" fetchpriority="high">
+            <div class="map-label"><span aria-hidden="true">✦</span> PEKAN TEPI SUNGAI</div>
+            <div class="token" id="token" aria-hidden="true">★</div>
+            <section id="challenge" class="challenge" aria-labelledby="question" hidden>
+              <p class="eyebrow" id="challenge-label">CABARAN MATEMATIK</p>
+              <h2 id="question" tabindex="-1"></h2>
+              <div id="answers" class="answers"></div>
+              <div id="feedback" class="feedback" role="status"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Kawalan dan kemajuan permainan">
+        <div class="stats">
+          <section class="stat"><span class="stat-icon gold" aria-hidden="true">◈</span><div><span>Syiling</span><strong id="coins">120</strong></div></section>
+          <section class="stat"><span class="stat-icon lilac" aria-hidden="true">✦</span><div><span>Siri betul</span><strong id="streak">0</strong></div></section>
+        </div>
+
+        <section class="turn">
+          <div class="turn-top">
+            <span><i aria-hidden="true"></i> GILIRAN ANDA</span>
+            <div id="dice" class="dice" role="img" aria-label="Dadu"></div>
+          </div>
+          <p class="turn-title" id="turn-title">Sedia untuk bermula?</p>
+          <p class="turn-description" id="turn-status" role="status">Baling dadu untuk bergerak di papan.</p>
+          <button type="button" id="roll" class="roll"><span aria-hidden="true">⚄</span> <span id="roll-label">Baling dadu</span><span class="roll-arrow" aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="landmarks">
+          <div class="section-title">
+            <h2>Mercu tanda</h2>
+            <span id="progress-count">0 / 3</span>
+          </div>
+          <progress id="progress" value="0" max="3" aria-label="Mercu tanda siap dibina"></progress>
+          <p>Bina ketiga-tiganya untuk menang.</p>
+          <div id="buildings"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="foot">
+      <div class="legend" aria-label="Petunjuk papan">
+        <span><i class="green"></i> Daerah</span><span><i class="purple"></i> Cabaran</span><span><i class="yellow"></i> Bonus</span>
+      </div>
+      <span>Kemajuan disimpan pada peranti ini.</span>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Tutup">×</button></form>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
