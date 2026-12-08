@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="description" content="Bantu Rumi menyalakan tiga pulau langit. Lompat, kumpulkan kristal dan pecahkan enam tantangan matematika.">
+<title>Kepulauan Angka · Petualangan 3D</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="Kembali ke galeri Game Preview"><span class="mark" aria-hidden="true">✦</span><span>KEPULAUAN<span> ANGKA</span></span></a>
+  <button id="sound" class="sound" aria-pressed="true" type="button"><span aria-hidden="true">♫</span> <span id="sound-label">Suara aktif</span></button>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="Arena Kepulauan Angka">
+    <canvas id="scene" aria-label="Dunia permainan tiga dimensi" tabindex="-1"></canvas>
+    <div id="intro" class="intro">
+      <div class="intro-copy">
+        <span class="eyebrow"><i>✦</i> PETUALANGAN MATEMATIKA 3D</span>
+        <h1>Kepulauan<br><em>Angka!</em></h1>
+        <p>Ikut Rumi melompati pulau langit. Pecahkan teka-teki angka untuk menyalakan jembatan dan mencapai mercusuar.</p>
+        <button id="start" class="primary" type="button" disabled><span aria-hidden="true">▶</span> Mulai petualangan</button>
+        <button id="continue" class="secondary" type="button" hidden>Lanjut dari titik simpan</button>
+        <p id="loading" role="status"></p>
+      </div>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <div class="zone"><span class="hud-label" id="chapter">PULAU 1 / 3</span><strong id="zone-name">Kebun Awan</strong></div>
+      <div class="hud-right">
+        <div class="stat" title="Kristal"><span class="gem" aria-hidden="true">◆</span> <span id="gems">0</span><span class="sr-only"> kristal</span></div>
+        <div class="stat" title="Gerbang terbuka"><span class="key-icon" aria-hidden="true">✦</span> <span id="gates">0 / 6</span><span class="sr-only"> gerbang</span></div>
+        <button id="pause" type="button" title="Jeda" aria-label="Jeda">Ⅱ</button>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div class="touch" id="touch" hidden aria-label="Kontrol sentuh">
+      <div class="dpad">
+        <button type="button" data-key="ArrowUp" aria-label="Maju ke belakang layar">▲</button>
+        <button type="button" data-key="ArrowLeft" aria-label="Kiri">◀</button>
+        <button type="button" data-key="ArrowDown" aria-label="Maju ke depan layar">▼</button>
+        <button type="button" data-key="ArrowRight" aria-label="Kanan">▶</button>
+      </div>
+      <button type="button" class="jump" data-key="Space" aria-label="Lompat">↑ <span>Lompat</span></button>
+    </div>
+    <dialog id="quiz" aria-labelledby="quiz-title">
+      <div class="dialog-icon" aria-hidden="true">✦</div>
+      <p class="dialog-tag" id="quiz-step"></p>
+      <h2 id="quiz-title">Gerbang angka</h2>
+      <p class="quiz-prompt" id="quiz-prompt"></p>
+      <div class="equation" id="equation"></div>
+      <form id="answer-form">
+        <label class="sr-only" for="answer">Jawaban angka</label>
+        <input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="?" required>
+        <button class="primary" type="submit" id="check">Cek jawaban</button>
+      </form>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <button type="button" class="hint-button" id="hint" aria-expanded="false" aria-controls="hint-panel">Lihat petunjuk</button>
+      <div id="hint-panel" hidden><p id="hint-text"></p><div id="hint-model" aria-hidden="true"></div></div>
+    </dialog>
+    <dialog id="break" aria-labelledby="break-title">
+      <div class="dialog-icon" aria-hidden="true">✦</div>
+      <h2 id="break-title"></h2><p id="break-message"></p>
+      <button id="break-action" type="button" class="primary"></button>
+      <button id="menu" type="button" class="secondary">Kembali ke menu</button>
+    </dialog>
+  </section>
+  <section class="journey" aria-label="Rute petualangan">
+    <div class="route-heading"><span>RUTE PETUALANGAN</span><strong>Tiga pulau langit</strong></div>
+    <ol>
+      <li aria-current="step"><span class="route-icon leaf" aria-hidden="true">✿</span><div><strong>Kebun Awan</strong><small>Tambah &amp; kurang</small></div></li>
+      <li><span class="route-icon crystal" aria-hidden="true">◆</span><div><strong>Lembah Prisma</strong><small>Kali &amp; bagi</small></div></li>
+      <li><span class="route-icon sun" aria-hidden="true">☀</span><div><strong>Mercusuar Senja</strong><small>Cerita angka</small></div></li>
+    </ol>
+  </section>
+  <footer><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau tombol panah untuk bergerak</span><span><kbd>Spasi</kbd> untuk lompat</span><span><kbd>Esc</kbd> untuk jeda</span></footer>
+</main>
+</body>
+</html>
