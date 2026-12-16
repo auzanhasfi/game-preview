@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengembaraan Sejarah Brunei</title>
+<meta name="description" content="Game platformer Sejarah: Clawd memegang Kanta Masa dan mengembara dari Kampong Ayer (1368) ke Kota Batu 1521, telaga minyak Seria 1929, hingga Brunei merdeka pada 1984.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroPrev" width="600" height="400" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">Sejarah · Brunei Darussalam · pengembaraan platformer</span>
+        <h1 id="ttl">Pengembaraan <span>Sejarah Brunei</span></h1>
+        <p>Clawd menjumpai peta lama dan sebuah Kanta Masa. Halakan kanta ke Kampong Ayer, lalu mengembara dari tahun 1368 hingga Brunei merdeka: berjalan, melompat, dan menjawab teka-teki sejarah.</p>
+      </div>
+    </div>
+    <ol class="chapters" aria-label="Empat bab pengembaraan">
+      <li><b>1368</b>Bab 1 · Kampong Ayer</li>
+      <li><b>1521</b>Bab 2 · Kota Batu</li>
+      <li><b>1929</b>Bab 3 · Telaga Minyak Seria</li>
+      <li><b>1984</b>Bab 4 · Brunei Merdeka</li>
+    </ol>
+    <div class="levels" role="group" aria-label="Pilih tahap">
+      <button type="button" class="lv" data-d="mudah"><b>Pengembara Cilik</b><small>Tahun 4–6 · Sultan pertama, Kampong Ayer, Seria, 1984</small><span class="best" id="b-mudah"></span></button>
+      <button type="button" class="lv" data-d="sedang"><b>Pengembara Hebat</b><small>Campuran asas & tarikh penting</small><span class="best" id="b-sedang"></span></button>
+      <button type="button" class="lv" data-d="sulit"><b>Ahli Sejarah Muda</b><small>Tahun 7–9 · Sultan Sharif Ali, Perang Kastila, Residen 1906, MIB</small><span class="best" id="b-sulit"></span></button>
+    </div>
+    <div class="menu-foot">
+      <p class="note">4 bab, 8 teka-teki, kumpul khazanah sejarah!</p>
+    </div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud" aria-live="off">
+        <span id="hCh">Bab 1/4</span>
+        <span class="hearts" id="hH" aria-label="Nyawa"></span>
+        <span id="hI">Khazanah 0</span>
+        <span id="hS">Markah 0</span>
+      </div>
+      <div class="eq" id="eq" aria-label="Garis masa">
+        <span data-k="0"><small>1368</small>Kesultanan</span><em>→</em><span data-k="1"><small>1521</small>Kegemilangan</span><em>→</em><span data-k="2"><small>1929</small>Minyak</span><em>→</em><span data-k="3"><small>1984</small>Merdeka</span><em>→</em><span data-k="4"><small>kini</small>Kita</span>
+      </div>
+      <div id="qbar" role="status" aria-live="polite"><p id="qText" class="goal">Jom mengembara!</p><div id="qOpts"></div></div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="960" height="540" role="img" aria-label="Arena pengembaraan sejarah Brunei"></canvas>
+        <div class="say" id="say" hidden><b>Clawd</b><p id="sayT"></p><span class="next">ketik untuk teruskan ▸</span></div>
+        <div class="ccard" id="ccard" hidden role="dialog" aria-labelledby="cTitle">
+          <span class="tag" id="cTag">Bab 1 daripada 4</span>
+          <span class="yr" id="cYear">Sekitar 1368</span>
+          <h2 id="cTitle">Kampong Ayer</h2>
+          <p id="cFact"></p>
+          <p class="goal" id="cGoal"></p>
+          <button type="button" class="primary" id="cGo">Mula meneroka ▸</button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="pad" id="pad">
+        <button type="button" id="bL" aria-label="Kiri">◀</button>
+        <button type="button" id="bR" aria-label="Kanan">▶</button>
+        <button type="button" id="bJ" class="jump" aria-label="Lompat">LOMPAT</button>
+      </div>
+      <div class="tools">
+        <span class="muted">Papan kekunci: <kbd>←</kbd> <kbd>→</kbd> jalan, <kbd>Space</kbd> lompat, <kbd>Enter</kbd> teruskan</span>
+        <span><button type="button" id="bSnd">Bunyi: hidup</button> <button type="button" id="bQuit">Keluar</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="eh">
+    <span class="tag" id="eTag">Tamat</span>
+    <h2 id="eh">Pengembaraan tamat!</h2>
+    <div class="stars" id="eStars" aria-label="Bintang"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Markah</span></div>
+      <div><b id="eOk">0</b><span>Betul kali pertama</span></div>
+      <div><b id="eItems">0</b><span>Khazanah dikumpul</span></div>
+    </div>
+    <div class="recap">
+      <b>Garis masa yang Clawd terokai:</b>
+      <span>1368 · Awang Alak Betatar menjadi Sultan Muhammad Shah, sultan Brunei yang pertama.</span>
+      <span>1521 · Pigafetta mencatat kemakmuran Brunei; Sepanyol diusir dalam Perang Kastila 1578.</span>
+      <span>1929 · Minyak ditemui di Seria; Perlembagaan dimasyhurkan pada 29 September 1959.</span>
+      <span>1 Januari 1984 · Brunei Darussalam merdeka sepenuhnya.</span>
+    </div>
+    <p class="muted" id="eBest"></p>
+    <div class="row">
+      <button type="button" class="primary" id="bAgain">Main lagi</button>
+      <button type="button" id="bRetry" hidden>Cuba lagi bab ini</button>
+      <button type="button" id="bMenu">Tukar tahap</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/game.js"></script>
+</body></html>
