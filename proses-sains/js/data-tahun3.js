@@ -1,0 +1,98 @@
+/* TAHUN 3 — DSKP Sains KSSR (Semakan 2017), standard 1.1.1 hingga 1.1.6.
+   Setiap soalan: q = soalan, a = pilihan (jawapan BETUL sentiasa yang PERTAMA; game mengacaknya sendiri),
+   why = penerangan selepas betul, fig = jadual/carta kecil (pilihan). Boleh tambah soalan sesuka hati. */
+var TAHUN3 = {
+  id: 't3', nama: 'Tahun 3', gate: 2,
+  bab: [
+    { kod: '1.1.1', title: 'Memerhati', dunia: 'Taman Deria', key: 0, itemShort: 'deria',
+      maksud: 'Kumpul maklumat dengan lima deria (lihat, dengar, hidu, sentuh, rasa) dan alat jika perlu.',
+      contoh: 'Ais krim mencair: kita NAMPAK ia menjadi cair dan RASA ia sejuk.',
+      kunci: 'Pemerhatian = apa yang dikesan oleh deria, bukan tekaan.',
+      dskp: 'Menggunakan semua deria yang terlibat dan alat jika perlu untuk membuat pemerhatian secara kualitatif bagi menerangkan fenomena atau perubahan yang berlaku.',
+      goal: 'Kumpul lambang deria dan buka 2 gerbang batang bunga.',
+      itemMsg: 'Satu deria dijumpai! Kita ada lima deria untuk memerhati.', done: 'Halaman Memerhati sudah berwarna semula!',
+      soal: [
+        { q: 'Mei Ling melihat ais krim mencair. Deria yang digunakan ialah…', a: ['penglihatan', 'pendengaran', 'rasa'], why: 'Mata ialah organ deria penglihatan.' },
+        { q: 'Alat untuk memerhati semut dengan lebih jelas ialah…', a: ['kanta pembesar', 'pembaris', 'termometer'], why: 'Kanta pembesar menjadikan objek kecil kelihatan lebih besar.' },
+        { q: 'Yang manakah satu PEMERHATIAN?', a: ['Daun itu hijau', 'Daun itu akan gugur', 'Daun itu dahaga'], why: 'Warna hijau dapat dilihat dengan mata. Yang lain ialah ramalan atau tekaan.' },
+        { q: 'Deria untuk mengesan bau bunga ialah deria…', a: ['hidu', 'sentuhan', 'pendengaran'], why: 'Hidung ialah organ deria hidu.' },
+        { q: 'Guli dimasukkan ke dalam air. Pemerhatian yang betul ialah guli…', a: ['tenggelam', 'larut', 'mencair'], why: 'Kita nampak guli berada di dasar bekas. Itulah pemerhatian.' },
+        { q: 'Kertas litmus biru menjadi merah dalam jus lemon. Perubahan yang diperhatikan ialah…', a: ['warna', 'saiz', 'bunyi'], why: 'Warna litmus berubah kerana jus lemon berasid.' } ] },
+
+    { kod: '1.1.2', title: 'Mengelas', dunia: 'Muzium Rama-rama', key: 2, itemShort: 'spesimen',
+      maksud: 'Asingkan dan kumpulkan benda mengikut ciri yang sama atau berbeza.',
+      contoh: 'Lembu dan arnab makan tumbuhan sahaja, jadi kedua-duanya herbivor.',
+      kunci: 'Cari ciri sepunya (ciri yang sama), kemudian kumpulkan.',
+      dskp: 'Mengasing dan mengumpul objek atau fenomena berdasarkan ciri sepunya dan berbeza serta menyatakan ciri sepunya yang digunakan.',
+      goal: 'Kutip spesimen rama-rama dan buka 2 almari muzium.',
+      itemMsg: 'Spesimen! Rama-rama ini dikelaskan mengikut warna sayap.', done: 'Halaman Mengelas sudah tersusun semula!',
+      soal: [
+        { q: 'Lembu, kambing dan arnab dikelaskan sebagai…', a: ['herbivor', 'karnivor', 'omnivor'], why: 'Ketiga-tiganya makan tumbuhan sahaja.' },
+        { q: 'Harimau dan singa dikumpulkan bersama kerana kedua-duanya…', a: ['makan haiwan', 'makan rumput', 'boleh terbang'], why: 'Karnivor ialah haiwan yang makan haiwan lain sahaja.' },
+        { q: 'Ayam makan jagung dan juga cacing. Ayam ialah haiwan…', a: ['omnivor', 'herbivor', 'karnivor'], why: 'Omnivor makan tumbuhan dan haiwan.' },
+        { q: 'Nasi, roti dan mi dikumpulkan dalam kelas makanan…', a: ['karbohidrat', 'protein', 'vitamin'], why: 'Ciri sepunya: semuanya membekalkan tenaga, iaitu karbohidrat.' },
+        { q: 'Jus lemon dan cuka dikelaskan sebagai bahan…', a: ['berasid', 'beralkali', 'neutral'], why: 'Kedua-duanya masam dan menukar litmus biru kepada merah.' },
+        { q: 'Guli, paku besi dan gabus dimasukkan ke dalam air. Yang berbeza kumpulan ialah…', a: ['gabus', 'guli', 'paku besi'], why: 'Gabus timbul. Guli dan paku besi tenggelam.' },
+        { q: 'Mengelas bermaksud mengumpulkan objek berdasarkan…', a: ['ciri sepunya', 'harga', 'nama pemilik'], why: 'Ciri sepunya ialah ciri yang sama antara objek.' } ] },
+
+    { kod: '1.1.3', title: 'Mengukur', sub: 'dan menggunakan nombor', dunia: 'Kota Alat Ukur', key: -3, itemShort: 'pemberat',
+      maksud: 'Cari nilai sesuatu dengan alat, unit piawai dan cara yang betul.',
+      contoh: 'Isi padu air diukur dengan silinder penyukat dalam unit mililiter (ml).',
+      kunci: 'Pilih alat yang betul, baca pada aras mata, tulis unitnya.',
+      dskp: 'Mengukur menggunakan alat dan unit piawai yang sesuai dengan teknik yang betul serta merekod dalam jadual.',
+      goal: 'Kumpul pemberat dan buka 2 termometer gergasi.',
+      itemMsg: 'Pemberat! Jisim diukur dalam gram (g) dan kilogram (kg).', done: 'Halaman Mengukur sudah tepat semula!',
+      soal: [
+        { q: 'Alat yang sesuai untuk mengukur isi padu air ialah…', a: ['silinder penyukat', 'pembaris', 'jam randik'], why: 'Silinder penyukat mempunyai senggatan dalam ml.' },
+        { q: 'Alat untuk mengukur masa larian 100 meter ialah…', a: ['jam randik', 'penimbang', 'termometer'], why: 'Jam randik mengukur masa dalam saat dan minit.' },
+        { q: 'Semasa membaca silinder penyukat, mata mesti separas dengan…', a: ['takat meniskus', 'mulut silinder', 'tapak silinder'], why: 'Baca pada bahagian bawah lengkung air (meniskus) supaya tepat.' },
+        { q: 'Sekeping kad meliputi 6 petak berukuran 1 cm × 1 cm. Luasnya ialah…', a: ['6 cm²', '6 cm', '6 ml'], why: 'Setiap petak 1 cm². Enam petak = 6 cm².' },
+        { q: 'Kotak diisi penuh dengan 8 kubus berukuran 1 cm × 1 cm × 1 cm. Isi padunya ialah…', a: ['8 cm³', '8 cm²', '8 cm'], why: 'Setiap kubus 1 cm³. Lapan kubus = 8 cm³.' },
+        { q: 'Unit yang sesuai untuk panjang sebatang pensel ialah…', a: ['cm', 'ml', 'kg'], why: 'Panjang pensel diukur dengan pembaris dalam sentimeter (cm).' } ] },
+
+    { kod: '1.1.4', title: 'Membuat inferens', cip: 'Inferens', dunia: 'Tasik Timbul Tenggelam', key: 5, itemShort: 'petunjuk',
+      maksud: 'Beri penerangan awal yang munasabah tentang apa yang kita perhatikan.',
+      contoh: 'Gabus timbul (pemerhatian). Gabus kurang tumpat daripada air (inferens).',
+      kunci: 'Inferens menjawab "mengapa?" berdasarkan pemerhatian.',
+      dskp: 'Memilih penerangan yang paling munasabah bagi satu pemerhatian menggunakan maklumat yang diperolehi.',
+      goal: 'Kumpul petunjuk dan buka 2 tirai rumpai air.',
+      itemMsg: 'Petunjuk! Inferens yang baik bermula dengan petunjuk.', done: 'Halaman Membuat inferens sudah jernih semula!',
+      soal: [
+        { q: 'Gabus timbul di atas air. Inferensnya, gabus … daripada air.', a: ['kurang tumpat', 'lebih tumpat', 'lebih sejuk'], why: 'Objek yang kurang tumpat daripada air akan timbul.' },
+        { q: 'Batu tenggelam di dalam air. Inferensnya, batu … daripada air.', a: ['lebih tumpat', 'kurang tumpat', 'lebih lembut'], why: 'Objek yang lebih tumpat daripada air akan tenggelam.' },
+        { q: 'Seekor haiwan mempunyai gigi taring yang panjang dan tajam. Inferensnya, haiwan itu…', a: ['makan daging', 'makan rumput sahaja', 'tidak makan'], why: 'Taring yang tajam digunakan untuk mengoyak daging.' },
+        { q: 'Telur tenggelam dalam air paip tetapi timbul dalam air garam. Inferensnya, air garam…', a: ['lebih tumpat', 'kurang tumpat', 'lebih panas'], why: 'Garam yang larut menjadikan air lebih tumpat, jadi telur timbul.' },
+        { q: 'Inferens dibuat berdasarkan…', a: ['pemerhatian', 'tekaan rawak', 'undian kawan'], why: 'Inferens mesti ada bukti daripada pemerhatian.' },
+        { q: 'Kertas litmus merah menjadi biru dalam air sabun. Inferensnya, air sabun…', a: ['beralkali', 'berasid', 'neutral'], why: 'Bahan beralkali menukar litmus merah kepada biru.' } ] },
+
+    { kod: '1.1.5', title: 'Meramal', dunia: 'Langit Sistem Suria', key: -5, itemShort: 'bintang',
+      maksud: 'Buat jangkaan tentang perkara yang akan berlaku.',
+      contoh: 'Air makin lama dipanaskan, makin tinggi suhunya. Jadi kita ramal suhunya naik lagi.',
+      kunci: 'Ramalan datang daripada pemerhatian, pengalaman lalu, data atau pola.',
+      dskp: 'Menjelaskan jangkaan tentang satu peristiwa/fenomena berdasarkan pemerhatian, pengalaman lalu, data atau pola.',
+      goal: 'Tangkap bintang dan buka 2 gerbang meteor.',
+      itemMsg: 'Bintang! Pola bintang membantu orang dahulu meramal musim.', done: 'Halaman Meramal sudah bersinar semula!',
+      soal: [
+        { q: 'Air dipanaskan. Ramalkan suhu pada minit ke-3.', a: ['60 °C', '40 °C', '30 °C'], why: 'Polanya naik 10 °C setiap minit: 30, 40, 50, kemudian 60.', fig: { jadual: [['Minit', '0', '1', '2', '3'], ['Suhu (°C)', '30', '40', '50', '?']] } },
+        { q: 'Neptun ialah planet paling jauh dari Matahari. Ramalkan suhunya.', a: ['sangat sejuk', 'sangat panas', 'sama seperti Bumi'], why: 'Makin jauh dari Matahari, makin kurang haba yang diterima.' },
+        { q: 'Planet yang lebih jauh dari Matahari beredar dalam masa yang…', a: ['lebih lama', 'lebih singkat', 'sama sahaja'], why: 'Orbitnya lebih panjang, jadi masa peredarannya lebih lama.' },
+        { q: 'Ramalan yang baik dibuat berdasarkan…', a: ['data dan pola', 'tekaan rawak', 'warna kegemaran'], why: 'Data dan pola menjadikan jangkaan kita munasabah.' },
+        { q: 'Anak pokok bertambah tinggi 2 cm setiap hari. Hari ini 6 cm. Esok tingginya…', a: ['8 cm', '6 cm', '4 cm'], why: '6 cm + 2 cm = 8 cm, mengikut pola.' },
+        { q: 'Telur tenggelam dalam air. Garam ditambah sedikit demi sedikit. Ramalkan telur akan…', a: ['timbul', 'larut', 'membesar'], why: 'Air garam yang semakin tumpat akan menimbulkan telur.' } ] },
+
+    { kod: '1.1.6', title: 'Berkomunikasi', dunia: 'Studio Poster', key: 4, itemShort: 'idea',
+      maksud: 'Rekod maklumat dan kongsikan dalam bentuk yang sesuai dan tersusun.',
+      contoh: 'Lukisan berlabel, jadual, carta palang, carta alir atau poster.',
+      kunci: 'Pilih bentuk yang paling mudah difahami orang lain.',
+      dskp: 'Merekod maklumat atau idea dalam bentuk yang sesuai dan mempersembahkan maklumat atau idea tersebut secara sistematik.',
+      goal: 'Kumpul belon idea dan buka 2 pagar pensel.',
+      itemMsg: 'Belon idea! Idea yang dikongsi membantu semua orang belajar.', done: 'Halaman Berkomunikasi sudah boleh dibaca semula!',
+      soal: [
+        { q: 'Cara terbaik menunjukkan struktur gigi ialah…', a: ['rajah berlabel', 'carta palang', 'jadual waktu'], why: 'Rajah berlabel menunjukkan enamel, dentin, saraf dan gusi dengan jelas.' },
+        { q: 'Mulut → esofagus → perut → usus → dubur. Bentuk persembahan ini ialah…', a: ['carta alir', 'carta palang', 'piramid'], why: 'Carta alir menunjukkan urutan proses, seperti pencernaan.' },
+        { q: 'Berdasarkan carta, buah yang paling digemari ialah…', a: ['mangga', 'epal', 'pisang'], why: 'Palang mangga paling tinggi, iaitu 12 orang murid.', fig: { palang: [['Epal', 7], ['Mangga', 12], ['Pisang', 9]], unit: 'murid' } },
+        { q: 'Untuk membandingkan bilangan haiwan di zoo, bentuk yang sesuai ialah…', a: ['carta palang', 'lagu', 'surat'], why: 'Carta palang memudahkan kita membandingkan bilangan.' },
+        { q: 'Maklumat perlu dipersembahkan secara…', a: ['sistematik', 'rawak', 'rahsia'], why: 'Sistematik bermaksud tersusun, supaya orang lain mudah faham.' },
+        { q: 'Poster hidangan makanan seimbang perlu berpandukan…', a: ['piramid makanan', 'sistem suria', 'kertas litmus'], why: 'Piramid makanan menunjukkan kuantiti yang sesuai bagi setiap kelas makanan.' } ] }
+  ]
+};

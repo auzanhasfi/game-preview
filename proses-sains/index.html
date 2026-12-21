@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengembaraan Proses Sains · Tahun 3 & 4</title>
+<meta name="description" content="Game pengembaraan Sains sekolah rendah: masuk ke dalam buku log saintis dan pulihkan 12 kemahiran proses sains. Selaras DSKP KSSR Semakan 2017 Tahun 3 dan Tahun 4.">
+<meta name="theme-color" content="#efebe2">
+<meta property="og:title" content="Pengembaraan Proses Sains · Tahun 3 & 4"><meta property="og:image" content="https://proses-sains-tahun-3-4.netlify.app/sampul.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroPrev" width="720" height="480" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">Sains · KSSR Semakan 2017 · Tahun 3 dan 4</span>
+        <h1 id="ttl">Pengembaraan <span>Proses Sains</span></h1>
+        <p>Buku log seorang saintis ditutupi tompok dakwat. Clawd mengecil dan masuk ke dalam setiap halaman untuk memulihkan kemahiran proses sains.</p>
+      </div>
+    </div>
+    <div class="levels" role="group" aria-label="Pilih tahun">
+      <button type="button" class="lv" data-d="t3"><canvas id="kT3" width="900" height="250" aria-hidden="true"></canvas><b>Tahun 3</b><small>6 kemahiran asas: memerhati, mengelas, mengukur, membuat inferens, meramal, berkomunikasi</small><span class="best" id="b-t3"></span></button>
+      <button type="button" class="lv" data-d="t4"><canvas id="kT4" width="900" height="250" aria-hidden="true"></canvas><b>Tahun 4</b><small>6 kemahiran baharu: ruang dan masa, tafsir data, definisi operasi, pemboleh ubah, hipotesis, eksperimen</small><span class="best" id="b-t4"></span></button>
+    </div>
+    <div class="menu-foot">
+      <p class="note">Baca nota, jawab soalan, pulihkan buku log!</p>
+      <button type="button" id="bNota">Nota kemahiran dan pilih bab</button>
+    </div>
+  </section>
+
+  <section id="nota" class="card" hidden aria-labelledby="nTtl">
+    <div class="menu-foot"><div><span class="tag">Sains KSSR · 1.1 Kemahiran Proses Sains</span><h2 id="nTtl">Nota kemahiran</h2></div><button type="button" id="nBalik">Kembali</button></div>
+    <div class="tab" role="group" aria-label="Pilih tahun"><button type="button" id="nT3">Tahun 3</button><button type="button" id="nT4">Tahun 4</button></div>
+    <p class="muted" id="nInfo"></p>
+    <div id="nSenarai"></div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud" aria-live="off">
+        <span id="hCh"></span>
+        <span class="hearts" id="hH" aria-label="Nyawa"></span>
+        <span id="hI"></span>
+        <span id="hS">Skor 0</span>
+      </div>
+      <div class="eq" id="eq" aria-label="Kemahiran yang sudah dipulihkan"></div>
+      <div id="qbar" role="status" aria-live="polite">
+        <div id="qFig" hidden></div>
+        <div class="qisi"><span class="tag" id="qTag"></span><p id="qText" class="goal"></p><div id="qOpts"></div></div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="960" height="540" role="img" aria-label="Arena pengembaraan di dalam buku log"></canvas>
+        <div class="say" id="say" hidden><b>Clawd</b><p id="sayT"></p><span class="next">ketik untuk sambung</span></div>
+        <div class="ccard" id="ccard" hidden role="dialog" aria-labelledby="cTitle">
+          <span class="tag" id="cTag"></span>
+          <div><h2 id="cTitle"></h2><p class="muted" id="cSub"></p></div>
+          <dl><dt>Maksud</dt><dd id="cFact"></dd><dt>Contoh</dt><dd id="cEg"></dd><dt>Kunci</dt><dd id="cKey"></dd></dl>
+          <p class="goal" id="cGoal"></p>
+          <button type="button" class="primary" id="cGo">Mula jelajah</button>
+        </div>
+        <div class="toast" id="toast" hidden role="status"></div>
+      </div>
+      <div class="pad" id="pad">
+        <button type="button" id="bL" aria-label="Kiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="bR" aria-label="Kanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" id="bJ" class="jump" aria-label="Lompat">LOMPAT</button>
+      </div>
+      <div class="tools">
+        <span class="muted kb">Papan kekunci: <kbd>←</kbd> <kbd>→</kbd> jalan, <kbd>Space</kbd> lompat. Hantuk blok jawapan dari bawah.</span>
+        <span><button type="button" id="bNotaMain">Nota</button> <button type="button" id="bSnd">Bunyi: hidup</button> <button type="button" id="bQuit">Keluar</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="eh">
+    <span class="tag" id="eTag"></span>
+    <h2 id="eh"></h2>
+    <div class="stars" id="eStars" role="img"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Skor</span></div>
+      <div><b id="eOk">0</b><span>Betul kali pertama</span></div>
+      <div><b id="eItems">0</b><span>Bahan dikumpul</span></div>
+    </div>
+    <div class="recap" id="eRecap"></div>
+    <p class="muted" id="eBest"></p>
+    <div class="row">
+      <button type="button" class="primary" id="bRetry" hidden>Cuba lagi bab ini</button>
+      <button type="button" id="bAgain">Main dari awal</button>
+      <button type="button" id="bNotaTamat">Baca nota</button>
+      <button type="button" id="bMenu">Tukar tahun</button>
+    </div>
+  </section>
+</main>
+<script src="js/tinta.js"></script>
+<script src="js/bunyi.js"></script>
+<script src="js/data-tahun3.js"></script>
+<script src="js/data-tahun4.js"></script>
+<script src="js/objek.js"></script>
+<script src="js/dunia-tahun3.js"></script>
+<script src="js/dunia-tahun4.js"></script>
+<script src="js/cerita.js"></script>
+<script src="js/enjin.js"></script>
+</body></html>

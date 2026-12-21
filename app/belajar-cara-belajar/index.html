@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Cara Belajar</title>
+<meta name="description" content="18 kebiasaan belajar untuk anak usia 5–11 tahun, dijelaskan dalam bahasa Indonesia. Diadaptasi dari Marble Skill Taxonomy (os-taxonomy).">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="preload" href="assets/fonts/Baloo2-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23F7C948' stroke='%23242722' stroke-width='5'/%3E%3Cellipse cx='23' cy='22' rx='7' ry='4' fill='%23fff' opacity='.7' transform='rotate(-35 23 22)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/marble-ui.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="marble-learning">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-peta" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-centang" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></symbol>
+</svg>
+
+<!-- Sampul: satu pertanyaan besar + satu tombol -->
+<section id="sampul" class="layar sampul" aria-labelledby="judul-sampul">
+  <div class="sampul-teks">
+    <h1 id="judul-sampul" class="sampul-judul">Bagaimana caranya jadi <span data-kata="pembelajar">pembelajar</span> yang hebat?</h1>
+    <button id="mulai" class="ml-control ml-control--primary" type="button">
+      <svg aria-hidden="true"><use href="#i-panah"/></svg><span class="ml-button-label">Ayo cari tahu</span>
+    </button>
+  </div>
+  <div class="sampul-gambar" aria-hidden="true"><svg viewBox="0 0 640 600" id="art-sampul"></svg></div>
+</section>
+
+<!-- Jalur: 18 kelereng kebiasaan -->
+<section id="jalur" class="layar jalur" hidden aria-labelledby="judul-jalur">
+  <header class="ml-header"><h1 id="judul-jalur" class="ml-title">Belajar cara belajar</h1></header>
+  <div class="aksi-atas">
+    <button class="ml-control ml-control--quiet tombol-ortu" type="button" data-buka-catatan>
+      <svg aria-hidden="true"><use href="#i-buku"/></svg><span class="ml-button-label">Untuk orang tua</span>
+    </button>
+  </div>
+  <div class="penjelasan penjelasan--jalur">
+    <p class="alis" id="jalur-alis">18 kebiasaan · usia 5–11 tahun</p>
+    <p class="ml-instruction" id="jalur-teks" role="status" aria-live="polite">Ketuk satu kelereng untuk melihat kebiasaannya.</p>
+  </div>
+  <div id="peta" class="peta" role="list" aria-label="Jalur kebiasaan belajar">
+    <svg id="peta-garis" class="peta-garis" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- Satu kebiasaan, dijelaskan bertahap -->
+<section id="topik" class="layar topik" hidden aria-labelledby="judul-topik">
+  <header class="ml-header topik-kepala">
+    <h1 id="judul-topik" class="ml-title"></h1>
+    <ol class="titik" id="titik" aria-label="Langkah"></ol>
+  </header>
+  <div class="aksi-atas">
+    <button class="ml-control ml-control--quiet ml-control--icon-only" type="button" id="ke-jalur" aria-label="Kembali ke jalur">
+      <svg aria-hidden="true"><use href="#i-peta"/></svg>
+    </button>
+  </div>
+  <div class="topik-isi">
+    <div class="topik-kiri">
+      <div class="penjelasan" id="slot">
+        <p class="alis" id="slot-alis"></p>
+        <div id="slot-isi" class="slot-isi" role="status" aria-live="polite"></div>
+      </div>
+      <div class="tombol-bawah">
+        <button class="ml-control" type="button" id="mundur">
+          <svg aria-hidden="true"><use href="#i-kiri"/></svg><span class="ml-button-label">Sebelumnya</span>
+        </button>
+        <button class="ml-control ml-control--primary" type="button" id="maju">
+          <svg aria-hidden="true"><use href="#i-panah"/></svg><span class="ml-button-label" id="maju-label">Lanjut</span>
+        </button>
+      </div>
+    </div>
+    <div class="topik-gambar" aria-hidden="true"><svg viewBox="0 0 480 420" id="art-topik"></svg></div>
+  </div>
+</section>
+
+<!-- Penjelasan kata (satu saja pada satu waktu) -->
+<div id="kamus" class="kamus" role="dialog" aria-modal="false" aria-labelledby="kamus-kata" hidden>
+  <p class="kamus-kata" id="kamus-kata"></p>
+  <p class="kamus-arti" id="kamus-arti"></p>
+  <button class="ml-control ml-control--quiet ml-control--icon-only kamus-tutup" type="button" aria-label="Tutup penjelasan kata">
+    <svg aria-hidden="true"><use href="#i-tutup"/></svg>
+  </button>
+</div>
+
+<!-- Catatan orang tua -->
+<dialog id="catatan" class="catatan" aria-labelledby="catatan-judul">
+  <div class="catatan-isi">
+    <button class="ml-control ml-control--quiet ml-control--icon-only catatan-tutup" type="button" aria-label="Tutup" data-tutup-catatan>
+      <svg aria-hidden="true"><use href="#i-tutup"/></svg>
+    </button>
+    <h2 id="catatan-judul">Untuk orang tua &amp; guru</h2>
+    <p><strong>Belajar cara belajar</strong> (<em>learning to learn</em>, metakognisi) adalah kebiasaan memperhatikan dan mengatur cara kita sendiri belajar: mencoba lagi, menyadari saat bingung, merencanakan, memeriksa, dan merenung. Kebiasaan ini tidak berdiri sendiri. Ia dipakai di matematika, sains, bahasa, sejarah, sampai cara anak mengenali perasaannya.</p>
+    <h3>Cara memakai</h3>
+    <ul>
+      <li>Pilih satu kebiasaan per minggu. Baca bersama anak, lalu ceritakan contohnya dengan kejadian di rumah.</li>
+      <li>Langkah “Tanda sudah bisa” dan “Untuk orang tua” adalah bahan <em>pengamatan</em>, bukan ujian. Centangan hanya tersimpan di peramban ini.</li>
+      <li>Rentang usia adalah perkiraan. Ikuti kesiapan anak, bukan angka.</li>
+      <li>Garis di jalur menunjukkan kebiasaan yang sebaiknya kuat lebih dulu.</li>
+    </ul>
+    <h3>Sumber</h3>
+    <p>Isi diterjemahkan dan diadaptasi dari <a href="https://github.com/withmarbleapp/os-taxonomy" target="_blank" rel="noopener">Marble Skill Taxonomy (os-taxonomy) v1</a> oleh <a href="https://withmarble.com" target="_blank" rel="noopener">Marble</a>: 18 topik mata pelajaran <em>Learning to Learn</em>, prasyaratnya, dan kaitannya dengan mata pelajaran lain.</p>
+    <ul>
+      <li>Nama, deskripsi, tanda, pertanyaan pengamatan, dan alasan prasyarat: terjemahan dari teks Marble.</li>
+      <li><strong>Ditambahkan oleh penyusun versi ini:</strong> cerita contoh di setiap kebiasaan, ilustrasi, dan penjelasan kata. Untuk 8 kebiasaan yang di data aslinya hanya mencantumkan dasar riset, “tanda sudah bisa” disusun dari deskripsi dan pertanyaan pengamatannya; dasar riset tetap ditampilkan.</li>
+      <li>Kebiasaan ini adalah pegangan untuk mengamati dan mengajak bicara anak, bukan alat diagnosis.</li>
+    </ul>
+    <h3>Lisensi</h3>
+    <ul>
+      <li>Teks: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Adaptasi ini dibagikan dengan lisensi yang sama.</li>
+      <li>Struktur data dan relasi topik: <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>, © Marble.</li>
+      <li>Gaya tampilan mengikuti <code>marble-ui.css</code> (CC BY-SA 4.0, Marble).</li>
+      <li>Huruf Baloo 2 © The Baloo 2 Project Authors, <a href="assets/fonts/OFL.txt" target="_blank">SIL Open Font License 1.1</a>.</li>
+    </ul>
+    <p class="catatan-kecil">Versi bahasa Indonesia ini bukan produk resmi Marble.</p>
+    <button class="ml-control" type="button" id="ke-sampul">
+      <svg aria-hidden="true"><use href="#i-ulang"/></svg><span class="ml-button-label">Kembali ke awal</span>
+    </button>
+  </div>
+</dialog>
+
+<script src="assets/data.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

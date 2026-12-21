@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Arena Clawd Pro · Retakan Rune">
+<meta property="og:description" content="MOBA matematika dengan 12 hero, turret tiga jalur, dan soal buatan guru.">
+<meta property="og:image" content="art/retakan-rune.jpg">
+<meta name="theme-color" content="#0a1118">
+<title>Arena Clawd Pro · Retakan Rune</title>
+<meta name="description" content="Mainkan MOBA matematika dengan 12 hero, turret tiga jalur, dan soal buatan guru.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='8' width='24' height='14' fill='%23d8714f' stroke='%232e2620' stroke-width='2'/%3E%3Crect x='10' y='12' width='3' height='5' fill='%232e2620'/%3E%3Crect x='19' y='12' width='3' height='5' fill='%232e2620'/%3E%3Cpath d='M7 22v6M12 22v6M20 22v6M25 22v6' stroke='%232e2620' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/dasar.css">
+<link rel="stylesheet" href="css/ml.css">
+<link rel="stylesheet" href="css/soal-guru.css">
+<link rel="stylesheet" href="css/retakan.css">
+<link rel="preload" as="image" href="art/retakan-rune.jpg">
+</head>
+<body>
+<main>
+  <section id="portal" aria-label="Arena Clawd Pro"></section>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroCv" width="220" height="220" aria-hidden="true"></canvas>
+      <div>
+        <p class="tag" id="mTag"></p>
+        <h1 id="ttl">Arena Clawd <span class="pro">PRO</span></h1>
+        <p id="mIntro"></p>
+        <p class="note" id="mNote"></p>
+      </div>
+    </div>
+    <div class="topbar">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="seg lang" role="group" aria-label="Bahasa"><button data-lang="id" data-uji="lang-id">Indonesia</button><button data-lang="ms" data-uji="lang-ms">Melayu</button></div>
+    </div>
+    <div id="tabMain" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div id="tabBelajar" hidden></div>
+    <div id="tabLatihan" hidden></div>
+    <div id="tabKemajuan" hidden></div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="stage">
+      <canvas id="cv" aria-label="Arena 3 lorong"></canvas>
+      <div class="top-btns">
+        <button id="bPause" data-uji="jeda" aria-label="Jeda"></button>
+        <button id="bMute" aria-label="Bunyi"></button>
+      </div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+</main>
+
+<div class="ml" id="ml" hidden></div>
+
+<div class="sheet" id="sheet" hidden><div class="paper" id="paper" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/soal-guru.js"></script>
+<script src="js/00-ikon.js"></script>
+<script src="js/01-bahasa-data.js"></script>
+<script src="js/rune-hero.js"></script>
+<script src="js/02-mode-peta.js"></script>
+<script src="js/03-soal.js"></script>
+<script src="js/04-bunyi.js"></script>
+<script src="js/05-alat-tinta.js"></script>
+<script src="js/06-watak.js"></script>
+<script src="js/07-lukis-peta.js"></script>
+<script src="js/08-arena.js"></script>
+<script src="js/09-lukisan.js"></script>
+<script src="js/10-hud.js"></script>
+<script src="js/11-input.js"></script>
+<script src="js/12-toko-soal-arena.js"></script>
+<script src="js/13-laporan-jeda.js"></script>
+<script src="js/14-akademi.js"></script>
+<script src="js/15-akun-skin.js"></script>
+<script src="js/16-seni-ml.js"></script>
+<script src="js/17-layar-masuk.js"></script>
+<script src="js/18-lobi.js"></script>
+<script src="js/19-galeri.js"></script>
+<script src="js/20-draft-vs.js"></script>
+<script src="js/21-hasil.js"></script>
+<script src="js/retakan.js"></script>
+<script src="js/99-mulai.js"></script>
+</body>
+</html>

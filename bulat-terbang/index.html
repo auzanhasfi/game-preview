@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Bulat Terbang — Flappy Matematika</title>
+<meta name="description" content="Game terbang 3D: ketuk untuk mengepak, lewati menara angka, dan jawab soal matematika untuk lanjut terbang.">
+<meta name="theme-color" content="#FFD3AE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="dunia" aria-label="Arena terbang Si Bulat"></canvas>
+
+<!-- HUD saat bermain -->
+<div id="hud" class="hud" hidden>
+  <div class="hud-kiri">
+    <div class="nyawa" id="nyawa" aria-label="Nyawa"></div>
+    <div class="pil" id="menuju-gerbang">Gerbang soal 0/5</div>
+  </div>
+  <div class="skor" id="skor" aria-live="polite">0</div>
+  <div class="hud-kanan">
+    <button class="ikon" id="btn-suara" data-uji="suara" aria-label="Suara"></button>
+    <button class="ikon" id="btn-jeda" data-uji="jeda" aria-label="Jeda">❚❚</button>
+  </div>
+</div>
+<div id="petunjuk" class="petunjuk" hidden>Ketuk layar / tekan Spasi untuk terbang</div>
+<div id="lompat" class="lompat-wadah" aria-hidden="true"></div>
+
+<!-- MENU -->
+<section id="layar-menu" class="layar aktif">
+  <div class="kartu menu">
+    <p class="kicker">Flappy Matematika 3D</p>
+    <h1 class="judul">Bulat<br>Terbang</h1>
+    <p class="sub">Kepakkan sayap Si Bulat melewati menara angka. Tiap 5 menara ada <b>Gerbang Soal</b> — jawab benar dulu, baru lanjut terbang!</p>
+    <p class="label">Pilih kelas</p>
+    <div class="kelas" role="radiogroup" aria-label="Pilih kelas">
+      <button class="kls" data-kelas="1" data-uji="kelas1" role="radio"><b>Kelas 1–2</b><span>Tambah &amp; kurang</span><i data-terbaik="1"></i></button>
+      <button class="kls" data-kelas="2" data-uji="kelas2" role="radio"><b>Kelas 3–4</b><span>Kali &amp; bagi</span><i data-terbaik="2"></i></button>
+      <button class="kls" data-kelas="3" data-uji="kelas3" role="radio"><b>Kelas 5–6</b><span>Campuran, %, pecahan</span><i data-terbaik="3"></i></button>
+    </div>
+    <p class="label">Tingkat terbang</p>
+    <div class="kelas dua" role="radiogroup" aria-label="Tingkat terbang">
+      <button class="kls tkt" data-tingkat="mudah" data-uji="mudah" role="radio"><b>Mudah</b><span>Celah lebar, terbang pelan</span></button>
+      <button class="kls tkt" data-tingkat="sulit" data-uji="sulit" role="radio"><b>Sulit</b><span>Celah sempit, lebih cepat</span></button>
+    </div>
+    <button class="btn-utama" id="btn-mula" data-uji="mula">Terbang!</button>
+    <ul class="cara">
+      <li><kbd>Ketuk</kbd> / <kbd>Spasi</kbd> = kepak sayap</li>
+      <li>Nabrak? Jawab soal untuk terbang lagi (nyawa −1)</li>
+      <li>Jawaban salah = nyawa −1. Nyawa habis = selesai</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOAL -->
+<section id="layar-soal" class="layar redup">
+  <div class="kartu soal" role="dialog" aria-modal="true" aria-labelledby="soal-teks">
+    <div class="soal-atas">
+      <div class="maskot" id="maskot-soal"></div>
+      <div>
+        <p class="soal-jenis" id="soal-jenis">Soal pemanasan</p>
+        <p class="soal-ajak" id="soal-ajak">Jawab benar untuk lepas landas!</p>
+      </div>
+    </div>
+    <div class="soal-teks" id="soal-teks">2 + 3 = ?</div>
+    <div class="pilihan" id="pilihan"></div>
+    <div class="umpan" id="umpan" hidden>
+      <p id="umpan-teks"></p>
+      <button class="btn-utama kecil" id="btn-soal-lagi" data-uji="soal-lagi">Soal berikutnya</button>
+    </div>
+    <div class="soal-bawah"><span id="soal-nyawa"></span><span>Tombol 1–4 juga bisa</span></div>
+  </div>
+</section>
+
+<!-- JEDA -->
+<section id="layar-jeda" class="layar redup">
+  <div class="kartu kecil-kartu">
+    <h2 class="judul-kecil">Jeda</h2>
+    <button class="btn-utama" id="btn-lanjut" data-uji="lanjut">Lanjut</button>
+    <button class="btn-dua" id="btn-ke-menu" data-uji="ke-menu">Ke menu</button>
+  </div>
+</section>
+
+<!-- HASIL -->
+<section id="layar-hasil" class="layar redup">
+  <div class="kartu hasil">
+    <div class="maskot besar" id="maskot-hasil"></div>
+    <p class="kicker" id="hasil-kicker">Penerbangan selesai</p>
+    <div class="hasil-skor"><span id="hasil-skor">0</span><small>menara</small></div>
+    <div class="hasil-baris">
+      <div><b id="hasil-terbaik">0</b><span>Terbaik</span></div>
+      <div><b id="hasil-benar">0/0</b><span>Soal benar</span></div>
+    </div>
+    <p class="hasil-pesan" id="hasil-pesan"></p>
+    <button class="btn-utama" id="btn-lagi" data-uji="lagi">Main lagi</button>
+    <button class="btn-dua" id="btn-ganti" data-uji="ganti">Ganti kelas</button>
+  </div>
+</section>
+
+<script src="js/three.min.js"></script>
+<script src="js/soal.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

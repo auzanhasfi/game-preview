@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a16">
+<title>Dunia Clawd · Kepulauan Rune</title>
+<link rel="stylesheet" href="game.css">
+<script defer src="assets/three.js"></script>
+<script defer src="assets/soal.js"></script>
+<script defer src="world.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="lobby">
+  <header class="top">
+    <a class="brand" href="#lobby" aria-label="Dunia Clawd, beranda"><span class="brand-mark" aria-hidden="true">✦</span><span>DUNIA <b>CLAWD</b></span></a>
+    <nav><a href="#islands" class="active">Jelajahi</a><button id="journal">Jurnal rune</button></nav>
+    <div class="top-end"><span class="wallet"><span aria-hidden="true">◆</span> <b id="lobby-coins">0</b></span><button class="icon-button audio" aria-label="Bisukan suara" title="Suara">♫</button></div>
+  </header>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> PETUALANGAN MATEMATIKA 3D</div>
+      <h1 id="title">KEPULAUAN<br><em>RUNE</em></h1>
+      <p>Panen buah ajaib, taklukkan lintasan langit, dan pulihkan tiga rune dengan kekuatan matematika.</p>
+      <button id="start" class="primary"><span aria-hidden="true">▶</span> <span id="start-label">Mulai ekspedisi</span> <span class="arrow" aria-hidden="true">↗</span></button>
+    </div>
+    <div class="hero-caption"><i></i><span><b>Kepulauan Rune</b><small>Plaza Ekspedisi</small></span></div>
+  </section>
+  <section id="islands" class="islands">
+    <div class="section-head"><div><div class="eyebrow">PETA EKSPEDISI</div><h2>Pilih duniamu</h2></div><label for="difficulty">Tingkat soal <select id="difficulty"><option value="mudah">Mudah · Kelas 1–2</option><option value="sedang">Sedang · Kelas 3–4</option><option value="sulit">Sulit · Kelas 5–6</option></select></label></div>
+    <div id="world-cards" class="cards"></div>
+  </section>
+  <footer><span>DUNIA CLAWD</span><span>Petualangan 3D pemain tunggal</span></footer>
+</main>
+<main id="game" hidden>
+  <div id="viewport" aria-label="Dunia permainan 3D"></div>
+  <header class="game-top">
+    <button id="leave" class="glass" aria-label="Kembali ke peta">← <span>Peta</span></button>
+    <div class="world-name"><small>KEPULAUAN RUNE</small><b id="world-title"></b></div>
+    <div class="game-wallet glass"><span>◆</span> <strong id="game-coins">0</strong></div>
+    <button class="glass audio" aria-label="Bisukan suara" title="Suara">♫</button>
+  </header>
+  <aside class="mission glass"><div class="eyebrow">MISI AKTIF</div><b id="mission-title"></b><div class="mission-track"><i id="mission-bar"></i></div><small id="mission-detail"></small></aside>
+  <div class="map glass"><canvas id="minimap" width="152" height="152" aria-label="Peta mini"></canvas><small><span>●</span> Tujuan aktif</small></div>
+  <div id="toast" role="status"></div>
+  <div class="game-bottom"><div class="controls glass"><span><kbd>WASD</kbd> Gerak</span><span><kbd>SPASI</kbd> Lompat</span><span><kbd>E</kbd> Aksi</span><span>Seret kamera</span></div><button id="interact" class="primary" hidden></button><button id="reset" class="glass" title="Kembali ke checkpoint" aria-label="Kembali ke checkpoint">↻</button></div>
+  <div id="stick" aria-label="Joystick"><i></i></div>
+  <button id="jump" class="glass" aria-label="Lompat">↑</button>
+</main>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+</body>
+</html>

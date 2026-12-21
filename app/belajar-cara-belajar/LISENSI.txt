@@ -1,0 +1,14 @@
+Belajar Cara Belajar — versi bahasa Indonesia
+
+Diterjemahkan dan diadaptasi dari Marble Skill Taxonomy (os-taxonomy) v1
+https://github.com/withmarbleapp/os-taxonomy  ·  oleh Marble (https://withmarble.com)
+
+- Teks topik, tanda, pertanyaan pengamatan, alasan prasyarat: CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/). Adaptasi ini juga CC BY-SA 4.0.
+  Perubahan: diterjemahkan ke bahasa Indonesia; ditambah cerita contoh, ilustrasi,
+  penjelasan kata; untuk 8 kebiasaan "tanda sudah bisa" disusun dari deskripsi & pertanyaan.
+- Struktur data & relasi topik: ODbL 1.0, © Marble.
+- assets/marble-ui.css: CC BY-SA 4.0, Marble.
+- assets/fonts/Baloo2-variable.ttf: SIL Open Font License 1.1 (lihat assets/fonts/OFL.txt).
+
+Bukan produk resmi Marble.

@@ -1,0 +1,865 @@
+<title>Haramain Umroh</title>
+<meta name="theme-color" content="#0F4A36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: satu "ponsel" 390×844 di tengah meja pasir; di HP jadi layar penuh. Struktur ikut UI kit Haramain, palet diganti nuansa Tanah Haram. */
+:root{
+  --ink:#10231C;        /* hijau-hitam kiswah: teks & tombol utama */
+  --hijau:#0F5A3F;      /* hijau kubah Nabawi */
+  --hijau-tua:#0B3F2C;
+  --emas:#C9A24D;       /* emas sabuk kiswah */
+  --emas-muda:#F1E3B8;
+  --marun:#9A2F2B;      /* peringatan, kuota menipis */
+  --pasir:#F4EEE2;      /* kertas / latar sekunder */
+  --surface:#FFFFFF;
+  --meja:#E7DFCC;
+  --line:#E5DCCA;
+  --muted:#7C7767;
+  --muted-2:#A39D8B;
+  --btn:#10231C; --btn-fg:#FFFFFF;
+  --on-hijau:#FFFFFF;
+  --shadow:0 24px 60px rgba(16,35,28,.14);
+  --f-body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --f-arab:'Amiri','Traditional Arabic','Geeza Pro',serif;
+  --f-kufi:'Reem Kufi','Amiri',serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#F1EBDD;--hijau:#14694A;--hijau-tua:#0E4A35;--emas:#D4B05E;--emas-muda:#3A321C;--marun:#C2463F;
+  --pasir:#1A2621;--surface:#111B17;--meja:#0A110E;--line:#26352E;--muted:#A49F8E;--muted-2:#7B7768;
+  --btn:#D4B05E;--btn-fg:#10231C;--shadow:0 24px 60px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#F1EBDD;--hijau:#14694A;--hijau-tua:#0E4A35;--emas:#D4B05E;--emas-muda:#3A321C;--marun:#C2463F;
+  --pasir:#1A2621;--surface:#111B17;--meja:#0A110E;--line:#26352E;--muted:#A49F8E;--muted-2:#7B7768;
+  --btn:#D4B05E;--btn-fg:#10231C;--shadow:0 24px 60px rgba(0,0,0,.45);color-scheme:dark}
+
+html,body{height:100%}
+body{margin:0;background:var(--meja);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;font-size:15px}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+
+.desk{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:32px 16px;
+  background-color:var(--meja);background-image:var(--pola-meja)}
+.side{max-width:300px;display:flex;flex-direction:column;gap:14px}
+.side h1{font-size:40px;line-height:1.02;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.side p{margin:0;color:var(--muted);line-height:1.55}
+.side .chips{display:flex;flex-wrap:wrap;gap:8px}
+.side .chips span{padding:8px 14px;border-radius:99px;background:var(--surface);font-size:12px;font-weight:700;border:1px solid var(--line)}
+@media (max-width:860px){.side{display:none}.desk{padding:0}}
+
+.phone{width:390px;height:844px;max-height:calc(100vh - 64px);min-height:640px;border-radius:46px;overflow:hidden;position:relative;
+  background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column}
+@media (max-width:860px){.phone{width:100%;height:100vh;height:100dvh;max-height:none;min-height:0;border-radius:0;box-shadow:none}}
+
+.status{display:flex;justify-content:space-between;align-items:center;padding:16px 30px 4px;font-size:14px;font-weight:700;flex:none;position:relative;z-index:3}
+.status i{display:inline-block;height:9px;border-radius:2px;background:currentColor;margin-left:5px}
+.status .bat{width:22px;height:10px;border:1.5px solid currentColor;background:none;border-radius:3px}
+@media (max-width:860px){.status{display:none}}
+
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.screen::-webkit-scrollbar{display:none}
+.pad{padding:18px 24px 120px}
+.pad.nobar{padding-bottom:40px}
+.enter{animation:masuk .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes masuk{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}*{transition:none!important}}
+
+/* komponen */
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.col{display:flex;flex-direction:column}
+.ibtn{width:44px;height:44px;border-radius:16px;background:var(--pasir);display:flex;align-items:center;justify-content:center;flex:none}
+.ibtn svg{width:20px;height:20px}
+.btn{height:60px;border-radius:999px;background:var(--btn);color:var(--btn-fg);display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;width:100%}
+.btn.emas{background:var(--emas);color:#10231C}
+.btn.ghost{background:var(--pasir);color:var(--ink)}
+.btn:disabled{opacity:.4}
+.h-title{font-size:17px;font-weight:800}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin-top:24px}
+.sec b{font-size:18px;font-weight:800}
+.sec button{font-size:13px;font-weight:700;color:var(--hijau)}
+:root[data-theme="dark"] .sec button{color:var(--emas)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec button{color:var(--emas)}}
+.label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.chip{padding:10px 16px;border-radius:999px;background:var(--pasir);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--btn);color:var(--btn-fg)}
+.chip.gold{background:var(--emas);color:#10231C}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+.chips::-webkit-scrollbar{display:none}
+.tag{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;letter-spacing:.03em;background:var(--surface);white-space:nowrap}
+.tag.h{background:var(--hijau);color:#fff}.tag.e{background:var(--emas);color:#10231C}.tag.m{background:var(--marun);color:#fff}
+.card{border-radius:26px;background:var(--pasir);padding:16px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.arab{font-family:var(--f-arab);direction:rtl;line-height:1.9}
+.num{font-variant-numeric:tabular-nums}
+.field{display:flex;flex-direction:column;gap:8px}
+.field span{font-size:13px;font-weight:700;color:var(--muted)}
+.field input{height:56px;border-radius:20px;background:var(--pasir);border:2px solid transparent;padding:0 18px;font-size:15px;font-weight:700;width:100%}
+.field input:focus{border-color:var(--ink);background:var(--surface);outline:none}
+.toast{position:absolute;left:24px;right:24px;bottom:110px;background:var(--hijau-tua);color:#fff;padding:14px 18px;border-radius:20px;font-size:14px;font-weight:700;z-index:30;display:flex;gap:10px;align-items:center;animation:masuk .25s}
+
+/* pola & ilustrasi */
+.pola{background-color:var(--hijau);background-image:var(--pola-emas);background-size:46px 46px}
+.foto{border-radius:20px;overflow:hidden;position:relative;flex:none}
+.foto svg{display:block;width:100%;height:100%}
+
+/* tab bar ala kit */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:100px;z-index:10;pointer-events:none}
+.tabbar .bar{position:absolute;left:18px;right:18px;bottom:max(22px,env(safe-area-inset-bottom,0px));height:66px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 12px 30px rgba(16,35,28,.12);display:flex;align-items:center;justify-content:space-between;padding:0 22px;pointer-events:auto}
+.tabbar .t{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted-2);width:52px}
+.tabbar .t svg{width:20px;height:20px}
+.tabbar .t.on{color:var(--ink)}
+.tabbar .t.on::after{content:"";width:4px;height:4px;border-radius:9px;background:var(--emas);margin-top:1px}
+.tabbar .fab{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 18px);width:66px;height:66px;border-radius:999px;background:var(--hijau);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(15,90,63,.4);pointer-events:auto;border:4px solid var(--surface)}
+.tabbar .fab svg{width:30px;height:30px}
+
+/* kartu bertumpuk (kit) */
+.stack{position:relative;height:236px;margin-top:14px}
+.stack > button{position:absolute;left:0;right:0;border-radius:26px;padding:18px 20px;text-align:left;display:flex;flex-direction:column;transition:transform .2s}
+.stack > button:hover{transform:translateY(-3px)}
+
+/* tawaf ring */
+.ring{position:relative;width:260px;height:260px;margin:8px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+.step-dots{display:flex;gap:7px}
+.step-dots span{width:7px;height:7px;border-radius:9px;background:rgba(16,35,28,.25);transition:width .25s}
+.step-dots span.on{width:28px;background:#10231C}
+
+details.mns{border-radius:24px;background:var(--pasir);padding:0;overflow:hidden}
+details.mns summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center}
+details.mns summary::-webkit-details-marker{display:none}
+details.mns[open] summary{padding-bottom:8px}
+.doa{margin:0 18px 18px;background:var(--surface);border-radius:20px;padding:16px}
+.doa .arab{font-size:24px;text-align:right}
+.check{width:26px;height:26px;border-radius:99px;border:2px solid var(--muted-2);display:flex;align-items:center;justify-content:center;flex:none}
+.check.on{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.check svg{width:14px;height:14px}
+.opt{border-radius:20px;background:var(--pasir);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:2px solid transparent}
+.opt.on{background:var(--emas-muda);border-color:var(--emas)}
+.opt .dot{width:24px;height:24px;border-radius:99px;border:2px solid var(--muted-2);flex:none;display:flex;align-items:center;justify-content:center}
+.opt.on .dot{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.opt .dot svg{width:12px;height:12px}
+.bottom-cta{position:sticky;bottom:0;padding:14px 24px 26px;background:var(--surface);box-shadow:0 -12px 30px rgba(16,35,28,.07);display:flex;gap:14px;align-items:center;z-index:5}
+</style>
+
+<div class="desk">
+  <div class="side">
+    <div class="row"><div style="width:46px;height:46px;border-radius:16px;background:var(--hijau);display:flex;align-items:center;justify-content:center;color:var(--emas);font:700 22px var(--f-kufi)">ح</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:.22em">HARAMAIN</div></div>
+    <h1>App umroh untuk jemaah Indonesia.</h1>
+    <p>Prototipe hidup dari UI kit Haramain. Coba pesan paket, hitung putaran tawaf, buka doa manasik, dan pantau grup. Semua data contoh.</p>
+    <div class="chips"><span>Paket & pemesanan</span><span>Hitung tawaf & sa'i</span><span>Doa manasik</span><span>Jadwal salat & kiblat</span><span>Grup & muthawif</span></div>
+  </div>
+  <div class="phone" id="phone">
+    <div class="status" id="status"><span class="num" id="jam">9:41</span><span><i style="width:16px"></i><i style="width:12px"></i><i class="bat"></i></span></div>
+    <div class="screen" id="screen"></div>
+    <div class="tabbar" id="tabbar"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ---------- pola geometri (bintang 8) ---------- */
+function star(fill,stroke,bg){
+  const s=`<svg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'>${bg?`<rect width='46' height='46' fill='${bg}'/>`:''}<g fill='${fill}' stroke='${stroke}' stroke-width='1'><rect x='13' y='13' width='20' height='20'/><rect x='13' y='13' width='20' height='20' transform='rotate(45 23 23)'/></g><circle cx='0' cy='0' r='4' fill='none' stroke='${stroke}'/><circle cx='46' cy='0' r='4' fill='none' stroke='${stroke}'/><circle cx='0' cy='46' r='4' fill='none' stroke='${stroke}'/><circle cx='46' cy='46' r='4' fill='none' stroke='${stroke}'/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+}
+document.documentElement.style.setProperty('--pola-emas',star('none','rgba(201,162,77,.35)'));
+document.documentElement.style.setProperty('--pola-meja',star('none','rgba(160,130,60,.14)'));
+
+/* ---------- ikon ---------- */
+const P={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ share:'<path d="M7 17L17 7M9 7h8v8"/>',
+ plane:'<path d="M2 16l20-7-3-2-6 2-6-5-2 1 4 5-5 2-2-1-1 1z"/>',
+ hotel:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M2 21h20M8 8h3M8 12h3M8 16h3"/>',
+ bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 21v-4M17 21v-4"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ sort:'<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ beads:'<circle cx="12" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="6" cy="8" r="2"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+ bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ reset:'<path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.5-5.8L4 10"/>'
+};
+const ic=(n,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const kaabaIcon=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11l11-5 11 5v12l-11 5-11-5z" fill="#10231C"/><path d="M5 11l11 5 11-5" fill="none" stroke="#2a3b33" stroke-width="1"/><path d="M5 14.5l11 5 11-5v2.2l-11 5-11-5z" fill="#C9A24D"/><path d="M16 16v12" stroke="#2a3b33" stroke-width="1"/></svg>`;
+
+/* ---------- ilustrasi: Ka'bah & Nabawi ---------- */
+function sceneKaabah(h=300,label=true){
+  return `<svg viewBox="0 0 340 ${h}" preserveAspectRatio="xMidYMid slice" aria-label="Ilustrasi Ka'bah di Masjidil Haram">
+  <defs><linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3F2C"/><stop offset=".65" stop-color="#1D6B4C"/><stop offset="1" stop-color="#E9C979"/></linearGradient>
+  <radialGradient id="lgGlow" cx=".5" cy=".75" r=".55"><stop offset="0" stop-color="#F6E3A8" stop-opacity=".8"/><stop offset="1" stop-color="#F6E3A8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="340" height="${h}" fill="url(#lgSky)"/>
+  <circle cx="262" cy="${h*.2}" r="16" fill="#F6E3A8"/><circle cx="270" cy="${h*.2-5}" r="15" fill="#0E4632"/>
+  <g fill="#F6E3A8" opacity=".7"><circle cx="40" cy="30" r="1.4"/><circle cx="96" cy="58" r="1"/><circle cx="190" cy="24" r="1.2"/><circle cx="300" cy="80" r="1"/><circle cx="140" cy="90" r="1"/></g>
+  <rect width="340" height="${h}" fill="url(#lgGlow)"/>
+  <g fill="#0A3324">
+   <rect x="22" y="${h*.28}" width="10" height="${h}" /><path d="M20 ${h*.28}h14l-7-22z"/><rect x="19" y="${h*.4}" width="16" height="4"/>
+   <rect x="306" y="${h*.3}" width="10" height="${h}"/><path d="M304 ${h*.3}h14l-7-22z"/><rect x="303" y="${h*.42}" width="16" height="4"/>
+   <rect x="64" y="${h*.42}" width="8" height="${h}"/><path d="M62 ${h*.42}h12l-6-16z"/>
+   <rect x="268" y="${h*.44}" width="8" height="${h}"/><path d="M266 ${h*.44}h12l-6-16z"/>
+   <path d="M0 ${h*.66}h340v${h*.34}H0z"/>
+   ${Array.from({length:11},(_,i)=>`<path d="M${i*32} ${h*.66}v-10a14 14 0 0 1 28 0v10z" fill="#0F3D2B"/>`).join('')}
+  </g>
+  <ellipse cx="170" cy="${h*.86}" rx="150" ry="${h*.1}" fill="#E8DFC9"/>
+  <ellipse cx="170" cy="${h*.86}" rx="150" ry="${h*.1}" fill="none" stroke="#CFC2A3" stroke-dasharray="2 5" stroke-width="2"/>
+  <ellipse cx="170" cy="${h*.86}" rx="112" ry="${h*.07}" fill="none" stroke="#CFC2A3" stroke-dasharray="2 5" stroke-width="2"/>
+  <g transform="translate(170 ${h*.82})">
+   <path d="M-46 -76 L4 -90 L52 -78 L52 4 L4 18 L-46 4 Z" fill="#121513"/>
+   <path d="M4 -90 L4 18" stroke="#232825" stroke-width="1.2"/>
+   <path d="M-46 -76 L4 -62 L52 -78" fill="none" stroke="#2A302C"/>
+   <path d="M-46 -60 L4 -46 L52 -62 L52 -54 L4 -38 L-46 -52 Z" fill="#C9A24D"/>
+   <path d="M-40 -57 L0 -45 M10 -45 L46 -57" stroke="#8A6A23" stroke-width="1" stroke-dasharray="3 2"/>
+   <path d="M18 -10 h10 v22 h-10z" fill="#C9A24D" transform="skewY(-14)"/>
+  </g>
+  ${label?`<text x="170" y="${h*.97}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#6B5E3E">MASJIDIL HARAM · MAKKAH</text>`:''}
+  </svg>`;
+}
+function sceneNabawi(h=120){
+  return `<svg viewBox="0 0 200 ${h}" preserveAspectRatio="xMidYMid slice" aria-label="Ilustrasi Masjid Nabawi">
+  <rect width="200" height="${h}" fill="#F1E3B8"/><circle cx="160" cy="28" r="40" fill="#F7EDCF"/>
+  <rect x="24" y="22" width="9" height="${h}" fill="#E7D6A6"/><path d="M22 22h13l-6.5-18z" fill="#0F5A3F"/>
+  <rect x="168" y="30" width="9" height="${h}" fill="#E7D6A6"/><path d="M166 30h13l-6.5-18z" fill="#0F5A3F"/>
+  <path d="M70 ${h*.62} a30 30 0 0 1 60 0z" fill="#1E7A55"/><rect x="98" y="${h*.62-38}" width="4" height="10" fill="#C9A24D"/>
+  <rect x="0" y="${h*.62}" width="200" height="${h}" fill="#E2CF98"/>
+  ${Array.from({length:9},(_,i)=>`<path d="M${8+i*22} ${h}v-18a8 8 0 0 1 16 0v18z" fill="#CDB67A"/>`).join('')}
+  </svg>`;
+}
+function sceneBosphorus(h=120){
+  return `<svg viewBox="0 0 200 ${h}" preserveAspectRatio="xMidYMid slice" aria-label="Ilustrasi Istanbul">
+  <rect width="200" height="${h}" fill="#E9C979"/><rect y="${h*.7}" width="200" height="${h}" fill="#2D6C78"/>
+  <g fill="#0B3F2C"><path d="M50 ${h*.7} a30 22 0 0 1 60 0z"/><rect x="40" y="${h*.22}" width="5" height="${h*.48}"/><path d="M39 ${h*.22}h7l-3.5-14z"/><rect x="115" y="${h*.22}" width="5" height="${h*.48}"/><path d="M114 ${h*.22}h7l-3.5-14z"/><path d="M68 ${h*.55} a12 9 0 0 1 24 0z"/></g>
+  <path d="M140 ${h*.62}q20-18 60-10" stroke="#0B3F2C" stroke-width="2" fill="none"/></svg>`;
+}
+function sceneRamadhan(h=120){
+  return `<svg viewBox="0 0 200 ${h}" preserveAspectRatio="xMidYMid slice" aria-label="Ilustrasi malam Ramadhan">
+  <rect width="200" height="${h}" fill="#0B3F2C"/><circle cx="150" cy="34" r="20" fill="#F1E3B8"/><circle cx="160" cy="28" r="18" fill="#0B3F2C"/>
+  <g fill="#C9A24D"><path d="M40 0v30"/><rect x="38" y="0" width="1.5" height="34"/><path d="M32 34h15l-3 16h-9z"/><rect x="78" y="0" width="1.5" height="22"/><path d="M71 22h15l-3 16h-9z"/></g>
+  <path d="M0 ${h*.78}h200v${h}H0z" fill="#082C1F"/></svg>`;
+}
+const ART={kaabah:h=>sceneKaabah(h,false),nabawi:sceneNabawi,turki:sceneBosphorus,ramadhan:sceneRamadhan};
+
+/* ---------- data contoh ---------- */
+const rp=n=>'Rp '+(n/1e6).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+' jt';
+const rpFull=n=>'Rp '+n.toLocaleString('id-ID');
+const PAKET=[
+ {id:'reg9',nama:'Umrah Reguler 9 Hari',jenis:'Reguler',hari:9,harga:32500000,rating:4.9,ulasan:218,tgl:'14 Jan 2027',sisa:18,art:'nabawi',tag:['HEMAT','h'],
+  pesawat:'Saudia · transit Jeddah',hotelMd:'Hotel ★★★★ · 300 m dari Nabawi',hotelMk:'Hotel ★★★★ · 900 m dari Masjidil Haram',rute:'Jakarta · Madinah · Makkah',
+  ringkas:'Paket umrah lengkap untuk jemaah pertama kali. Tiga malam di Madinah dekat Raudhah, lima malam di Makkah, ziarah Uhud, Quba, dan Ja\'ranah.'},
+ {id:'turki12',nama:'Umrah Plus Turki 12 Hari',jenis:'Plus Turki',hari:12,harga:48000000,rating:4.8,ulasan:96,tgl:'12 Mar 2027',sisa:11,art:'turki',tag:['POPULER','e'],
+  pesawat:'Turkish Airlines · via Istanbul',hotelMd:'Anwar Al Madinah ★★★★★ · 150 m',hotelMk:'Hotel ★★★★★ · pelataran Masjidil Haram',rute:'Istanbul · Madinah · Makkah',
+  ringkas:'Berangkat dari Jakarta ke Istanbul, lanjut Madinah dan Makkah. Termasuk city tour Bosphorus, Hagia Sophia, Masjid Biru, dan pembimbing ibadah berpengalaman.'},
+ {id:'ramadhan14',nama:'Umrah Ramadhan 14 Hari',jenis:'Ramadhan',hari:14,harga:38900000,rating:5.0,ulasan:41,tgl:'25 Feb 2027',sisa:6,art:'ramadhan',tag:['SISA 6','m'],
+  pesawat:'Garuda Indonesia · direct',hotelMd:'Hotel ★★★★★ · 200 m dari Nabawi',hotelMk:'Hotel ★★★★★ · 400 m dari Masjidil Haram',rute:'Jakarta · Makkah · Madinah',
+  ringkas:'Menghidupkan 10 malam terakhir Ramadhan di Masjidil Haram. Iftar bersama, i\'tikaf, dan salat Idulfitri di Tanah Suci (bila jadwal memungkinkan).'},
+ {id:'vip9',nama:'Umrah VIP Pelataran 9 Hari',jenis:'VIP',hari:9,harga:64500000,rating:4.9,ulasan:57,tgl:'4 Feb 2027',sisa:9,art:'kaabah',tag:['BINTANG 5','h'],
+  pesawat:'Garuda Indonesia · direct, Business',hotelMd:'Hotel ★★★★★ · 50 m dari Nabawi',hotelMk:'Hotel ★★★★★ · menghadap Ka\'bah',rute:'Jakarta · Madinah · Makkah',
+  ringkas:'Kamar menghadap Ka\'bah, kereta cepat Haramain Madinah–Makkah, dan maksimal 25 jemaah per rombongan supaya ibadah lebih tenang.'},
+ {id:'hemat12',nama:'Umrah Akhir Tahun 12 Hari',jenis:'Reguler',hari:12,harga:35900000,rating:4.7,ulasan:132,tgl:'20 Des 2026',sisa:23,art:'nabawi',tag:['LIBURAN','e'],
+  pesawat:'Lion Air · direct Madinah',hotelMd:'Hotel ★★★ · 450 m dari Nabawi',hotelMk:'Hotel ★★★★ · 700 m dari Masjidil Haram',rute:'Surabaya · Madinah · Makkah',
+  ringkas:'Pas untuk libur sekolah. Termasuk ziarah Thaif, Museum Wahyu, dan kebun kurma. Tersedia dari Surabaya dan Jakarta.'},
+ {id:'aqsa12',nama:'Umrah Plus Aqsa 12 Hari',jenis:'Plus Aqsa',hari:12,harga:52000000,rating:4.8,ulasan:38,tgl:'8 Apr 2027',sisa:14,art:'kaabah',tag:['PLUS','h'],
+  pesawat:'Royal Jordanian · via Amman',hotelMd:'Hotel ★★★★ · 250 m dari Nabawi',hotelMk:'Hotel ★★★★★ · 500 m dari Masjidil Haram',rute:'Amman · Al-Quds · Madinah · Makkah',
+  ringkas:'Tiga masjid utama dalam satu perjalanan: Masjidil Aqsa, Masjid Nabawi, dan Masjidil Haram, dengan ziarah Laut Mati dan Petra.'}
+];
+const MUTHAWIF={nama:'Ustadz Ahmad Faiz, Lc.',ket:'Pembimbing ibadah · 42 keberangkatan',wa:'+62 812-3400-1284'};
+
+function itinerary(p){
+  const madinah=p.id==='ramadhan14'?false:true;
+  const days=[
+   {j:'Jakarta → '+(madinah?'Madinah':'Jeddah'),a:[
+     ['08:30','Kumpul di Terminal 3 Soekarno-Hatta','Manasik singkat, pembagian koper & ID card','h'],
+     ['11:15','Take off menuju '+(madinah?'Madinah':'Jeddah'),madinah?p.pesawat:'Niat ihram di atas pesawat saat melintasi miqat Yalamlam','ink'],
+     ['21:00','Check-in hotel',madinah?p.hotelMd:p.hotelMk,'e']]},
+   {j:madinah?'Madinah: Nabawi & Raudhah':'Umrah pertama',a:madinah?[
+     ['04:30','Salat Subuh berjamaah di Masjid Nabawi','Dilanjut ziarah makam Rasulullah ﷺ','h'],
+     ['09:00','Ziarah Raudhah','Jam masuk sesuai tasreh Nusuk yang diurus travel','ink'],
+     ['16:00','Kajian sirah bersama muthawif','Di lobi hotel, setelah Ashar','e']]:[
+     ['01:00','Tawaf umrah 7 putaran','Mulai dari sudut Hajar Aswad','ink'],
+     ['02:30',"Sa'i Shafa–Marwah",'7 lintasan, berakhir di Marwah','h'],
+     ['03:30','Tahallul','Memotong rambut, umrah pertama selesai','e']]},
+   {j:madinah?'Ziarah kota Madinah':'Ziarah kota Makkah',a:madinah?[
+     ['07:00','Masjid Quba','Salat sunnah 2 rakaat','h'],
+     ['08:30','Jabal Uhud & makam syuhada','Kisah perang Uhud','ink'],
+     ['10:30','Kebun kurma & Masjid Qiblatain','Belanja kurma Ajwa','e']]:[
+     ['07:00','Jabal Tsur & Jabal Rahmah','Dari bus, dengan penjelasan muthawif','h'],
+     ['08:30','Arafah, Muzdalifah, Mina','Melihat lokasi wukuf haji','ink'],
+     ['10:30',"Miqat Ja'ranah",'Bagi yang ingin umrah kedua','e']]},
+   {j:madinah?'Madinah → Makkah, umrah':'Ibadah mandiri',a:madinah?[
+     ['09:00','Mandi sunnah & berihram di hotel','Kain ihram untuk laki-laki, pakaian syar\'i untuk perempuan','h'],
+     ['10:30','Miqat Bir Ali (Dzul Hulaifah)','Niat umrah: Labbaik Allahumma \'umratan','ink'],
+     ['17:00','Check-in hotel Makkah',p.hotelMk,'e'],
+     ['21:00','Tawaf, sa\'i, dan tahallul','Dipandu muthawif per kelompok','m']]:[
+     ['04:30','Salat Subuh di Masjidil Haram','Titik kumpul: Gerbang King Fahd (No. 79)','h'],
+     ['10:00','Tawaf sunnah','Bebas, tetap dalam grup kecil','ink']]}
+  ];
+  const rest=[];
+  for(let d=5;d<=p.hari;d++){
+    if(d===p.hari) rest.push({j:'Kepulangan ke Indonesia',a:[['05:00','Tawaf wada\'','Tawaf perpisahan sebelum meninggalkan Makkah','ink'],['13:00','Menuju Bandara Jeddah','Bagasi + 5 liter air zamzam per jemaah','h'],['23:40','Tiba di Indonesia','Alhamdulillah','e']]});
+    else if(p.id==='turki12'&&d<=6) rest.push({j:'Istanbul city tour',a:[['08:00','Hagia Sophia & Masjid Biru','Salat Zuhur di Masjid Sultan Ahmet','h'],['14:00','Cruise Bosphorus','Selat antara Eropa dan Asia','e']]});
+    else rest.push({j:'Ibadah di Masjidil Haram',a:[['04:30','Salat Subuh berjamaah','Lanjut tilawah & zikir pagi','h'],['10:00','Waktu ibadah mandiri','Tawaf sunnah, umrah kedua bersama muthawif (opsional)','ink'],['20:00','Muhasabah grup','Di hotel, bersama pembimbing','e']]});
+  }
+  return days.concat(rest);
+}
+
+const SALAT={
+ Jakarta:{tz:'Asia/Jakarta',zona:'WIB',kiblat:295,arah:'Barat Laut',w:[['Subuh','04:13'],['Terbit','05:29'],['Zuhur','11:41'],['Ashar','14:46'],['Magrib','17:50'],['Isya','18:59']]},
+ Madinah:{tz:'Asia/Riyadh',zona:'AST',kiblat:176,arah:'Selatan',w:[['Subuh','05:04'],['Terbit','06:21'],['Zuhur','12:14'],['Ashar','15:38'],['Magrib','18:05'],['Isya','19:35']]},
+ Makkah:{tz:'Asia/Riyadh',zona:'AST',kiblat:null,arah:'Anda di Tanah Haram',w:[['Subuh','05:01'],['Terbit','06:16'],['Zuhur','12:09'],['Ashar','15:32'],['Magrib','18:00'],['Isya','19:30']]}
+};
+
+const MANASIK=[
+ {t:'Ihram & niat di miqat',s:'Rukun 1',isi:'Mandi sunnah, memakai kain ihram (2 helai tanpa jahitan untuk laki-laki), salat sunnah, lalu berniat saat melewati miqat. Setelah berihram, hindari larangan ihram: wewangian, memotong kuku dan rambut, menutup kepala (laki-laki), menutup wajah dan telapak tangan (perempuan).',
+  ar:'لَبَّيْكَ اللَّهُمَّ عُمْرَةً',lt:"Labbaik Allahumma 'umratan.",ar2:'Aku penuhi panggilan-Mu ya Allah untuk berumrah.'},
+ {t:'Talbiyah',s:'Sepanjang jalan ke Makkah',isi:'Dibaca berulang sejak niat hingga tiba di Masjidil Haram. Laki-laki mengeraskan suara, perempuan cukup terdengar dirinya sendiri.',
+  ar:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',lt:"Labbaik Allahumma labbaik, labbaika laa syariika laka labbaik, innal hamda wan ni'mata laka wal mulk, laa syariika lak.",ar2:'Aku penuhi panggilan-Mu ya Allah. Tiada sekutu bagi-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu.'},
+ {t:'Masuk Masjidil Haram',s:'Kaki kanan dahulu',isi:'Masuk dengan kaki kanan, lalu berdoa. Saat pertama melihat Ka\'bah, perbanyak doa karena termasuk waktu mustajab.',
+  ar:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',lt:'Allahummaftah lii abwaaba rahmatik.',ar2:'Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'},
+ {t:'Tawaf 7 putaran',s:'Rukun 2',isi:'Mulai dari garis sejajar Hajar Aswad, Ka\'bah di sisi kiri. Setiap melewati Hajar Aswad, lambaikan tangan (istilam) sambil bertakbir. Laki-laki disunnahkan idhthiba\' (bahu kanan terbuka) dan raml pada 3 putaran pertama. Gunakan penghitung tawaf supaya tidak lupa hitungan.',
+  ar:'بِسْمِ اللهِ وَاللهُ أَكْبَرُ',lt:'Bismillahi wallahu akbar.',ar2:'Dengan nama Allah, Allah Maha Besar. (Dibaca saat istilam)',
+  ar3:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',lt3:"Rabbanaa aatinaa fid dunyaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar.",a3:'Dibaca antara Rukun Yamani dan Hajar Aswad.'},
+ {t:'Salat di belakang Maqam Ibrahim',s:'Sunnah, 2 rakaat',isi:'Setelah tawaf, salat 2 rakaat di belakang Maqam Ibrahim bila memungkinkan, atau di mana saja di dalam masjid saat padat. Lalu minum air zamzam.',
+  ar:'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',lt:'Wattakhidzuu min maqaami ibraahiima mushallaa.',ar2:'Dan jadikanlah sebagian Maqam Ibrahim tempat salat. (QS. Al-Baqarah: 125)'},
+ {t:"Sa'i Shafa–Marwah",s:'Rukun 3',isi:"Mulai dari bukit Shafa menuju Marwah, dihitung satu lintasan. Tujuh lintasan berakhir di Marwah. Laki-laki berlari kecil di antara dua lampu hijau.",
+  ar:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ',lt:"Innash shafaa wal marwata min sya'aa'irillaah.",ar2:"Sesungguhnya Shafa dan Marwah adalah sebagian dari syiar Allah. (QS. Al-Baqarah: 158)"},
+ {t:'Tahallul',s:'Rukun 4',isi:'Memotong atau mencukur rambut, minimal tiga helai. Laki-laki lebih utama mencukur habis. Perempuan cukup memotong seujung jari. Setelah tahallul, larangan ihram selesai dan umrah sah, insyaAllah.',
+  ar:'اَلْحَمْدُ لِلَّهِ الَّذِي قَضَى عَنَّا نُسُكَنَا',lt:"Alhamdulillahil ladzii qadhaa 'annaa nusukanaa.",ar2:'Segala puji bagi Allah yang telah menyempurnakan ibadah kami.'}
+];
+
+const GRUP=[
+ {n:'Ustadz Ahmad Faiz',r:'Muthawif',s:'Di Gerbang 79',ok:true,lead:true},
+ {n:'Fatimah Zahra (Anda)',r:'Jemaah',s:'Hotel · lantai 12',ok:true},
+ {n:'H. Darmawan',r:'Ketua regu',s:'Pelataran timur',ok:true},
+ {n:'Ibu Siti Aminah',r:'Lansia · kursi roda',s:'Bersama pendamping',ok:true},
+ {n:'Rizky Pratama',r:'Jemaah',s:'Belum update 42 mnt',ok:false},
+ {n:'Nur Halimah',r:'Jemaah',s:'Mas\'a lantai 1',ok:true}
+];
+const DOKUMEN=[['Paspor (min. 6 bulan)','Terverifikasi',true],['Visa umrah','Sedang diproses',null],['Vaksin meningitis & buku kuning','Terverifikasi',true],['Foto 4×6 latar putih','Perlu diunggah',false],['Tasreh Raudhah (Nusuk)','Diurus travel, H-3',null]];
+const PERLENGKAPAN=['Kain ihram 2 set','Mukena & pakaian syar\'i','Sandal jepit + kantong sandal','Obat pribadi & masker','Botol semprot air','Buku doa saku','Power bank & adaptor colokan G','Kartu ID grup & gelang'];
+
+/* ---------- state ---------- */
+const S={tab:'onb',stack:[],onb:0,filter:'Semua',sort:'Termurah',q:'',dayIdx:0,
+  pesan:{jml:1,kamar:'Quad',skema:'Lunas',metode:'BSI'},
+  kota:'Jakarta',tw:{mode:'tawaf',n:0},bawaan:{},toast:null,sos:false};
+try{S.bawaan=JSON.parse(localStorage.getItem('hrm-bawaan')||'{}')}catch(e){}
+try{if(localStorage.getItem('hrm-masuk')==='1')S.tab='home'}catch(e){}
+const KAMAR={Quad:[0,'4 orang per kamar'],Triple:[2500000,'3 orang per kamar'],Double:[5000000,'2 orang per kamar']};
+const BERANGKAT=new Date('2027-03-12T11:15:00+07:00');
+
+const $=s=>document.querySelector(s);
+const screenEl=$('#screen'),barEl=$('#tabbar');
+const cur=()=>S.stack.length?S.stack[S.stack.length-1]:{v:S.tab};
+function go(v,p){S.stack.push({v,p});render(true)}
+function back(){S.stack.pop();render(true)}
+function tab(t){S.tab=t;S.stack=[];render(true)}
+function toast(m){S.toast=m;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;render()},2400)}
+
+/* ---------- waktu ---------- */
+function hijri(d=new Date()){
+  try{return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s?H$/,'')+' H'}catch(e){return ''}
+}
+function nowIn(tz){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=k=>+parts.find(x=>x.type===k).value;return (g('hour')%24)*3600+g('minute')*60+g('second');
+}
+function nextPrayer(kota){
+  const k=SALAT[kota],now=nowIn(k.tz);
+  const list=k.w.filter(x=>x[0]!=='Terbit').map(([n,t])=>{const[h,m]=t.split(':');return{n,t,s:h*3600+m*60}});
+  let nx=list.find(x=>x.s>now),add=0;if(!nx){nx=list[0];add=86400}
+  const left=nx.s+add-now;
+  const hh=String(Math.floor(left/3600)).padStart(2,'0'),mm=String(Math.floor(left%3600/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
+  return{...nx,left:`${hh}:${mm}:${ss}`,short:`${+hh} j ${+mm} m`};
+}
+const sisaHari=()=>Math.max(0,Math.ceil((BERANGKAT-new Date())/864e5));
+
+/* ---------- komponen kecil ---------- */
+const head=(title,right='')=>`<div class="between"><button class="ibtn" data-a="back" aria-label="Kembali">${ic('back')}</button><div class="h-title">${title}</div>${right||'<span style="width:44px"></span>'}</div>`;
+const fotoPaket=(p,w,h)=>`<div class="foto" style="width:${w};height:${h}px">${ART[p.art](h*1.6)}</div>`;
+
+/* ---------- layar ---------- */
+const V={};
+
+V.onb=()=>{
+  const slides=[
+   ['Perjalanan suci, tanpa ribet.','Pilih paket umrah dari travel berizin resmi Kemenag. Harga jelas, jadwal pasti, dibimbing muthawif berbahasa Indonesia.'],
+   ['Manasik di genggaman.','Panduan tiap rukun umrah lengkap dengan doa Arab, latin, dan artinya. Hitung putaran tawaf tanpa takut lupa.'],
+   ['Rombongan selalu terhubung.','Lihat posisi muthawif dan titik kumpul. Satu tombol saat terpisah dari grup di Masjidil Haram.']];
+  const [h,b]=slides[S.onb];
+  return `<div class="col enter" style="min-height:100%;background:var(--emas-muda);padding:22px 26px 30px">
+   <div class="between"><div class="row" style="gap:10px"><div style="width:36px;height:36px;border-radius:12px;background:var(--hijau);display:flex;align-items:center;justify-content:center;color:var(--emas);font:700 17px var(--f-kufi)">ح</div><div style="font-size:14px;font-weight:800;letter-spacing:.2em">HARAMAIN</div></div>
+   <button style="font-size:13px;font-weight:700;opacity:.6" data-a="masuk-skip">Lewati</button></div>
+   <div class="foto" style="margin-top:22px;height:300px;border-radius:32px">${S.onb===0?sceneKaabah(300):S.onb===1?`<div class="pola" style="height:100%;display:flex;align-items:center;justify-content:center;padding:24px"><div class="arab" style="color:#F1E3B8;font-size:34px;text-align:center;line-height:1.7">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div></div>`:sceneNabawi(300)}</div>
+   <div class="arab" style="margin-top:18px;font-size:20px;color:var(--hijau);text-align:left;direction:rtl">${['بِسْمِ اللهِ','رَبِّ يَسِّرْ','تَوَكَّلْتُ عَلَى اللهِ'][S.onb]}</div>
+   <div style="margin-top:2px;font-size:40px;line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance">${h}</div>
+   <div style="margin-top:12px;font-size:16px;line-height:1.5;opacity:.75">${b}</div>
+   <div style="flex:1;min-height:20px"></div>
+   <div class="step-dots" style="margin-bottom:22px">${slides.map((_,i)=>`<span class="${i===S.onb?'on':''}"></span>`).join('')}</div>
+   <div class="row"><button class="btn" style="flex:1;background:#10231C;color:#fff" data-a="onb-next">${S.onb<2?'Lanjut':'Mulai sekarang'}</button>
+   <button style="width:60px;height:60px;border-radius:99px;background:#fff;color:#10231C;display:flex;align-items:center;justify-content:center;flex:none" data-a="onb-next" aria-label="Berikutnya">${ic('arrow')}</button></div>
+  </div>`;
+};
+
+V.login=()=>`<div class="pad nobar col enter" style="min-height:100%">
+  <button class="ibtn" data-a="back-onb" aria-label="Kembali">${ic('back')}</button>
+  <div style="margin-top:26px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em">Assalamu'alaikum</div>
+  <div class="muted" style="margin-top:10px">Masuk untuk melanjutkan pemesanan dan melihat data keberangkatan Anda.</div>
+  <form id="fLogin" class="col" style="gap:14px;margin-top:28px">
+    <label class="field"><span>Email atau No. HP</span><input id="lgEmail" value="fatimah@contoh.id" autocomplete="off"></label>
+    <label class="field"><span>Kata sandi</span><input id="lgPass" type="password" value="demo-umroh" autocomplete="off"></label>
+    <button type="button" style="align-self:flex-end;font-size:13px;font-weight:700;color:var(--hijau)" data-a="toast" data-m="Tautan reset dikirim (simulasi).">Lupa kata sandi?</button>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+  <div class="row" style="margin-top:22px;color:var(--muted-2);font-size:12px;font-weight:600"><span style="flex:1;height:1px;background:var(--line)"></span>atau<span style="flex:1;height:1px;background:var(--line)"></span></div>
+  <button class="btn ghost" style="margin-top:16px" data-a="masuk">Coba sebagai tamu</button>
+  <div style="flex:1;min-height:24px"></div>
+  <div class="muted" style="text-align:center;font-size:13px">Data di prototipe ini contoh. Tidak ada akun sungguhan yang dibuat.</div>
+</div>`;
+
+V.home=()=>{
+  const np=nextPrayer('Jakarta');const f=PAKET.filter(p=>['reg9','turki12','ramadhan14'].includes(p.id));
+  const bg=['var(--hijau)','var(--emas)','var(--marun)'],fg=['#fff','#10231C','#fff'];
+  return `<div class="pad enter">
+  <div class="between">
+    <div><div class="muted" style="font-size:13px;font-weight:600">Assalamu'alaikum</div><div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Fatimah Z.</div></div>
+    <button data-a="tab" data-t="profil" aria-label="Profil" style="width:52px;height:52px;border-radius:18px;background:var(--hijau);background-image:var(--pola-emas);background-size:26px;color:var(--emas);font-weight:800;font-size:18px">FZ</button>
+  </div>
+  <div class="muted mono" style="font-size:11px;margin-top:6px">${hijri()}</div>
+
+  <button data-a="tab" data-t="paket" style="margin-top:16px;height:56px;border-radius:20px;background:var(--pasir);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;width:100%">
+    <span style="font-size:15px;color:var(--muted-2);font-weight:600">Cari paket umrah…</span>
+    <span style="width:42px;height:42px;border-radius:14px;background:var(--hijau);color:var(--emas);display:flex;align-items:center;justify-content:center">${ic('search')}</span>
+  </button>
+
+  <button data-a="tab" data-t="profil" class="pola" style="margin-top:16px;border-radius:26px;padding:18px 20px;color:#fff;width:100%;text-align:left;display:block">
+    <div class="between"><span class="tag e">TERKONFIRMASI</span><span class="mono" style="font-size:11px;opacity:.8">HRM-20488</span></div>
+    <div style="margin-top:12px;font-size:13px;opacity:.85">Keberangkatan Anda</div>
+    <div class="between" style="align-items:flex-end;margin-top:2px">
+      <div><div style="font-size:19px;font-weight:800">Umrah Plus Turki</div><div style="font-size:12px;opacity:.8">12 Mar 2027 · Grup B-03</div></div>
+      <div style="text-align:right"><div class="num" style="font-size:38px;font-weight:800;line-height:1;color:var(--emas)">${sisaHari()}</div><div style="font-size:11px;opacity:.8">hari lagi</div></div>
+    </div>
+  </button>
+
+  <div style="margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    ${[['tawaf',kaabaIcon,'Hitung Tawaf',1],['manasik',ic('book'),'Manasik'],['grup',ic('users'),'Grup Saya'],['kiblat',ic('compass'),'Kiblat']].map(([v,i,l,raw])=>`<button data-a="go" data-v="${v}" class="col" style="align-items:center;gap:8px;font-size:11px;font-weight:700;text-align:center">
+      <span style="width:58px;height:58px;border-radius:20px;background:var(--pasir);display:flex;align-items:center;justify-content:center;color:var(--hijau)">${raw?`<span style="width:30px;height:30px;display:block">${i}</span>`:`<span style="width:24px;height:24px;display:block">${i}</span>`}</span>${l}</button>`).join('')}
+  </div>
+
+  <div class="sec"><b>Paket unggulan</b><button data-a="tab" data-t="paket">Lihat semua</button></div>
+  <div class="stack">
+    ${f.map((p,i)=>`<button data-a="detail" data-id="${p.id}" style="top:${i*52}px;height:${i===2?132:120}px;background:${bg[i]};color:${fg[i]};box-shadow:0 -6px 20px rgba(0,0,0,.08)">
+      <div class="between" style="width:100%"><span style="font-size:15px;font-weight:800">${p.nama}</span><span style="font-size:11px;font-weight:700;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:99px">${i===2?'Sisa '+p.sisa:p.tgl.split(' ').slice(1).join(' ')}</span></div>
+      <div style="margin-top:6px;font-size:12px;opacity:.8">${p.rute}</div>
+      ${i===2?`<div class="between" style="width:100%;margin-top:auto;align-items:flex-end"><div><div style="font-size:11px;opacity:.8">Mulai dari</div><div style="font-size:24px;font-weight:800;letter-spacing:-.02em">${rp(p.harga)}</div></div><span style="height:38px;padding:0 18px;border-radius:999px;background:#10231C;color:#fff;display:flex;align-items:center;font-size:13px;font-weight:700">Detail</span></div>`:''}
+    </button>`).join('')}
+  </div>
+
+  <button data-a="tab" data-t="ibadah" style="margin-top:18px;border-radius:24px;background:var(--btn);color:var(--btn-fg);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left">
+    <div><div style="font-size:12px;font-weight:700;color:var(--emas)">Salat berikutnya</div><div style="font-size:20px;font-weight:800;margin-top:4px">${np.n} · ${np.t}</div></div>
+    <div style="text-align:right"><div style="font-size:11px;opacity:.65">Jakarta</div><div class="num" style="font-size:13px;font-weight:700;margin-top:4px" data-live="np-short">−${np.short}</div></div>
+  </button>
+
+  <div class="sec"><b>Bekal sebelum berangkat</b><button data-a="go" data-v="manasik">Lihat</button></div>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <button data-a="go" data-v="manasik" style="border-radius:22px;background:var(--pasir);padding:12px;text-align:left"><div class="foto" style="height:76px;border-radius:14px">${sceneKaabah(150,false)}</div><div style="margin-top:10px;font-size:12px;font-weight:700;line-height:1.3">Tata cara umrah: 4 rukun & doanya</div></button>
+    <button data-a="go" data-v="bawaan" style="border-radius:22px;background:var(--pasir);padding:12px;text-align:left"><div class="foto" style="height:76px;border-radius:14px">${sceneNabawi(76)}</div><div style="margin-top:10px;font-size:12px;font-weight:700;line-height:1.3">Daftar bawaan jemaah umrah</div></button>
+  </div>
+  </div>`;
+};
+
+V.paket=()=>{
+  const types=['Semua','Reguler','Plus Turki','Ramadhan','VIP','Plus Aqsa'];
+  let list=PAKET.filter(p=>(S.filter==='Semua'||p.jenis===S.filter)&&(!S.q||(p.nama+' '+p.rute+' '+p.jenis).toLowerCase().includes(S.q.toLowerCase())));
+  if(S.sort==='Termurah')list.sort((a,b)=>a.harga-b.harga);
+  if(S.sort==='Rating')list.sort((a,b)=>b.rating-a.rating);
+  if(S.sort==='Terdekat')list.sort((a,b)=>new Date(a.tgl)-new Date(b.tgl));
+  return `<div class="pad enter">
+   <div class="between"><div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Paket umrah</div><span class="tag" style="background:var(--pasir)">Izin PPIU Kemenag</span></div>
+   <label style="margin-top:16px;height:54px;border-radius:18px;background:var(--surface);border:2px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 16px">
+     <span style="width:20px;height:20px;display:block;color:var(--muted)">${ic('search')}</span>
+     <input id="cari" placeholder="Cari: ramadhan, turki, surabaya…" value="${S.q.replace(/"/g,'&quot;')}" style="flex:1;border:0;background:none;font-weight:700;font-size:15px;outline:none;min-width:0">
+   </label>
+   <div class="label" style="margin-top:20px">Jenis perjalanan</div>
+   <div class="chips" style="margin-top:10px">${types.map(t=>`<button class="chip ${S.filter===t?'on':''}" data-a="filter" data-f="${t}">${t}</button>`).join('')}</div>
+   <div class="between" style="margin-top:18px"><div style="font-size:15px;font-weight:800">${list.length} paket</div>
+     <div class="row" style="gap:6px">${['Termurah','Rating','Terdekat'].map(s=>`<button class="chip ${S.sort===s?'gold':''}" style="padding:8px 12px;font-size:12px" data-a="sort" data-s="${s}">${s}</button>`).join('')}</div></div>
+   <div class="col" style="gap:14px;margin-top:14px">
+   ${list.length?list.map((p,i)=>{const dark=i===1;return `<button data-a="detail" data-id="${p.id}" style="border-radius:28px;background:${dark?'var(--hijau-tua)':'var(--pasir)'};color:${dark?'#fff':'inherit'};padding:14px;display:flex;gap:14px;text-align:left;width:100%">
+      ${fotoPaket(p,'104px',124)}
+      <div class="col" style="flex:1;min-width:0">
+        <div class="row" style="gap:6px"><span class="tag ${p.tag[1]}">${p.tag[0]}</span><span class="tag" style="${dark?'background:rgba(255,255,255,.15);color:#fff':''}">${p.hari} HARI</span></div>
+        <div style="margin-top:8px;font-size:15px;font-weight:800;line-height:1.25">${p.nama}</div>
+        <div style="margin-top:4px;font-size:12px;opacity:.65">${p.hotelMk}</div>
+        <div style="flex:1;min-height:8px"></div>
+        <div class="between" style="align-items:flex-end"><div style="font-size:18px;font-weight:800">${rp(p.harga)}</div><div style="font-size:12px;font-weight:700">★ ${p.rating.toLocaleString('id-ID')} <span style="opacity:.55">(${p.ulasan})</span></div></div>
+        <div style="font-size:11px;opacity:.6;margin-top:2px">Berangkat ${p.tgl}</div>
+      </div></button>`}).join(''):`<div class="card" style="text-align:center;padding:28px"><b>Belum ada paket yang cocok.</b><div class="muted" style="margin-top:6px;font-size:13px">Coba kata lain atau pilih jenis "Semua".</div></div>`}
+   </div></div>`;
+};
+
+V.detail=p=>{
+  const fas=[['plane',p.pesawat.split(' · ')[0]],['hotel','Hotel '+(p.harga>40e6?'★5':'★4')],['users','Muthawif Indonesia'],['shield','Visa & asuransi']];
+  return `<div class="enter">
+  <div style="height:320px;position:relative">${p.art==='kaabah'?sceneKaabah(320):`<div style="height:100%">${ART[p.art](320)}</div>`}
+    <div class="between" style="position:absolute;top:14px;left:24px;right:24px">
+      <button class="ibtn" style="background:var(--surface)" data-a="back" aria-label="Kembali">${ic('back')}</button>
+      <div class="row" style="gap:10px"><button class="ibtn" style="background:var(--surface)" data-a="toast" data-m="Disimpan ke favorit" aria-label="Simpan">${ic('heart')}</button><button class="ibtn" style="background:var(--surface)" data-a="toast" data-m="Tautan paket disalin (simulasi)" aria-label="Bagikan">${ic('share')}</button></div>
+    </div></div>
+  <div style="margin-top:-34px;position:relative;background:var(--surface);border-radius:34px 34px 0 0;padding:24px 24px 20px">
+    <div class="row" style="gap:6px"><span class="tag ${p.tag[1]}">${p.tag[0]}</span><span class="tag" style="background:var(--pasir)">${p.hari} HARI</span><span class="tag" style="background:var(--pasir)">★ ${p.rating.toLocaleString('id-ID')}</span></div>
+    <div style="margin-top:12px;font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance">${p.nama}</div>
+    <div class="muted" style="margin-top:8px;font-size:13px">PT Haramain Wisata Mulia · PPIU No. 1284 Tahun 2024</div>
+    <div style="margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center">
+     ${fas.map(([i,l])=>`<div style="background:var(--pasir);border-radius:18px;padding:12px 4px"><div style="width:20px;height:20px;margin:0 auto;color:var(--hijau)">${ic(i)}</div><div style="margin-top:6px;font-size:10px;font-weight:700;line-height:1.25">${l}</div></div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;background:var(--emas-muda)">
+      <div style="width:22px;height:22px;color:var(--hijau);flex:none">${ic('clock')}</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:800">Berangkat ${p.tgl}</div><div style="font-size:12px;opacity:.7">${p.rute}</div></div>
+      <span class="tag ${p.sisa<10?'m':'h'}">SISA ${p.sisa} KURSI</span>
+    </div>
+    <div style="margin-top:20px;font-size:16px;font-weight:800">Ringkasan</div>
+    <div class="muted" style="margin-top:8px;font-size:14px;line-height:1.6">${p.ringkas}</div>
+    <div style="margin-top:20px;font-size:16px;font-weight:800">Hotel</div>
+    <div class="col" style="gap:10px;margin-top:10px">
+      <div class="row card" style="padding:12px"><div class="foto" style="width:56px;height:56px;border-radius:16px">${sceneNabawi(56)}</div><div><div style="font-size:12px;font-weight:800;color:var(--hijau)">MADINAH</div><div style="font-size:14px;font-weight:700">${p.hotelMd}</div></div></div>
+      <div class="row card" style="padding:12px"><div class="foto" style="width:56px;height:56px;border-radius:16px">${sceneKaabah(100,false)}</div><div><div style="font-size:12px;font-weight:800;color:var(--hijau)">MAKKAH</div><div style="font-size:14px;font-weight:700">${p.hotelMk}</div></div></div>
+    </div>
+    <div style="margin-top:20px;font-size:16px;font-weight:800">Sudah termasuk</div>
+    <div class="col" style="gap:8px;margin-top:10px;font-size:14px">
+      ${['Tiket pesawat PP & bagasi 30 kg','Visa umrah, asuransi perjalanan','Makan 3× sehari menu Indonesia','Air zamzam 5 liter','Perlengkapan: koper, kain ihram/mukena, buku doa','Manasik 2× di tanah air'].map(t=>`<div class="row" style="gap:10px"><span class="check on" style="width:22px;height:22px">${ic('check',3)}</span>${t}</div>`).join('')}
+    </div>
+    <button data-a="go" data-v="itin" data-id="${p.id}" class="card between" style="margin-top:18px;width:100%;text-align:left">
+      <div><div style="font-size:14px;font-weight:800">Lihat jadwal ${p.hari} hari</div><div class="muted" style="font-size:12px">Hari per hari, dari Soekarno-Hatta sampai tawaf wada'</div></div>
+      <span style="width:20px;height:20px;display:block">${ic('arrow')}</span></button>
+    <div class="card row" style="margin-top:12px">
+      <div style="width:46px;height:46px;border-radius:16px;background:var(--hijau);color:var(--emas);display:flex;align-items:center;justify-content:center;font-weight:800">AF</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:800">${MUTHAWIF.nama}</div><div class="muted" style="font-size:12px">${MUTHAWIF.ket}</div></div>
+      <button data-a="toast" data-m="WA muthawif: ${MUTHAWIF.wa}" style="width:40px;height:40px;border-radius:14px;background:var(--btn);color:var(--btn-fg);display:flex;align-items:center;justify-content:center" aria-label="Hubungi"><span style="width:18px;height:18px">${ic('phone')}</span></button>
+    </div>
+  </div>
+  <div class="bottom-cta">
+    <div><div class="muted" style="font-size:11px;font-weight:600">Mulai dari</div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">${rp(p.harga)}</div></div>
+    <button class="btn" style="flex:1" data-a="go" data-v="pesan" data-id="${p.id}">Pesan sekarang</button>
+  </div></div>`;
+};
+
+V.itin=p=>{
+  const days=itinerary(p);const d=days[Math.min(S.dayIdx,days.length-1)];
+  return `<div class="pad nobar enter">
+  ${head('Jadwal perjalanan')}
+  <div class="chips" style="margin-top:18px">${days.map((_,i)=>`<button data-a="day" data-i="${i}" style="width:56px;height:64px;border-radius:20px;flex:none;background:${i===S.dayIdx?'var(--btn)':'var(--pasir)'};color:${i===S.dayIdx?'var(--btn-fg)':'inherit'};display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700">Hari<span class="num" style="font-size:19px;font-weight:800">${i+1}</span></button>`).join('')}</div>
+  <div class="pola" style="margin-top:18px;height:120px;border-radius:26px;position:relative;overflow:hidden;color:#fff;padding:16px">
+    <div class="mono" style="font-size:10px;opacity:.8">RUTE</div>
+    <div style="font-size:16px;font-weight:800;margin-top:6px">${p.rute.split(' · ').join(' → ')}</div>
+    <span style="position:absolute;right:14px;bottom:14px;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:14px;font-size:11px;font-weight:700">${p.pesawat}</span>
+  </div>
+  <div style="margin-top:22px;font-size:19px;font-weight:800">Hari ${S.dayIdx+1} · ${d.j}</div>
+  <div class="col" style="margin-top:14px">
+   ${d.a.map(([t,j,k,c],i)=>{const dotc={h:'var(--hijau)',ink:'var(--ink)',e:'var(--emas)',m:'var(--marun)'}[c];const dark=c==='ink';return `<div class="row" style="align-items:stretch;gap:12px">
+     <div class="num" style="width:46px;text-align:right;font-size:12px;font-weight:700;padding-top:15px">${t}</div>
+     <div class="col" style="width:12px;align-items:center;padding-top:17px"><span style="width:12px;height:12px;border-radius:99px;background:${dotc}"></span>${i<d.a.length-1?'<span style="flex:1;width:2px;background:var(--line)"></span>':''}</div>
+     <div style="flex:1;padding-bottom:12px;min-width:0"><div style="border-radius:22px;background:${dark?'var(--hijau-tua)':'var(--pasir)'};color:${dark?'#fff':'inherit'};padding:14px 16px"><div style="font-size:14px;font-weight:800">${j}</div><div style="margin-top:4px;font-size:12px;opacity:.7">${k}</div></div></div>
+   </div>`}).join('')}
+  </div></div>`;
+};
+
+function hitung(p){
+  const s=S.pesan,per=p.harga+KAMAR[s.kamar][0];const sub=per*s.jml;
+  const disc=s.skema==='Lunas'?Math.round(sub*.02):0;const total=sub-disc;
+  const now=s.skema==='DP 30%'?Math.round(total*.3):s.skema==='Cicilan 6×'?Math.round(total/6):total;
+  return{per,sub,disc,total,now};
+}
+V.pesan=p=>{
+  const s=S.pesan,h=hitung(p);
+  return `<div class="enter"><div class="pad nobar" style="padding-bottom:20px">
+  ${head('Data jemaah','<span class="mono muted" style="font-size:12px;width:44px;text-align:right">1/2</span>')}
+  <div class="row" style="margin-top:18px;gap:8px"><span style="flex:1;height:6px;border-radius:99px;background:var(--hijau)"></span><span style="flex:1;height:6px;border-radius:99px;background:var(--line)"></span></div>
+  <div class="card row" style="margin-top:20px;padding:12px">${fotoPaket(p,'64px',64)}<div style="min-width:0"><div style="font-size:14px;font-weight:800">${p.nama}</div><div class="muted" style="font-size:12px">Berangkat ${p.tgl}</div></div></div>
+  <div class="between" style="margin-top:20px"><div><div style="font-size:15px;font-weight:800">Jumlah jemaah</div><div class="muted" style="font-size:12px">Termasuk Anda</div></div>
+    <div class="row" style="gap:6px;background:var(--pasir);border-radius:99px;padding:5px"><button class="ibtn" style="width:38px;height:38px;border-radius:99px;background:var(--surface);font-size:20px;font-weight:700" data-a="jml" data-d="-1" aria-label="Kurangi">−</button><span class="num" style="width:26px;text-align:center;font-weight:800;font-size:17px">${s.jml}</span><button class="ibtn" style="width:38px;height:38px;border-radius:99px;background:var(--surface);font-size:20px;font-weight:700" data-a="jml" data-d="1" aria-label="Tambah">+</button></div></div>
+  <div class="col" style="gap:14px;margin-top:20px">
+    <label class="field"><span>Nama sesuai paspor</span><input id="psNama" value="Fatimah Zahra Nuraini"></label>
+    <div class="row" style="align-items:flex-start"><label class="field" style="flex:1;min-width:0"><span>No. paspor</span><input id="psPaspor" value="C 428 9134" class="mono"></label><label class="field" style="width:118px"><span>Berlaku s/d</span><input id="psExp" value="09/2029"></label></div>
+    <div class="field"><span>Dokumen</span><button data-a="toast" data-m="Pilih file paspor, KTP, foto 4×6 (simulasi)" style="height:88px;border-radius:20px;border:2px dashed var(--muted-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%"><span style="width:22px;height:22px">${ic('doc')}</span><span class="muted" style="font-size:12px;font-weight:700">Paspor, KTP, foto 4×6 · maks 5 MB</span></button></div>
+  </div>
+  <div style="margin-top:22px;font-size:15px;font-weight:800">Tipe kamar</div>
+  <div class="col" style="gap:10px;margin-top:10px">${Object.entries(KAMAR).map(([k,[add,d]])=>`<button class="opt ${s.kamar===k?'on':''}" data-a="kamar" data-k="${k}"><div><div style="font-size:14px;font-weight:800">${k} · ${d}</div><div style="font-size:12px;opacity:.7">${add?'+ '+rp(add)+' / jemaah':'Sudah termasuk harga dasar'}</div></div><span class="dot">${s.kamar===k?ic('check',3):''}</span></button>`).join('')}</div>
+  </div>
+  <div class="bottom-cta"><div><div class="muted" style="font-size:11px;font-weight:600">${s.jml} jemaah · ${s.kamar}</div><div class="num" style="font-size:20px;font-weight:800">${rp(h.sub)}</div></div><button class="btn" style="flex:1" data-a="go" data-v="bayar" data-id="${p.id}">Lanjut bayar</button></div></div>`;
+};
+
+V.bayar=p=>{
+  const s=S.pesan,h=hitung(p);
+  const skema=[['Lunas','Diskon 2%'],['DP 30%',rp(Math.round(h.sub*.3))],['Cicilan 6×',rp(Math.round(h.sub/6))+'/bln']];
+  const met=[['BSI','Transfer Bank Syariah Indonesia','Virtual account otomatis'],['Muamalat','Bank Muamalat','Virtual account'],['QRIS','QRIS','GoPay, OVO, DANA, ShopeePay'],['Tabungan','Tabungan Umrah','Setor bertahap sampai lunas']];
+  return `<div class="enter" style="background:var(--pasir);min-height:100%"><div class="pad nobar" style="padding-bottom:20px">
+  ${head('Pembayaran','<span class="mono muted" style="font-size:12px;width:44px;text-align:right">2/2</span>')}
+  <div class="pola" style="margin-top:18px;border-radius:28px;padding:20px;color:#fff">
+    <div style="font-size:12px;opacity:.8">Total tagihan</div>
+    <div class="num" style="font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px">${rpFull(h.total)}</div>
+    <div class="col" style="gap:6px;margin-top:14px;font-size:13px">
+      <div class="between"><span style="opacity:.8">${p.nama} × ${s.jml}</span><span class="num">${rpFull(p.harga*s.jml)}</span></div>
+      <div class="between"><span style="opacity:.8">Kamar ${s.kamar}</span><span class="num">${rpFull(KAMAR[s.kamar][0]*s.jml)}</span></div>
+      ${h.disc?`<div class="between" style="color:var(--emas)"><span>Diskon lunas 2%</span><span class="num">− ${rpFull(h.disc)}</span></div>`:''}
+    </div>
+  </div>
+  <div class="label" style="margin-top:22px">Skema pembayaran</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${skema.map(([k,d])=>`<button data-a="skema" data-k="${k}" style="border-radius:18px;padding:12px 8px;background:${s.skema===k?'var(--btn)':'var(--surface)'};color:${s.skema===k?'var(--btn-fg)':'inherit'};text-align:center"><div style="font-size:13px;font-weight:800">${k}</div><div class="num" style="font-size:10px;opacity:.75;margin-top:3px">${d}</div></button>`).join('')}</div>
+  <div class="label" style="margin-top:22px">Metode</div>
+  <div class="col" style="gap:10px;margin-top:10px">${met.map(([k,n,d])=>`<button class="opt ${s.metode===k?'on':''}" style="${s.metode===k?'':'background:var(--surface)'}" data-a="metode" data-k="${k}"><div class="row"><span style="width:42px;height:42px;border-radius:14px;background:var(--hijau);color:var(--emas);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">${k.slice(0,4).toUpperCase()}</span><div><div style="font-size:14px;font-weight:800">${n}</div><div style="font-size:12px;opacity:.65">${d}</div></div></div><span class="dot">${s.metode===k?ic('check',3):''}</span></button>`).join('')}</div>
+  <div class="row muted" style="margin-top:16px;font-size:12px;gap:8px;justify-content:center"><span style="width:16px;height:16px;display:block">${ic('shield')}</span>Dana jemaah tersimpan di rekening penampungan travel berizin</div>
+  </div>
+  <div class="bottom-cta"><div><div class="muted" style="font-size:11px;font-weight:600">Bayar sekarang</div><div class="num" style="font-size:20px;font-weight:800">${rp(h.now)}</div></div><button class="btn emas" style="flex:1" data-a="go" data-v="sukses" data-id="${p.id}">Bayar</button></div></div>`;
+};
+
+V.sukses=p=>{
+  const h=hitung(p);const kode='HRM-'+(20488+S.pesan.jml*7);const va='8810 2027 '+String(h.now).slice(0,4)+' 1284';
+  return `<div class="col enter pola" style="min-height:100%;padding:40px 26px 30px;color:#fff">
+   <div style="width:76px;height:76px;border-radius:26px;background:var(--emas);color:#10231C;display:flex;align-items:center;justify-content:center"><span style="width:38px;height:38px">${ic('check',3)}</span></div>
+   <div class="arab" style="font-size:26px;margin-top:20px;color:var(--emas);text-align:left">بَارَكَ اللهُ فِيكُمْ</div>
+   <div style="font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.08">Pesanan tercatat. Tinggal satu langkah.</div>
+   <div style="margin-top:12px;opacity:.85;line-height:1.5">Selesaikan pembayaran ${S.pesan.skema==='Lunas'?'':'pertama '}lewat ${S.pesan.metode} sebelum 24 jam. Ini simulasi, tidak ada tagihan sungguhan.</div>
+   <div style="margin-top:22px;background:var(--surface);color:var(--ink);border-radius:26px;padding:18px" class="col">
+     <div class="between"><span class="muted" style="font-size:12px">Kode booking</span><b class="mono">${kode}</b></div>
+     <div class="between" style="margin-top:10px"><span class="muted" style="font-size:12px">No. virtual account</span><b class="mono">${va}</b></div>
+     <div class="between" style="margin-top:10px"><span class="muted" style="font-size:12px">Jumlah</span><b class="num">${rpFull(h.now)}</b></div>
+     <button class="btn ghost" style="height:48px;margin-top:14px;font-size:14px" data-a="copy" data-c="${va}"><span style="width:18px;height:18px">${ic('copy')}</span>Salin nomor VA</button>
+   </div>
+   <div style="flex:1;min-height:20px"></div>
+   <button class="btn emas" data-a="tab" data-t="home">Kembali ke beranda</button>
+  </div>`;
+};
+
+V.ibadah=()=>{
+  const k=SALAT[S.kota],np=nextPrayer(S.kota);
+  return `<div class="pad enter">
+  <div class="between"><div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Ibadah</div><span class="mono muted" style="font-size:11px">${hijri()}</span></div>
+  <div class="chips" style="margin-top:14px">${Object.keys(SALAT).map(c=>`<button class="chip ${S.kota===c?'on':''}" data-a="kota" data-k="${c}">${c}</button>`).join('')}</div>
+  <div class="pola" style="margin-top:16px;border-radius:30px;padding:22px;color:#fff">
+    <div style="font-size:13px;color:var(--emas);font-weight:700">Menuju ${np.n}</div>
+    <div class="num" style="font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:4px" data-live="np-left">${np.left}</div>
+    <div style="font-size:13px;opacity:.8;margin-top:4px">${np.t} ${k.zona} · ${S.kota}</div>
+  </div>
+  <div class="col" style="gap:8px;margin-top:14px">${k.w.map(([n,t])=>`<div class="between" style="border-radius:18px;padding:14px 18px;background:${n===np.n?'var(--emas-muda)':'var(--pasir)'};${n===np.n?'border:2px solid var(--emas)':''}"><span style="font-weight:700;font-size:14px">${n}</span><span class="num" style="font-weight:800">${t}</span></div>`).join('')}</div>
+  <div class="muted" style="font-size:11px;margin-top:8px">Perkiraan waktu; ikuti azan setempat.</div>
+  <div class="sec"><b>Alat ibadah</b></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+   ${[['tawaf','Hitung tawaf','7 putaran',1],['manasik','Panduan manasik','7 tahap + doa'],['kiblat','Arah kiblat',k.kiblat?k.kiblat+'° '+k.arah:'Lihat Ka\'bah'],['tasbih','Tasbih digital','33 · 33 · 34']].map(([v,t,d,raw])=>`<button data-a="go" data-v="${v}" class="card" style="text-align:left;display:flex;flex-direction:column;gap:14px">
+    <span style="width:44px;height:44px;border-radius:14px;background:var(--surface);color:var(--hijau);display:flex;align-items:center;justify-content:center"><span style="width:${raw?28:22}px;height:${raw?28:22}px;display:block">${raw?kaabaIcon:ic({manasik:'book',kiblat:'compass',tasbih:'beads'}[v])}</span></span>
+    <div><div style="font-size:14px;font-weight:800">${t}</div><div class="muted" style="font-size:12px">${d}</div></div></button>`).join('')}
+  </div></div>`;
+};
+
+V.kiblat=()=>{
+  const k=SALAT[S.kota];const deg=k.kiblat??0;
+  return `<div class="pad nobar enter">${head('Arah kiblat')}
+  <div class="chips" style="margin-top:16px">${Object.keys(SALAT).map(c=>`<button class="chip ${S.kota===c?'on':''}" data-a="kota" data-k="${c}">${c}</button>`).join('')}</div>
+  <div style="margin:28px auto 0;width:280px;height:280px;max-width:100%;border-radius:999px;background:var(--pasir);position:relative;border:10px solid var(--surface);box-shadow:0 0 0 2px var(--line)">
+    ${['U','T','S','B'].map((l,i)=>`<span style="position:absolute;font-weight:800;font-size:13px;color:var(--muted);${['top:10px;left:50%;transform:translateX(-50%)','right:12px;top:50%;transform:translateY(-50%)','bottom:10px;left:50%;transform:translateX(-50%)','left:12px;top:50%;transform:translateY(-50%)'][i]}">${l}</span>`).join('')}
+    <div style="position:absolute;inset:40px;border-radius:99px;background-image:var(--pola-emas);background-size:30px;opacity:.6"></div>
+    ${k.kiblat!=null?`<div style="position:absolute;left:50%;top:50%;width:6px;height:112px;margin-left:-3px;margin-top:-112px;transform-origin:50% 100%;transform:rotate(${deg}deg);border-radius:6px;background:var(--hijau)">
+      <span style="position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(${-deg}deg);width:34px;height:34px;display:block">${kaabaIcon}</span></div>`:`<span style="position:absolute;inset:0;margin:auto;width:90px;height:90px;display:block">${kaabaIcon}</span>`}
+    <span style="position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:99px;background:var(--emas);border:3px solid var(--surface)"></span>
+  </div>
+  <div style="text-align:center;margin-top:22px"><div class="num" style="font-size:34px;font-weight:800">${k.kiblat!=null?deg+'°':'Ka\'bah di depan Anda'}</div><div class="muted">${k.kiblat!=null?k.arah+' dari utara · '+S.kota:'Di Masjidil Haram, menghadaplah langsung ke Ka\'bah'}</div></div>
+  <div class="card" style="margin-top:20px;font-size:13px;line-height:1.5"><b>Cara pakai:</b> letakkan ponsel mendatar, arahkan bagian atas ke utara (pakai kompas ponsel), lalu ikuti jarum hijau.</div>
+  </div>`;
+};
+
+V.tawaf=()=>{
+  const m=S.tw.mode,n=S.tw.n,max=7,done=n>=max;
+  const segs=Array.from({length:7},(_,i)=>{const a=360/7,gap=13,r=110,c=2*Math.PI*r,len=c*(a-gap)/360,off=-c*(i*a)/360;
+    return `<circle cx="130" cy="130" r="${r}" fill="none" stroke="${i<n?(m==='tawaf'?'var(--hijau)':'var(--emas)'):'var(--line)'}" stroke-width="22" stroke-dasharray="${len} ${c}" stroke-dashoffset="${off}" stroke-linecap="round"/>`}).join('');
+  let ket;
+  if(m==='tawaf') ket=done?'Tawaf selesai. Salat 2 rakaat di belakang Maqam Ibrahim, lalu minum zamzam.':n<3?'Putaran '+(n+1)+': laki-laki disunnahkan raml (jalan cepat).':'Putaran '+(n+1)+': berjalan biasa, perbanyak doa dan zikir.';
+  else ket=done?"Sa'i selesai di Marwah. Lanjutkan tahallul.":(n%2===0?'Lintasan '+(n+1)+': Shafa → Marwah':'Lintasan '+(n+1)+': Marwah → Shafa');
+  return `<div class="pad nobar enter">${head(m==='tawaf'?'Hitung tawaf':"Hitung sa'i",`<button class="ibtn" data-a="tw-reset" aria-label="Ulang">${ic('reset')}</button>`)}
+  <div class="row" style="margin-top:16px;background:var(--pasir);border-radius:99px;padding:5px;gap:4px">${[['tawaf','Tawaf'],['sai',"Sa'i"]].map(([k,l])=>`<button data-a="tw-mode" data-k="${k}" style="flex:1;height:44px;border-radius:99px;font-weight:800;font-size:14px;background:${m===k?'var(--surface)':'transparent'};box-shadow:${m===k?'0 2px 8px rgba(0,0,0,.08)':'none'}">${l}</button>`).join('')}</div>
+  <div class="ring"><svg viewBox="0 0 260 260">${segs}</svg>
+    <div class="mid"><div style="width:58px;height:58px">${kaabaIcon}</div><div class="num" style="font-size:46px;font-weight:800;line-height:1;margin-top:6px">${n}<span class="muted" style="font-size:20px">/7</span></div><div class="muted" style="font-size:12px;font-weight:700">${m==='tawaf'?'putaran':'lintasan'}</div></div></div>
+  <div class="card" style="margin-top:16px;text-align:center;font-weight:700;font-size:14px;line-height:1.45;background:${done?'var(--emas-muda)':'var(--pasir)'}">${ket}</div>
+  ${m==='tawaf'&&!done?`<div style="margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 16px">
+    <div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.06em">SAAT SEJAJAR HAJAR ASWAD</div>
+    <div class="arab" style="font-size:24px;text-align:right">بِسْمِ اللهِ وَاللهُ أَكْبَرُ</div><div style="font-size:12px" class="muted">Bismillahi wallahu akbar</div></div>`:''}
+  <button class="btn ${done?'emas':''}" style="margin-top:16px;height:72px;font-size:17px" data-a="${done?'tw-reset':'tw-plus'}">${done?'Mulai lagi':m==='tawaf'?'Putaran '+(n+1)+' selesai':'Lintasan '+(n+1)+' selesai'}</button>
+  ${n>0&&!done?`<button style="display:block;margin:12px auto 0;font-size:13px;font-weight:700" class="muted" data-a="tw-minus">Batalkan hitungan terakhir</button>`:''}
+  </div>`;
+};
+
+V.tasbih=()=>{
+  const n=S.tw.tb||0;const fase=n<33?['سُبْحَانَ اللهِ','Subhanallah',33]:n<66?['اَلْحَمْدُ لِلَّهِ','Alhamdulillah',66]:['اَللهُ أَكْبَرُ','Allahu akbar',100];
+  return `<div class="pad nobar enter">${head('Tasbih digital',`<button class="ibtn" data-a="tb-reset" aria-label="Ulang">${ic('reset')}</button>`)}
+  <button data-a="tb" class="pola" style="margin-top:24px;width:100%;aspect-ratio:1;max-width:100%;border-radius:999px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+    <div class="arab" style="font-size:34px;color:var(--emas)">${fase[0]}</div><div style="opacity:.85">${fase[1]}</div>
+    <div class="num" style="font-size:64px;font-weight:800;line-height:1">${n}</div><div style="font-size:12px;opacity:.7">${n>=100?'Selesai · ketuk untuk ulang':'ketuk lingkaran · target '+fase[2]}</div></button>
+  <div class="muted" style="text-align:center;margin-top:16px;font-size:13px">Zikir setelah salat: 33× tasbih, 33× tahmid, 34× takbir.</div></div>`;
+};
+
+V.manasik=()=>{
+  return `<div class="pad nobar enter">${head('Panduan manasik')}
+  <div class="pola" style="margin-top:18px;border-radius:28px;padding:22px;color:#fff">
+    <div class="arab" style="font-size:28px;color:var(--emas);text-align:right">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+    <div style="font-size:15px;font-weight:800;margin-top:6px">Rukun umrah ada 4: ihram, tawaf, sa'i, tahallul. Dikerjakan berurutan.</div>
+    <div style="font-size:13px;opacity:.8;margin-top:6px">Ketuk tiap tahap untuk membaca doa Arab, latin, dan artinya.</div>
+  </div>
+  <div class="col" style="gap:10px;margin-top:16px">
+  ${MANASIK.map((m,i)=>`<details class="mns" ${i===0?'open':''}><summary><span class="num" style="width:38px;height:38px;border-radius:13px;background:${i===0?'var(--hijau)':'var(--surface)'};color:${i===0?'var(--emas)':'inherit'};display:flex;align-items:center;justify-content:center;font-weight:800;flex:none">${i+1}</span><div style="flex:1"><div style="font-weight:800;font-size:15px">${m.t}</div><div class="muted" style="font-size:12px">${m.s}</div></div></summary>
+    <div style="padding:0 18px 12px;font-size:13px;line-height:1.6" class="muted">${m.isi}</div>
+    <div class="doa"><div class="arab">${m.ar}</div><div style="font-size:13px;font-weight:700;margin-top:6px;font-style:italic">${m.lt}</div><div class="muted" style="font-size:12px;margin-top:4px">${m.ar2}</div>
+    ${m.ar3?`<div style="height:1px;background:var(--line);margin:12px 0"></div><div class="arab">${m.ar3}</div><div style="font-size:13px;font-weight:700;margin-top:6px;font-style:italic">${m.lt3}</div><div class="muted" style="font-size:12px;margin-top:4px">${m.a3}</div>`:''}</div>
+    ${i===3||i===5?`<button class="btn ghost" style="margin:0 18px 18px;width:calc(100% - 36px);height:48px;font-size:14px;background:var(--surface)" data-a="go" data-v="tawaf" data-m="${i===3?'tawaf':'sai'}">Buka penghitung ${i===3?'tawaf':"sa'i"}</button>`:''}
+  </details>`).join('')}
+  </div></div>`;
+};
+
+V.grup=()=>{
+  return `<div class="pad nobar enter">${head('Grup B-03')}
+  <div style="margin-top:18px;height:170px;border-radius:26px;overflow:hidden;position:relative;background:#E8DFC9">
+    <svg viewBox="0 0 340 170" style="width:100%;height:100%" preserveAspectRatio="xMidYMid slice" aria-label="Denah sederhana Masjidil Haram">
+      <rect width="340" height="170" fill="#E8DFC9"/><rect x="40" y="18" width="260" height="134" rx="18" fill="#D9CCAA"/>
+      <ellipse cx="170" cy="85" rx="66" ry="44" fill="#F3ECDB"/><rect x="160" y="74" width="20" height="22" fill="#121513"/><rect x="160" y="80" width="20" height="3" fill="#C9A24D"/>
+      <path d="M300 60h30M300 110h30" stroke="#BFAE84" stroke-width="10"/>
+      <text x="52" y="34" font-family="IBM Plex Mono,monospace" font-size="9" fill="#6B5E3E">MASJIDIL HARAM</text>
+      <g><circle cx="276" cy="128" r="9" fill="#0F5A3F"/><text x="276" y="131" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">79</text></g>
+      <circle cx="226" cy="100" r="6" fill="#C9A24D" stroke="#fff" stroke-width="2"/><circle cx="120" cy="60" r="6" fill="#C9A24D" stroke="#fff" stroke-width="2"/><circle cx="262" cy="118" r="6" fill="#0F5A3F" stroke="#fff" stroke-width="2"/><circle cx="96" cy="128" r="6" fill="#9A2F2B" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <span style="position:absolute;left:12px;bottom:12px;background:var(--surface);padding:8px 12px;border-radius:14px;font-size:11px;font-weight:700">Titik kumpul: Gerbang King Fahd (No. 79)</span>
+  </div>
+  <div class="card row" style="margin-top:14px;background:var(--emas-muda)"><span style="width:22px;height:22px;color:var(--hijau);flex:none">${ic('clock')}</span><div style="font-size:13px"><b>Kumpul berikutnya 21:00 AST</b><div style="opacity:.75">Setelah Isya, untuk tawaf umrah berjamaah.</div></div></div>
+  <div class="sec"><b>Anggota (${GRUP.length} dari 38)</b></div>
+  <div class="col" style="gap:8px;margin-top:10px">${GRUP.map(g=>`<div class="row" style="padding:10px 4px">
+    <span style="width:42px;height:42px;border-radius:14px;background:${g.lead?'var(--hijau)':'var(--pasir)'};color:${g.lead?'var(--emas)':'inherit'};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none">${g.n.replace(/^(H\.|Ibu|Ustadz)\s/,'').split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+    <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800">${g.n}</div><div class="muted" style="font-size:12px">${g.r} · ${g.s}</div></div>
+    <span style="width:10px;height:10px;border-radius:99px;background:${g.ok?'var(--hijau)':'var(--marun)'}" title="${g.ok?'Terhubung':'Belum ada kabar'}"></span></div>`).join('')}</div>
+  ${S.sos?`<div class="card" style="margin-top:16px;background:var(--marun);color:#fff"><b>Sinyal terpisah terkirim ke muthawif (simulasi).</b><div style="font-size:13px;margin-top:6px;opacity:.9">Tetap di tempat yang mudah dikenali, misalnya dekat nomor pintu terdekat. Hubungi muthawif: <span class="mono" style="user-select:all">${MUTHAWIF.wa}</span></div><button class="btn" style="margin-top:12px;height:46px;background:#fff;color:#9A2F2B;font-size:14px" data-a="sos-off">Saya sudah bersama grup</button></div>`
+  :`<button class="btn" style="margin-top:16px;background:var(--marun);color:#fff" data-a="sos"><span style="width:20px;height:20px">${ic('alert')}</span>Saya terpisah dari grup</button>`}
+  </div>`;
+};
+
+V.bawaan=()=>{
+  const n=PERLENGKAPAN.filter(x=>S.bawaan[x]).length;
+  return `<div class="pad nobar enter">${head('Daftar bawaan')}
+  <div class="card" style="margin-top:18px"><div class="between"><b>${n} dari ${PERLENGKAPAN.length} siap</b><span class="num muted">${Math.round(n/PERLENGKAPAN.length*100)}%</span></div>
+  <div style="height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden"><div style="height:100%;width:${n/PERLENGKAPAN.length*100}%;background:var(--hijau);border-radius:99px"></div></div></div>
+  <div class="col" style="gap:4px;margin-top:12px">${PERLENGKAPAN.map(x=>`<button class="row" style="padding:12px 4px;text-align:left;width:100%" data-a="bawa" data-k="${x}"><span class="check ${S.bawaan[x]?'on':''}">${S.bawaan[x]?ic('check',3):''}</span><span style="font-weight:700;${S.bawaan[x]?'text-decoration:line-through;opacity:.55':''}">${x}</span></button>`).join('')}</div>
+  <div class="muted" style="font-size:12px;margin-top:10px">Centang tersimpan di perangkat ini.</div></div>`;
+};
+
+V.profil=()=>{
+  return `<div class="pad enter">
+  <div class="col" style="align-items:center;text-align:center">
+    <div style="width:88px;height:88px;border-radius:30px;background:var(--hijau);background-image:var(--pola-emas);background-size:30px;color:var(--emas);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">FZ</div>
+    <div style="margin-top:12px;font-size:22px;font-weight:800">Fatimah Zahra</div>
+    <div class="muted mono" style="font-size:12px">Jemaah · ID HRM-20488</div>
+  </div>
+  <div class="pola" style="margin-top:18px;border-radius:28px;padding:20px;color:#fff">
+    <div class="between"><span style="font-size:13px;opacity:.85">Keberangkatan Anda</span><span class="tag e">TERKONFIRMASI</span></div>
+    <div style="font-size:19px;font-weight:800;margin-top:8px">Umrah Plus Turki · 12 Mar 2027</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
+      ${[['Sisa hari',sisaHari()],['Terbayar','62%'],['Grup','B-03']].map(([l,v])=>`<div style="background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px"><div style="font-size:11px;opacity:.75">${l}</div><div class="num" style="font-size:20px;font-weight:800;color:var(--emas)">${v}</div></div>`).join('')}
+    </div>
+  </div>
+  <div class="sec"><b>Dokumen</b></div>
+  <div class="col" style="gap:8px;margin-top:10px">${DOKUMEN.map(([n,s,ok])=>`<div class="between card" style="padding:14px 16px"><div class="row" style="gap:10px"><span style="width:20px;height:20px;color:var(--hijau)">${ic('doc')}</span><span style="font-weight:700;font-size:14px">${n}</span></div><span style="font-size:11px;font-weight:800;white-space:nowrap;color:${ok===true?'var(--hijau)':ok===false?'var(--marun)':'var(--muted)'}">${s}</span></div>`).join('')}</div>
+  <div class="col" style="margin-top:18px">
+    ${[['go','bawaan','bag','Daftar bawaan'],['go','grup','users','Grup & muthawif'],['toast','','chat','Bantuan & WhatsApp CS','CS Haramain: +62 811-1284-2024 (Senin–Sabtu, 08–20 WIB)'],['logout','','back','Keluar']].map(([a,v,i,l,m])=>`<button class="between" style="padding:16px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left" data-a="${a}" data-v="${v}" ${m?`data-m="${m}"`:''}><span class="row" style="gap:12px;font-weight:700"><span style="width:20px;height:20px;color:var(--muted)">${ic(i)}</span>${l}</span><span class="muted">›</span></button>`).join('')}
+  </div></div>`;
+};
+
+/* ---------- render ---------- */
+function render(anim){
+  const c=cur();const p=c.p?PAKET.find(x=>x.id===c.p):null;
+  let html;
+  if(S.tab==='onb'&&!S.stack.length) html=V.onb();
+  else if(S.tab==='login'&&!S.stack.length) html=V.login();
+  else html=V[c.v](p);
+  const st=screenEl.scrollTop;
+  screenEl.innerHTML=html+(S.toast?`<div class="toast" role="status"><span style="width:18px;height:18px;color:var(--emas);flex:none">${ic('check',3)}</span>${S.toast}</div>`:'');
+  if(anim)screenEl.scrollTop=0;else screenEl.scrollTop=st;
+  const main=['home','paket','ibadah','profil'].includes(c.v)&&!S.stack.length;
+  barEl.innerHTML=main?`<div class="bar">
+    ${[['home','home','Beranda'],['paket','grid','Paket']].map(([t,i,l])=>`<button class="t ${S.tab===t?'on':''}" data-a="tab" data-t="${t}">${ic(i)}${l}</button>`).join('')}
+    <span style="width:60px"></span>
+    ${[['ibadah','moon','Ibadah'],['profil','user','Profil']].map(([t,i,l])=>`<button class="t ${S.tab===t?'on':''}" data-a="tab" data-t="${t}">${ic(i)}${l}</button>`).join('')}
+  </div><button class="fab" data-a="go" data-v="tawaf" aria-label="Hitung tawaf">${kaabaIcon}</button>`:'';
+  const dark=['onb'].includes(S.tab)&&!S.stack.length;
+  $('#status').style.background=S.tab==='onb'&&!S.stack.length?'var(--emas-muda)':c.v==='sukses'?'var(--hijau)':c.v==='bayar'?'var(--pasir)':'var(--surface)';
+  $('#status').style.color=c.v==='sukses'?'#fff':'var(--ink)';
+  if(dark)$('#status').style.color='#10231C';
+}
+
+screenEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
+  const c=cur();
+  switch(a){
+   case 'onb-next': if(S.onb<2){S.onb++;render(true)}else{S.tab='login';render(true)} break;
+   case 'masuk-skip': S.tab='login';render(true);break;
+   case 'back-onb': S.tab='onb';S.onb=0;render(true);break;
+   case 'masuk': try{localStorage.setItem('hrm-masuk','1')}catch(_){};S.tab='home';S.stack=[];render(true);break;
+   case 'logout': try{localStorage.removeItem('hrm-masuk')}catch(_){};S.tab='onb';S.onb=0;S.stack=[];render(true);break;
+   case 'tab': tab(d.t);break;
+   case 'back': back();break;
+   case 'go': if(d.v==='tawaf'&&d.m){S.tw={mode:d.m,n:0}} if(d.v==='itin')S.dayIdx=0; go(d.v,d.id||c.p);break;
+   case 'detail': go('detail',d.id);break;
+   case 'filter': S.filter=d.f;render();break;
+   case 'sort': S.sort=d.s;render();break;
+   case 'day': S.dayIdx=+d.i;render();break;
+   case 'jml': S.pesan.jml=Math.min(10,Math.max(1,S.pesan.jml+ +d.d));render();break;
+   case 'kamar': S.pesan.kamar=d.k;render();break;
+   case 'skema': S.pesan.skema=d.k;render();break;
+   case 'metode': S.pesan.metode=d.k;render();break;
+   case 'kota': S.kota=d.k;render();break;
+   case 'tw-plus': S.tw.n=Math.min(7,S.tw.n+1);render();if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){};break;
+   case 'tw-minus': S.tw.n=Math.max(0,S.tw.n-1);render();break;
+   case 'tw-reset': S.tw.n=0;render();break;
+   case 'tw-mode': S.tw={mode:d.k,n:0};render();break;
+   case 'tb': S.tw.tb=(S.tw.tb||0)>=100?0:(S.tw.tb||0)+1;render();break;
+   case 'tb-reset': S.tw.tb=0;render();break;
+   case 'bawa': S.bawaan[d.k]=!S.bawaan[d.k];try{localStorage.setItem('hrm-bawaan',JSON.stringify(S.bawaan))}catch(_){};render();break;
+   case 'sos': S.sos=true;render();break;
+   case 'sos-off': S.sos=false;toast('Alhamdulillah, status diperbarui');break;
+   case 'toast': toast(d.m);break;
+   case 'copy': {const t=d.c;const ok=()=>toast('Nomor VA disalin');try{navigator.clipboard.writeText(t).then(ok,()=>toast('VA: '+t))}catch(_){toast('VA: '+t)}}break;
+  }
+});
+barEl.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='tab')tab(b.dataset.t);else{S.tw={mode:'tawaf',n:S.tw.n||0};go('tawaf')}});
+screenEl.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fLogin'){try{localStorage.setItem('hrm-masuk','1')}catch(_){};S.tab='home';S.stack=[];render(true)}});
+screenEl.addEventListener('input',e=>{if(e.target.id==='cari'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('#cari');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
+
+/* jam & hitung mundur hidup */
+function tick(){
+  const d=new Date();$('#jam').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+  const a=document.querySelector('[data-live="np-left"]');if(a)a.textContent=nextPrayer(S.kota).left;
+  const b=document.querySelector('[data-live="np-short"]');if(b)b.textContent='−'+nextPrayer('Jakarta').short;
+}
+setInterval(tick,1000);tick();
+render(true);
+})();
+</script>
