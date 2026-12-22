@@ -7,6 +7,7 @@
   /* id: [folder, kunci simpanan, medan JSON (kosong = teks biasa), nilai BM] */
   var G = {
     'rectify': ['rectify/', 'rectify-language', '', 'ms-MY'],
+    'rectify-kota': ['rectify-kota/', 'rectify-language', '', 'ms-MY'],
     'rectify-desa': ['rectify-desa/', 'rectify-language', '', 'ms-MY'],
     'arena-clawd-pro': [K + 'arena-clawd-pro/', 'arena-pro-lang'],
     'arena-astral': ['arena-astral/', 'arena-pro-lang'],

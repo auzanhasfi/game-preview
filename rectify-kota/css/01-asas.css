@@ -1,0 +1,72 @@
+/* Warna dan asas */
+@font-face { font-family: Oxanium; src: url(../font/oxanium-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap }
+@font-face { font-family: Lexend; src: url(../font/lexend-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap }
+:root {
+  --dakwat: #10243a; --dakwat2: #51637a; --kertas: #fbfaf6; --kertas2: #efece3; --garis: #dcd8cb;
+  --teal: #0a857c; --teal2: #2be0c8; --jingga: #f2603a; --jingga2: #cf4420; --kuning: #ffc53d; --merah: #cf3338;
+  --bayang: 0 2px 0 rgba(16,36,58,.14), 0 10px 28px rgba(16,36,58,.18);
+  --atas: max(12px, env(safe-area-inset-top)); --bawah: max(12px, env(safe-area-inset-bottom)); --kiri: max(12px, env(safe-area-inset-left)); --kanan: max(12px, env(safe-area-inset-right));
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+html, body { height: 100%; overflow: hidden; background: #0e2036; overscroll-behavior: none }
+body { font: 500 15px/1.45 Lexend, system-ui, sans-serif; color: var(--dakwat); user-select: none; -webkit-user-select: none; touch-action: none }
+[hidden] { display: none !important }
+button, input, select { font: inherit; color: inherit }
+button { border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid var(--teal2); outline-offset: 2px }
+h1, h2, h3, b { font-family: Oxanium, sans-serif; font-weight: 700; line-height: 1.18 }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+#lapis { pointer-events: none }
+.iw, .ig { width: 1.45em; height: 1.45em; flex: none; vertical-align: -.35em }
+.bar { display: block; height: 6px; border-radius: 3px; background: rgba(16,36,58,.14); overflow: hidden }
+.bar > i { display: block; height: 100%; border-radius: 3px; background: var(--teal); transition: width .3s }
+.bar .lemah { background: var(--jingga) }
+.bar.tebal { height: 12px; border-radius: 6px }
+.wajah { display: block; width: 44px; height: 44px; border-radius: 12px; background: url(../img/tim.webp) 0 0 / 300% 200%; flex: none }
+.wajah.besar { width: 84px; height: 84px; border-radius: 20px }
+.utama { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 13px; background: var(--teal); color: #fff; font: 700 17px Oxanium, sans-serif; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); transition: transform .12s, background .15s }
+.utama:hover:not(:disabled) { background: #0b9a90 }
+.utama:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.2) }
+.utama:disabled { background: #cfd3d3; color: #66727f; box-shadow: none }
+.bahaya { min-height: 48px; border-radius: 13px; background: var(--merah); color: #fff; font: 700 17px Oxanium, sans-serif; padding: 0 20px }
+.nilai { display: inline-flex; align-items: center; gap: 5px; font: 700 16px Oxanium, sans-serif; white-space: nowrap }
+.tutup { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--dakwat2) }
+.tutup:hover { background: var(--kertas2); color: var(--dakwat) }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important } }
+
+/* Skrin mula */
+#mula { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; padding: 24px clamp(20px, 7vw, 110px); background: linear-gradient(90deg, rgba(10,24,42,.88) 0, rgba(10,24,42,.62) 38%, rgba(10,24,42,0) 70%); color: #fff; transition: opacity .6s; overflow: auto; touch-action: pan-y }
+#mula.pergi { opacity: 0; pointer-events: none }
+#mula .kandung { width: min(440px, 100%); margin: auto 0 }
+#mula .siri { font: 600 17px Oxanium, sans-serif; color: var(--teal2) }
+#mula h1 { font-size: clamp(42px, 6.4vw, 76px); line-height: .98; font-weight: 800; margin: 6px 0 14px; letter-spacing: -.02em; text-wrap: balance }
+#mula p { color: #d3deea; max-width: 40ch; margin-bottom: 20px }
+#mula label.medan { display: block; font-size: 14px; color: #d3deea; margin-bottom: 14px }
+#mula input { display: block; width: 100%; margin-top: 6px; height: 50px; border-radius: 13px; border: 1.5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); padding: 0 16px; font: 600 18px Oxanium, sans-serif; color: #fff; outline: 0; user-select: text; -webkit-user-select: text }
+#mula input:focus { border-color: var(--teal2); background: rgba(255,255,255,.16) }
+#mula input::placeholder { color: #9fb1c5 }
+#mula .pilih button { background: rgba(255,255,255,.1); border-color: transparent; color: #fff }
+#mula .pilih button small { color: #c0cedd }
+#mula .pilih button.on { background: rgba(43,224,200,.18); border-color: var(--teal2) }
+#mula .baris { display: flex; gap: 12px; align-items: center; margin-top: 20px; flex-wrap: wrap }
+#mula .utama { flex: 1; min-height: 56px; font-size: 20px; background: var(--jingga) }
+#mula .utama:hover { background: #ff7048 }
+#mula .bahasa { background: rgba(255,255,255,.1); border-color: transparent }
+#mula .bahasa option { color: #10243a }
+#mula .muat { height: 6px; background: rgba(255,255,255,.16); border-radius: 3px; overflow: hidden; margin-top: 24px; width: 220px }
+#mula .muat i { display: block; height: 100%; width: 0; background: var(--teal2) }
+.pilih { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.pilih button { text-align: left; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--garis); background: #fff }
+.pilih button b { display: block; font-size: 16px }
+.pilih button small { display: block; font-size: 12px; line-height: 1.35; color: var(--dakwat2); margin-top: 2px }
+.pilih button.on { border-color: var(--teal); background: #e2f4f1 }
+.bahasa { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--garis) }
+.bahasa select { border: 0; background: none; height: 100%; outline: 0; font-weight: 600 }
+@media (max-width: 700px) {
+  #mula { align-items: flex-end; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(10,24,42,.95) 0, rgba(10,24,42,.86) 52%, rgba(10,24,42,0) 88%) }
+  #mula .kandung { margin: auto 0 0 }
+  #mula p { margin-bottom: 14px }
+  #mula .pilih button { padding: 9px 9px } #mula .pilih small { font-size: 12px }
+}
+@media (max-height: 520px) { #mula h1 { font-size: 34px; margin: 2px 0 6px } #mula p { display: none } #mula .baris { margin-top: 10px } #mula label.medan { margin-bottom: 8px } }
