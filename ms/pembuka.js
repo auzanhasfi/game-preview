@@ -35,7 +35,7 @@
   var g = new URLSearchParams(location.search).get('g');
   var a = Object.prototype.hasOwnProperty.call(G, g) ? G[g] : null;
   if (!a) { document.getElementById('tunggu').textContent = 'Game ini tidak dijumpai.'; return; }
-  var ms = a[3] || 'ms';
+  var ms = a[3] || 'ms', tiadaSimpanan = false;
   try {
     if (a[2]) {
       var o = {};
@@ -44,14 +44,25 @@
       if (g === 'potong-tali-clawd' && !o.stars) o.stars = [];
       localStorage.setItem(a[1], JSON.stringify(o));
     } else localStorage.setItem(a[1], ms);
-  } catch (e) {}
+  } catch (e) { tiadaSimpanan = true; }
 
   var f = document.createElement('iframe');
   f.title = 'Game';
   f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write';
   f.allowFullscreen = true;
-  f.src = '../' + a[0];
+  if (!tiadaSimpanan) f.src = '../' + a[0];
+  else sandaran();
   document.body.appendChild(f);
+
+  /* Sandaran jika pelayar menyekat simpanan: muatkan game bersama simpanan sementara yang sudah ditetapkan kepada BM */
+  function sandaran() {
+    var asas = new URL('../' + a[0], location.href).href, mula = {}, o = {};
+    if (a[2]) { o[a[2]] = ms; if (g === 'potong-tali-clawd') o.stars = []; mula[a[1]] = JSON.stringify(o); } else mula[a[1]] = ms;
+    var skrip = '(function(){var s=' + JSON.stringify(mula) + ',p={getItem:function(k){return Object.prototype.hasOwnProperty.call(s,k)?s[k]:null},setItem:function(k,v){s[k]=String(v)},removeItem:function(k){delete s[k]},clear:function(){s={}},key:function(i){return Object.keys(s)[i]||null},get length(){return Object.keys(s).length}};try{Object.defineProperty(window,"localStorage",{value:p,configurable:true})}catch(e){}})()';
+    fetch(asas).then(function (r) { return r.text(); }).then(function (h) {
+      f.srcdoc = h.replace(/<head[^>]*>/i, function (m) { return m + '<base href="' + asas + '"><script>' + skrip + '<\/script>'; });
+    }).catch(function () { f.src = asas; });
+  }
 
   var INDO = /^((tukar ke )?(bahasa )?indonesia|id)$/i, SATU = '#btnLang,#btn-bahasa,#bBahasa';
   function sorok(d) {
@@ -67,7 +78,7 @@
   var d0 = null;
   function pasang() {
     var d; try { d = f.contentDocument; } catch (e) { return; }
-    if (!d || !d.body || d === d0 || d.URL === 'about:blank') return;
+    if (!d || !d.body || d === d0 || (d.URL === 'about:blank')) return;
     d0 = d; sorok(d);
     var tunda = 0;
     new f.contentWindow.MutationObserver(function () { if (!tunda) tunda = setTimeout(function () { tunda = 0; sorok(d); }, 60); }).observe(d.body, { childList: true, subtree: true });
