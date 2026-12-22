@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Misi Kota Bahasa · Bahasa Melayu Tingkatan 3</title>
+<meta name="theme-color" content="#2E9BFB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MISI KOTA BAHASA — Design System "Kota Ceria"
+   Frontend : HTML5 + CSS3 + Vanilla JS  (tiada framework)
+   Grafik   : Chart.js (CDN, ada fallback CSS)
+   Ilustrasi: custom SVG (maskot Kubi, pokok, kunci, bintang)
+   Ikon     : Feather-style inline SVG
+   ============================================================ */
+
+:root{
+  /* --- warna teras --- */
+  --sky:#2E9BFB;      --sky-2:#1B84E8;     --sky-d:#1668B8;   --sky-ink:#12507F;
+  --grass:#7ED321;    --grass-l:#9EE94D;   --grass-d:#4E9010; --grass-x:#3C7A08;
+  --mint:#EAFBF2;     --mint-2:#D3F4E3;    --mint-3:#BCEBD2;
+  --amber:#FFC13C;    --amber-l:#FFD972;   --amber-d:#D98A00;
+  --coral:#FF7E86;    --coral-d:#D9505C;
+  --violet:#A98BFF;   --violet-d:#7A57D6;
+  --ink:#1C5D9B;      --ink-2:#3F6E88;     --muted:#8FB6CC;
+  --white-sh:#CFE9F8;
+
+  /* --- maskot Kubi --- */
+  --fur:#FADFB0;      /* muka */
+  --fur-2:#EDC58C;    /* telinga & bayang */
+  --fur-3:#FFF3DF;    /* muncung */
+  --blush:#FFA3B4;
+  --eye:#26456B;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.16) 0 9px, transparent 10px),
+    radial-gradient(circle at 78% 26%, rgba(255,255,255,.13) 0 13px, transparent 14px),
+    radial-gradient(circle at 40% 62%, rgba(255,255,255,.12) 0 7px, transparent 8px),
+    radial-gradient(circle at 88% 78%, rgba(255,255,255,.14) 0 11px, transparent 12px),
+    linear-gradient(165deg,#3FA8FF 0%, var(--sky) 45%, #1B84E8 100%);
+  background-size:340px 340px,340px 340px,340px 340px,340px 340px,100% 100%;
+  display:flex; align-items:center; justify-content:center;
+  overscroll-behavior:none;
+}
+h1,h2,h3,h4,.display,button{font-family:'Fredoka','Baloo 2',system-ui,sans-serif}
+
+/* ============ RANGKA TELEFON ============ */
+.stage{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:0}
+.phone{
+  position:relative; width:100%; max-width:430px; height:100dvh; max-height:940px;
+  background:linear-gradient(180deg,#F3FDF7 0%, var(--mint) 40%, #DFF7EA 100%);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+@media(min-width:520px) and (min-height:700px){
+  .phone{border-radius:46px; height:min(94dvh,940px);
+    box-shadow:0 30px 80px rgba(8,48,92,.45), 0 0 0 10px rgba(255,255,255,.14), inset 0 0 0 3px rgba(255,255,255,.6);}
+}
+
+/* awan / buih hiasan dalam skrin */
+.blob{position:absolute;border-radius:50%;background:var(--mint-2);pointer-events:none;z-index:0}
+.blob.b1{width:210px;height:210px;left:-78px;top:-56px;opacity:.9}
+.blob.b2{width:160px;height:160px;right:-62px;top:120px;opacity:.7}
+.blob.b3{width:190px;height:190px;left:-52px;bottom:44px;opacity:.55}
+.blob.b4{width:110px;height:110px;right:-30px;bottom:180px;opacity:.5}
+
+/* ============ HUD ============ */
+.hud{position:relative;z-index:6;display:flex;align-items:center;gap:9px;padding:14px 15px 8px}
+.iconbtn{
+  flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(180deg,#fff,#F1FAFF); color:var(--sky);
+  box-shadow:0 5px 0 var(--white-sh), 0 9px 14px rgba(12,70,120,.14), inset 0 2px 0 rgba(255,255,255,.9);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.iconbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--white-sh), 0 3px 7px rgba(12,70,120,.14)}
+.iconbtn.on{background:linear-gradient(180deg,var(--grass-l),var(--grass));color:#fff;box-shadow:0 5px 0 var(--grass-d),0 9px 14px rgba(12,70,120,.16),inset 0 2px 0 rgba(255,255,255,.45)}
+.iconbtn svg{width:21px;height:21px;stroke-width:2.6}
+
+.hudbar{
+  flex:1;display:flex;align-items:center;gap:9px;background:#fff;border-radius:24px;padding:8px 11px;
+  box-shadow:0 5px 0 var(--white-sh), 0 10px 16px rgba(12,70,120,.12), inset 0 2px 0 rgba(255,255,255,.9);
+}
+.pips{display:flex;gap:5px;flex:1}
+.pip{
+  flex:1;height:24px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:var(--mint);color:var(--muted);border:2px solid var(--mint-3);
+  transition:transform .3s cubic-bezier(.2,1.5,.4,1);
+}
+.pip.got{background:linear-gradient(180deg,var(--grass-l),var(--grass));border-color:var(--grass-d);color:#fff;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12), 0 2px 0 var(--grass-d);transform:translateY(-1px)}
+.pip.got svg{width:13px;height:13px;fill:#fff}
+.coin{flex:none;display:flex;align-items:center;gap:5px;padding-left:2px;padding-right:2px}
+.coin .val{font-family:'Fredoka';font-size:16px;font-weight:600;color:var(--amber-d)}
+
+/* ============ SKRIN ============ */
+.scroll{position:relative;z-index:2;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.screen{padding:4px 20px 26px;animation:rise .42s cubic-bezier(.2,.9,.3,1) both}
+.screen.center{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 22px 30px}
+
+/* ============ BUTANG 3D ============ */
+.btn{
+  position:relative;border:0;cursor:pointer;color:#fff;overflow:hidden;
+  font-family:'Fredoka';font-weight:600;font-size:20px;letter-spacing:.2px;
+  padding:16px 18px;border-radius:24px;width:100%;
+  background:linear-gradient(180deg,var(--b1),var(--b2));
+  box-shadow:0 7px 0 var(--b3), 0 14px 22px rgba(12,70,120,.2), inset 0 2px 0 rgba(255,255,255,.5);
+  transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--b3), 0 5px 10px rgba(12,70,120,.18), inset 0 2px 0 rgba(255,255,255,.4)}
+.btn:disabled{filter:saturate(.35) brightness(1.05);cursor:default}
+.btn svg{width:22px;height:22px;stroke-width:2.6}
+.btn .sheen{position:absolute;top:0;left:0;width:42px;height:100%;background:rgba(255,255,255,.34);transform:skewX(-18deg);animation:sheen 3s ease-in-out infinite;pointer-events:none}
+.btn--green{--b1:#9EE94D;--b2:#78CE1E;--b3:var(--grass-d)}
+.btn--blue {--b1:#63B9FF;--b2:var(--sky);--b3:var(--sky-d)}
+.btn--amber{--b1:var(--amber-l);--b2:var(--amber);--b3:var(--amber-d)}
+.btn--white{--b1:#ffffff;--b2:#F2FBFF;--b3:var(--white-sh);color:var(--sky)}
+.btn.sm{font-size:16px;padding:13px 15px;border-radius:20px}
+
+/* ============ KAD ============ */
+.card{
+  position:relative;background:#fff;border-radius:26px;padding:16px 18px;
+  box-shadow:0 6px 0 var(--mint-2), 0 14px 22px rgba(12,70,120,.1), inset 0 2px 0 rgba(255,255,255,.9);
+}
+.card + .card{margin-top:12px}
+.card--mint{background:linear-gradient(180deg,#EDFCF3,var(--mint-2));box-shadow:0 6px 0 var(--mint-3), 0 14px 22px rgba(12,70,120,.1)}
+.card--blue{background:linear-gradient(180deg,#57B2FF,var(--sky));color:#fff;box-shadow:0 6px 0 var(--sky-d), 0 14px 22px rgba(12,70,120,.18), inset 0 2px 0 rgba(255,255,255,.35)}
+.body-txt{font-size:14.5px;line-height:1.6;font-weight:600;color:var(--ink-2);text-wrap:pretty}
+.card--blue .body-txt{color:#fff;opacity:.97}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.9px;color:var(--grass-d);text-transform:uppercase}
+.h-title{font-family:'Fredoka';font-weight:600;font-size:25px;line-height:1.06;color:var(--ink)}
+
+/* tag contoh */
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.tag{background:var(--mint);border:2px solid var(--mint-3);border-radius:14px;padding:5px 12px;font-size:14px;font-weight:700;color:var(--grass-x);
+  box-shadow:0 3px 0 var(--mint-3)}
+
+/* ============ ANIMASI ============ */
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.6deg)}}
+@keyframes pop{0%{transform:scale(.62);opacity:0}62%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes ring{0%{transform:scale(.85);opacity:.75}100%{transform:scale(1.55);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-18deg)}60%,100%{transform:translateX(460%) skewX(-18deg)}}
+@keyframes fall{0%{transform:translateY(-50px) rotate(0);opacity:0}8%{opacity:1}100%{transform:translateY(720px) rotate(620deg);opacity:0}}
+@keyframes spinkey{0%{transform:scale(.3) rotate(-45deg);opacity:0}48%{transform:scale(1.16) rotate(9deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes rays{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-26deg)}}
+@keyframes bar{0%{height:0}100%{height:var(--h)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
+
+/* ============ MASKOT ============ */
+.mascot{display:block}
+.mascot.idle{animation:bob 3.2s ease-in-out infinite}
+.mascot .eyelid{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.mascot .arm-wave{transform-box:fill-box;transform-origin:88% 18%;animation:wave 2.4s ease-in-out infinite}
+
+/* ============ SKRIN TAJUK ============ */
+.tiles{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tile{
+  width:50px;height:50px;border-radius:16px;display:grid;place-items:center;position:relative;
+  font-family:'Fredoka';font-weight:600;font-size:27px;color:#fff;
+  box-shadow:0 6px 0 var(--t3), 0 12px 18px rgba(12,70,120,.22), inset 0 3px 0 rgba(255,255,255,.45);
+  background:linear-gradient(180deg,var(--t1),var(--t2));
+  animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;
+}
+.tile::after{content:'';position:absolute;top:7px;left:9px;width:14px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}
+.tile.t-a{--t1:#9EE94D;--t2:#78CE1E;--t3:var(--grass-d);transform:rotate(-9deg)}
+.tile.t-b{--t1:#63B9FF;--t2:#2E9BFB;--t3:var(--sky-d);transform:rotate(6deg);animation-delay:.07s}
+.tile.t-c{--t1:#FFD972;--t2:#FFC13C;--t3:var(--amber-d);transform:rotate(-5deg);animation-delay:.14s}
+.tile.t-d{--t1:#C0A2FF;--t2:#A98BFF;--t3:var(--violet-d);transform:rotate(9deg);animation-delay:.21s}
+
+.logo{
+  font-family:'Fredoka';font-weight:600;font-size:41px;line-height:1;color:#fff;letter-spacing:.5px;
+  text-shadow:0 3px 0 var(--sky-d), 0 5px 0 var(--sky-d), 0 10px 18px rgba(12,70,120,.3);
+  -webkit-text-stroke:1px rgba(22,104,184,.15);
+}
+.logo .l2{display:block;color:#FFD972;text-shadow:0 3px 0 var(--amber-d),0 5px 0 var(--amber-d),0 10px 18px rgba(12,70,120,.25)}
+.ribbon{
+  display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:#fff;border-radius:18px;padding:8px 16px;
+  font-size:13.5px;font-weight:800;color:var(--grass-x);
+  box-shadow:0 5px 0 var(--white-sh), 0 10px 16px rgba(12,70,120,.14);
+}
+.hint{margin-top:16px;font-size:12.5px;font-weight:700;color:#6FA6C9;display:flex;align-items:center;gap:6px;justify-content:center}
+
+/* ============ SKRIN PETA ============ */
+.field{
+  position:relative;border-radius:30px;padding:14px 8px 18px;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, #C9F0A8 0 60px, transparent 61px),
+    radial-gradient(circle at 88% 32%, #C9F0A8 0 70px, transparent 71px),
+    radial-gradient(circle at 20% 70%, #C9F0A8 0 66px, transparent 67px),
+    linear-gradient(180deg,#DFF6C8,#CDEFAE);
+  box-shadow:0 7px 0 #A9D983, 0 16px 26px rgba(12,70,120,.14), inset 0 3px 0 rgba(255,255,255,.6);
+}
+.trail{position:relative}
+.dot{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.1)}
+.gate{position:absolute;transform:translateX(-50%);width:154px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.node{
+  position:relative;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  font-family:'Fredoka';font-weight:600;font-size:29px;color:#fff;
+  background:linear-gradient(180deg,var(--n1),var(--n2));
+  box-shadow:0 7px 0 var(--n3), 0 14px 20px rgba(12,70,120,.22), inset 0 3px 0 rgba(255,255,255,.45);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--n3), 0 6px 12px rgba(12,70,120,.2)}
+.node.done{--n1:#9EE94D;--n2:#78CE1E;--n3:var(--grass-d)}
+.node.now {--n1:#63B9FF;--n2:#2E9BFB;--n3:var(--sky-d);animation:float 2.2s ease-in-out infinite}
+.node.lock{--n1:#FFFFFF;--n2:#EFF9FF;--n3:var(--white-sh);color:var(--muted)}
+.node svg{width:34px;height:34px}
+.node .halo{position:absolute;inset:-11px;border-radius:50%;border:4px solid rgba(255,255,255,.9);animation:ring 1.7s ease-out infinite}
+.plate{background:#fff;border-radius:16px;padding:6px 12px;text-align:center;box-shadow:0 4px 0 var(--mint-2), 0 8px 14px rgba(12,70,120,.12)}
+.plate .nm{font-family:'Fredoka';font-weight:500;font-size:15px;color:var(--ink);line-height:1.15}
+.plate .sub{font-size:11px;font-weight:800;color:var(--muted)}
+.plate.lock{background:#F4FBFF}.plate.lock .nm{color:var(--muted)}
+.gatepack{position:absolute;left:50%;transform:translateX(-50%);width:200px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.bigdoor{
+  position:relative;width:132px;height:112px;border-radius:66px 66px 18px 18px;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--d1),var(--d2));
+  box-shadow:0 8px 0 var(--d3), 0 16px 24px rgba(12,70,120,.24), inset 0 3px 0 rgba(255,255,255,.5);
+}
+.bigdoor.shut{--d1:#FFFFFF;--d2:#EFF9FF;--d3:var(--white-sh);color:var(--muted)}
+.bigdoor.open{--d1:#9EE94D;--d2:#78CE1E;--d3:var(--grass-d);color:#fff;animation:float 2s ease-in-out infinite}
+.bigdoor svg{width:56px;height:56px}
+.tree{position:absolute;pointer-events:none;opacity:.95}
+
+/* ============ SKRIN KUIZ ============ */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.badge3d{
+  width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;color:#fff;
+  font-family:'Fredoka';font-weight:600;font-size:22px;
+  background:linear-gradient(180deg,var(--g1,#9EE94D),var(--g2,#78CE1E));
+  box-shadow:0 5px 0 var(--g3,var(--grass-d)), 0 10px 16px rgba(12,70,120,.16), inset 0 2px 0 rgba(255,255,255,.45);
+}
+.badge3d.blue{--g1:#63B9FF;--g2:#2E9BFB;--g3:var(--sky-d)}
+.badge3d.amber{--g1:var(--amber-l);--g2:var(--amber);--g3:var(--amber-d)}
+.badge3d svg{width:24px;height:24px}
+.qtext{font-family:'Fredoka';font-weight:500;font-size:18.5px;line-height:1.42;color:var(--ink);text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.opt{
+  display:flex;align-items:center;gap:11px;text-align:left;width:100%;cursor:pointer;
+  border:3px solid var(--o-bd,var(--mint-3));border-radius:22px;padding:12px 14px;
+  background:var(--o-bg,#fff);color:var(--o-fg,var(--ink));
+  box-shadow:0 6px 0 var(--o-sh,var(--mint-2)), 0 10px 16px rgba(12,70,120,.1);
+  font-family:'Baloo 2';font-size:15.5px;font-weight:700;line-height:1.32;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--o-sh,var(--mint-2))}
+.opt .lt{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-family:'Fredoka';font-weight:600;font-size:16px;
+  background:var(--o-lbg,var(--mint));color:var(--o-lfg,var(--sky))}
+.opt .mk{flex:none;width:22px;text-align:center;font-size:20px;font-weight:800}
+.opt.right{--o-bg:linear-gradient(180deg,#9EE94D,#78CE1E);--o-fg:#fff;--o-bd:var(--grass-d);--o-sh:var(--grass-d);--o-lbg:rgba(255,255,255,.3);--o-lfg:#fff;animation:pop .32s ease-out both}
+.opt.wrong{--o-bg:linear-gradient(180deg,#FF9AA1,#FF7E86);--o-fg:#fff;--o-bd:var(--coral-d);--o-sh:var(--coral-d);--o-lbg:rgba(255,255,255,.28);--o-lfg:#fff;animation:shake .45s ease-in-out both}
+.opt.reveal{--o-bd:var(--grass);--o-sh:var(--grass)}
+.fb{margin-top:13px;border-radius:24px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;animation:pop .34s ease-out both}
+.fb.ok{background:linear-gradient(180deg,#EDFCF3,var(--mint-2));box-shadow:0 6px 0 var(--mint-3)}
+.fb.no{background:#fff;box-shadow:0 6px 0 var(--white-sh)}
+.fb .t{font-family:'Fredoka';font-weight:600;font-size:18px;color:var(--ink)}
+.fb.ok .t{color:var(--grass-x)}
+.fb .d{margin-top:4px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.5}
+
+/* ============ FOOTER ============ */
+.footer{position:relative;z-index:6;padding:10px 20px 18px;background:linear-gradient(to top,#DFF7EA 62%,rgba(223,247,234,0))}
+
+/* ============ OVERLAY KUNCI ============ */
+.overlay{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:radial-gradient(circle at 50% 42%, rgba(88,180,255,.97), rgba(22,104,184,.97));animation:pop .3s ease-out both}
+.overlay.show{display:flex}
+.overlay .rayz{position:absolute;left:50%;top:50%;margin:-260px 0 0 -260px;width:520px;height:520px;background:conic-gradient(from 0deg, rgba(255,255,255,.22) 0 12deg, transparent 12deg 30deg);border-radius:50%;animation:rays 9s linear infinite}
+.overlay .keywrap{position:relative;animation:spinkey .62s cubic-bezier(.2,1.4,.4,1) both}
+.overlay h2{position:relative;font-family:'Fredoka';font-weight:600;font-size:29px;color:#fff;margin:0;text-shadow:0 3px 0 rgba(18,80,127,.5)}
+.overlay p{position:relative;margin:0;font-size:14px;font-weight:800;color:#DFF6EA}
+
+/* ============ SKRIN MENANG ============ */
+.confetti{position:absolute;top:-20px;pointer-events:none;z-index:1}
+.stats{display:flex;gap:9px;margin-top:12px}
+.stat{flex:1;background:var(--mint);border-radius:19px;padding:11px 6px;box-shadow:inset 0 -3px 0 var(--mint-2)}
+.stat .v{font-family:'Fredoka';font-weight:600;font-size:23px;line-height:1}
+.stat .k{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.5px;margin-top:3px}
+.chartbox{position:relative;height:132px;margin-top:12px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:100%;padding-top:6px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#9EE94D,#78CE1E);box-shadow:0 3px 0 var(--grass-d);animation:bar .7s cubic-bezier(.2,.9,.3,1) both}
+.bars .b em{font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
+.rank{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:2px dashed var(--mint-2)}
+.rank:last-child{border-bottom:0}
+.rank .no{width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;font-family:'Fredoka';font-size:13px;font-weight:600;background:var(--mint);color:var(--muted)}
+.rank.me .no{background:linear-gradient(180deg,var(--amber-l),var(--amber));color:#fff;box-shadow:0 3px 0 var(--amber-d)}
+.rank .nm{flex:1;font-weight:800;font-size:14.5px;color:var(--ink)}
+.rank .pt{font-family:'Fredoka';font-weight:600;font-size:15px;color:var(--grass-x)}
+.rank .av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mint);box-shadow:inset 0 -2px 0 var(--mint-2)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+
+    <!-- ============ HUD ============ -->
+    <header class="hud" id="hud" hidden>
+      <button class="iconbtn" data-act="back" aria-label="Kembali">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="hudbar">
+        <div class="pips" id="pips"></div>
+        <div class="coin">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#FFC13C"/><circle cx="12" cy="12" r="7.4" fill="#FFD972"/>
+            <path d="M12 7.4l1.4 2.9 3.2.45-2.3 2.25.55 3.2L12 14.7l-2.85 1.5.55-3.2-2.3-2.25 3.2-.45z" fill="#D98A00"/>
+          </svg>
+          <span class="val" id="score">0</span>
+        </div>
+      </div>
+      <button class="iconbtn on" id="musicBtn" data-act="music" aria-label="Muzik">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" id="musicIcon"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </button>
+    </header>
+
+    <!-- ============ KANDUNGAN ============ -->
+    <div class="scroll" id="scroll"><div id="screen"></div></div>
+    <div class="footer" id="footer" hidden></div>
+
+    <!-- ============ OVERLAY KUNCI ============ -->
+    <div class="overlay" id="overlay" aria-live="polite">
+      <span class="rayz"></span>
+      <div class="keywrap" id="keyArt"></div>
+      <h2 id="keyTitle">Kunci Bahasa 1/5</h2>
+      <p id="keyMsg">Hebat! Teruskan ke pintu seterusnya.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script>
+/* =============================================================
+   1) ASET SVG — maskot, ikon (gaya Feather), hiasan
+   ============================================================= */
+const ICO = {
+  key:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2a7.5 7.5 0 1 0-6.9 10.4L6 14l-1.6-.4-1.2 1.2.5 1.7-1.2 1.2.5 1.8 1.8.5 1.4-1.4v-1.7h1.7l1.5-1.5.9-3.1A7.5 7.5 0 0 0 14.5 2zm2.2 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>`,
+  lock:`<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="10" width="16" height="11" rx="3.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.9" fill="#fff"/></svg>`,
+  castle:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V8l2.5 2L8 6l2 3 2-4 2 4 2-3 2.5 4L21 8v13z"/><rect x="10" y="14" width="4" height="7" rx="2" fill="#fff" opacity=".85"/></svg>`,
+  play:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>`,
+  map:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>`,
+  book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 4.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>`,
+  pad:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.4A2.9 2.9 0 0 1 16.4 18l-1.2-1.5H8.8L7.6 18a2.9 2.9 0 0 1-4.8-1.6L2.1 13A5 5 0 0 1 7 7z"/><rect x="5.6" y="11.2" width="4.4" height="1.7" rx=".8" fill="#fff"/><rect x="6.9" y="9.9" width="1.7" height="4.4" rx=".8" fill="#fff"/><circle cx="16" cy="11.4" r="1.2" fill="#fff"/><circle cx="18" cy="13.4" r="1.2" fill="#fff"/></svg>`,
+  trophy:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M17 4h3v2a4 4 0 0 1-3.6 4M7 4H4v2a4 4 0 0 0 3.6 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 12.5h3V16h-3z"/><rect x="7.5" y="16" width="9" height="3" rx="1.5"/></svg>`,
+  refresh:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 4v4h-4"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 20v-4h4"/></svg>`,
+  spark:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 5.6L20 10l-5.8 2.4L12 18l-2.2-5.6L4 10l5.8-2.4z"/></svg>`,
+  muteIcon:`<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><path d="M21 8l-4 4M17 8l4 4"/>`,
+  musicIcon:`<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>`
+};
+
+/* Maskot "Kubi" — custom SVG, tiada imej luaran.
+   mood: 'idle' | 'happy' | 'sad' | 'key'                     */
+function mascot(mood, w){
+  mood = mood || 'idle'; w = w || 168;
+  const eyes = mood === 'happy'
+    ? `<path d="M70 96q10-13 20 0" fill="none" stroke="var(--eye)" stroke-width="6.5" stroke-linecap="round"/>
+       <path d="M110 96q10-13 20 0" fill="none" stroke="var(--eye)" stroke-width="6.5" stroke-linecap="round"/>`
+    : mood === 'sad'
+    ? `<circle cx="80" cy="95" r="6" fill="var(--eye)"/><circle cx="120" cy="95" r="6" fill="var(--eye)"/>
+       <path d="M68 84l14 5M132 84l-14 5" stroke="var(--eye)" stroke-width="4.5" stroke-linecap="round"/>`
+    : `<g class="eyelid"><ellipse cx="80" cy="94" rx="9" ry="11.5" fill="var(--eye)"/><circle cx="83.5" cy="89.5" r="3.4" fill="#fff"/></g>
+       <g class="eyelid"><ellipse cx="120" cy="94" rx="9" ry="11.5" fill="var(--eye)"/><circle cx="123.5" cy="89.5" r="3.4" fill="#fff"/></g>`;
+  const mouth = mood === 'happy'
+    ? `<path d="M86 116q14 18 28 0z" fill="#C4566A"/><path d="M92 124q8 6 16 0z" fill="#FF8FA0"/>`
+    : mood === 'sad'
+    ? `<path d="M91 124q9-7 18 0" fill="none" stroke="#B4707E" stroke-width="4.5" stroke-linecap="round"/>`
+    : `<path d="M88 116q12 12 24 0" fill="none" stroke="#B4707E" stroke-width="4.5" stroke-linecap="round"/>`;
+  const held = mood === 'key'
+    ? `<g transform="translate(140 118) rotate(-18)"><circle cx="0" cy="0" r="13" fill="none" stroke="#FFC13C" stroke-width="7"/><rect x="10" y="-4" width="30" height="8" rx="3" fill="#FFC13C"/><rect x="28" y="2" width="7" height="10" rx="2.5" fill="#FFC13C"/><rect x="17" y="2" width="7" height="12" rx="2.5" fill="#FFC13C"/></g>`
+    : '';
+  return `
+<svg class="mascot ${mood==='idle'?'idle':''}" width="${w}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- badan -->
+  <rect x="58" y="140" width="84" height="58" rx="30" fill="#78CE1E"/>
+  <rect x="58" y="140" width="84" height="30" rx="15" fill="#9EE94D"/>
+  <ellipse cx="100" cy="163" rx="15" ry="11" fill="#EDFCF3" opacity=".8"/>
+  <!-- lengan -->
+  <ellipse class="${mood==='happy'||mood==='key'?'arm-wave':''}" cx="52" cy="158" rx="17" ry="14" fill="var(--fur)"/>
+  <ellipse cx="148" cy="158" rx="17" ry="14" fill="var(--fur)"/>
+  ${held}
+  <!-- telinga -->
+  <circle cx="56" cy="56" r="26" fill="var(--fur-2)"/><circle cx="56" cy="58" r="14" fill="#FFEBC8"/>
+  <circle cx="144" cy="56" r="26" fill="var(--fur-2)"/><circle cx="144" cy="58" r="14" fill="#FFEBC8"/>
+  <!-- kepala -->
+  <ellipse cx="100" cy="96" rx="60" ry="54" fill="var(--fur)"/>
+  <ellipse cx="100" cy="90" rx="55" ry="44" fill="#FDE9C6"/>
+  <!-- topi daun -->
+  <path d="M44 74a56 46 0 0 1 112 0z" fill="#78CE1E"/>
+  <path d="M52 68a48 38 0 0 1 96 0z" fill="#9EE94D"/>
+  <rect x="36" y="70" width="128" height="14" rx="7" fill="#4E9010"/>
+  <path d="M100 32c14-14 30-12 30-12s2 18-12 24-18-12-18-12z" fill="#78CE1E"/>
+  <path d="M100 32c8-5 20-6 26-6" stroke="#4E9010" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- pipi -->
+  <ellipse cx="62" cy="112" rx="13" ry="8" fill="var(--blush)" opacity=".75"/>
+  <ellipse cx="138" cy="112" rx="13" ry="8" fill="var(--blush)" opacity=".75"/>
+  <!-- mata -->
+  ${eyes}
+  <!-- muncung -->
+  <ellipse cx="100" cy="114" rx="26" ry="20" fill="var(--fur-3)"/>
+  <ellipse cx="100" cy="106" rx="9" ry="6.5" fill="#5C4230"/>
+  ${mouth}
+</svg>`;
+}
+
+/* Kunci besar untuk overlay ganjaran */
+const BIGKEY = `
+<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+  <circle cx="52" cy="60" r="30" fill="none" stroke="#FFD972" stroke-width="16"/>
+  <circle cx="52" cy="60" r="11" fill="#2E9BFB"/>
+  <rect x="78" y="52" width="52" height="16" rx="6" fill="#FFD972"/>
+  <rect x="112" y="66" width="14" height="20" rx="5" fill="#FFD972"/>
+  <rect x="92" y="66" width="14" height="26" rx="5" fill="#FFD972"/>
+  <path d="M30 44a30 30 0 0 1 22-14" stroke="#FFF3C4" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+/* Pokok & pokok renek untuk peta */
+const TREE = (x,y,s,dark) => `
+<svg class="tree" style="left:${x}%;top:${y}px;width:${s}px" viewBox="0 0 60 70" aria-hidden="true">
+  <ellipse cx="30" cy="64" rx="18" ry="5" fill="#000" opacity=".07"/>
+  <rect x="26" y="42" width="8" height="20" rx="4" fill="#B98A4E"/>
+  <circle cx="30" cy="30" r="20" fill="${dark?'#5FAF17':'#78CE1E'}"/>
+  <circle cx="16" cy="40" r="13" fill="${dark?'#6BC01B':'#8CDC33'}"/>
+  <circle cx="44" cy="40" r="13" fill="${dark?'#6BC01B':'#8CDC33'}"/>
+  <circle cx="24" cy="24" r="7" fill="#A8EC5E" opacity=".75"/>
+</svg>`;
+
+/* =============================================================
+   2) KANDUNGAN PELAJARAN  (Bahasa Melayu Tingkatan 3)
+   ============================================================= */
+const PLAYER = 'Jaguh';
+
+const MATERI = [
+  { no:1, tajuk:'Kata Ganda', intro:'Kata ganda ialah perkataan yang diulang untuk memberikan makna tertentu.',
+    blocks:[
+      {icon:'📚',t:'Kata Ganda Penuh',d:'Seluruh perkataan diulang.',ex:['buku-buku','murid-murid','rumah-rumah']},
+      {icon:'✂️',t:'Kata Ganda Separa',d:'Sebahagian perkataan sahaja diulang.',ex:['lelaki','jejari','kekura']},
+      {icon:'🎵',t:'Kata Ganda Berentak',d:'Perkataan diulang dengan perubahan bunyi.',ex:['kuih-muih','lauk-pauk','hiruk-pikuk']}],
+    nota:'Penggunaan kata ganda menjadikan ayat lebih tepat dan menarik.' },
+  { no:2, tajuk:'Simpulan Bahasa', intro:'Simpulan bahasa ialah gabungan dua perkataan yang membawa maksud tertentu.',
+    blocks:[
+      {icon:'🎁',t:'Buah tangan',d:'Hadiah yang dibawa ketika melawat seseorang.',ex:[]},
+      {icon:'😊',t:'Murah hati',d:'Suka membantu orang lain.',ex:[]},
+      {icon:'👂',t:'Ringan telinga',d:'Mudah menerima nasihat.',ex:[]},
+      {icon:'💰',t:'Mata duitan',d:'Terlalu mementingkan wang.',ex:[]}],
+    nota:'Menggunakan simpulan bahasa menjadikan penulisan lebih menarik.' },
+  { no:3, tajuk:'Peribahasa', intro:'Peribahasa ialah ungkapan yang mengandungi nasihat atau pengajaran.',
+    blocks:[
+      {icon:'🌱',t:'Melentur buluh biarlah dari rebungnya',d:'Pendidikan perlu bermula sejak kecil.',ex:[]},
+      {icon:'🤝',t:'Bersatu teguh, bercerai roboh',d:'Perpaduan membawa kejayaan.',ex:[]},
+      {icon:'💪',t:'Di mana ada kemahuan, di situ ada jalan',d:'Orang yang berusaha akan berjaya.',ex:[]}],
+    nota:'Peribahasa mencerminkan kebijaksanaan masyarakat Melayu.' },
+  { no:4, tajuk:'Penanda Wacana', intro:'Penanda wacana digunakan untuk menghubungkan idea dalam penulisan.',
+    blocks:[
+      {icon:'🔗',t:'Contoh penanda wacana',d:'Susun idea anda mengikut urutan yang jelas.',ex:['Pertama','Selain itu','Seterusnya','Oleh itu','Akhir sekali','Kesimpulannya']},
+      {icon:'🧭',t:'Kenapa penting?',d:'Ia membantu pembaca mengikut aliran idea anda dari satu perenggan ke perenggan lain.',ex:[]}],
+    nota:'Penanda wacana membantu menghasilkan karangan yang lebih tersusun.' },
+  { no:5, tajuk:'Penulisan Karangan', intro:'Karangan yang baik mempunyai tiga bahagian utama.',
+    blocks:[
+      {icon:'1️⃣',t:'Pendahuluan',d:'Memperkenalkan tajuk karangan.',ex:[]},
+      {icon:'2️⃣',t:'Isi',d:'Menghuraikan idea dengan contoh yang sesuai.',ex:[]},
+      {icon:'3️⃣',t:'Penutup',d:'Membuat rumusan dan harapan.',ex:[]}],
+    nota:'Gunakan kosa kata yang sesuai, penanda wacana dan peribahasa supaya karangan lebih menarik.' }
+];
+
+const QUIZ = [
+  { pintu:'Pintu Pertama', soalan:'Untuk membuka pintu pertama, pilih contoh kata ganda penuh.',
+    options:['lauk-pauk','buku-buku','jejari','kuih-muih'], answer:1,
+    huraian:'"buku-buku" ialah kata ganda penuh kerana seluruh perkataan diulang.' },
+  { pintu:'Pintu Kedua', soalan:'Penjaga kota meminta anda memilih simpulan bahasa yang bermaksud hadiah.',
+    options:['Murah hati','Buah tangan','Ringan telinga','Mata duitan'], answer:1,
+    huraian:'"Buah tangan" bermaksud hadiah yang dibawa ketika melawat seseorang.' },
+  { pintu:'Pintu Ketiga', soalan:'Pilih peribahasa yang menunjukkan kepentingan perpaduan.',
+    options:['Di mana ada kemahuan, di situ ada jalan.','Bersatu teguh, bercerai roboh.','Sedikit-sedikit lama-lama menjadi bukit.','Melentur buluh biarlah dari rebungnya.'], answer:1,
+    huraian:'"Bersatu teguh, bercerai roboh" bermaksud perpaduan membawa kejayaan.' },
+  { pintu:'Pintu Keempat', soalan:'Apakah fungsi penanda wacana?',
+    options:['Menghias tulisan sahaja','Menghubungkan idea dalam penulisan','Menggantikan tajuk','Menggantikan tanda baca'], answer:1,
+    huraian:'Penanda wacana menghubungkan idea supaya karangan lebih tersusun.' },
+  { pintu:'Pintu Terakhir', soalan:'Bahagian manakah mengandungi rumusan dan harapan dalam sesebuah karangan?',
+    options:['Pendahuluan','Isi','Penutup','Tajuk'], answer:2,
+    huraian:'Penutup mengandungi rumusan dan harapan penulis.' }
+];
+
+const CERITA = [
+  'Pada suatu hari, anda menemui sebuah peta lama yang membawa ke Kota Bahasa — sebuah kota yang menyimpan khazanah ilmu Bahasa Melayu.',
+  'Namun, pintu kota telah dikunci sejak sekian lama. Untuk membukanya, anda perlu melalui lima cabaran: tatabahasa, simpulan bahasa, peribahasa, penanda wacana dan penulisan.',
+  'Setiap jawapan yang betul memberikan satu Kunci Bahasa. Apabila kelima-lima kunci dikumpulkan, pintu Kota Bahasa akan terbuka.'
+];
+
+/* =============================================================
+   3) BUNYI — Web Audio API (tiada fail audio luaran)
+   ============================================================= */
+const Audio_ = {
+  ctx:null, master:null, mus:null, timer:null, step:0, nextT:0,
+  init(){
+    if(this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
+    this.mus = this.ctx.createGain(); this.mus.gain.value = .55; this.mus.connect(this.master);
+  },
+  mid(m){ return 440 * Math.pow(2,(m-69)/12); },
+  note(f,t,d,type,v,dest){
+    const c=this.ctx; if(!c) return;
+    const o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.linearRampToValueAtTime(v,t+.02);
+    g.gain.exponentialRampToValueAtTime(.0008,t+d);
+    o.connect(g); g.connect(dest||this.master); o.start(t); o.stop(t+d+.06);
+  },
+  sfx(kind){
+    this.init(); if(!this.ctx) return;
+    if(this.ctx.state==='suspended') this.ctx.resume();
+    const t=this.ctx.currentTime;
+    const P={ tap:[[76,0,.10,.20]], pop:[[81,0,.10,.20],[88,.06,.13,.13]],
+      ok:[[72,0,.13,.22],[76,.09,.13,.22],[79,.18,.15,.22],[84,.28,.32,.20]],
+      no:[[63,0,.15,.18],[58,.13,.24,.15]],
+      key:[[84,0,.09,.16],[88,.07,.09,.16],[91,.14,.30,.18]],
+      win:[[72,0,.14,.22],[76,.12,.14,.22],[79,.24,.14,.22],[84,.36,.16,.22],[88,.50,.55,.20]],
+      lock:[[55,0,.14,.14]] };
+    (P[kind]||P.tap).forEach(n=>this.note(this.mid(n[0]), t+n[1], n[2], (kind==='no'||kind==='lock')?'sawtooth':'triangle', n[3]));
+  },
+  startMusic(){
+    this.init(); if(!this.ctx || this.timer) return;
+    if(this.ctx.state==='suspended') this.ctx.resume();
+    const spb = 60/108/2;
+    const mel=[72,76,79,76, 81,79,76,74, 72,74,76,74, 67,69,71,72, 74,76,79,76, 81,84,81,79, 76,74,72,74, 71,72,null,null];
+    const bas=[48,55,53,55,48,52,53,55];
+    this.step=0; this.nextT=this.ctx.currentTime+.12;
+    this.timer = setInterval(()=>{
+      if(!this.ctx) return;
+      let guard=0;
+      while(this.nextT < this.ctx.currentTime + .45 && guard++ < 40){
+        const s=this.step%32, n=mel[s];
+        if(n!=null) this.note(this.mid(n), this.nextT, spb*1.6, 'triangle', .07, this.mus);
+        if(s%4===0) this.note(this.mid(bas[(s/4)%8]-12), this.nextT, spb*2.4, 'sine', .13, this.mus);
+        if(s%2===1) this.note(this.mid(96), this.nextT, .03, 'square', .012, this.mus);
+        this.nextT += spb; this.step++;
+      }
+    }, 90);
+  },
+  stopMusic(){ if(this.timer){ clearInterval(this.timer); this.timer=null; } }
+};
+
+/* =============================================================
+   4) KEADAAN PERMAINAN
+   ============================================================= */
+const S = { screen:'title', level:0, keys:0, score:0, picked:null, result:null, tries:0, gains:[0,0,0,0,0], music:true };
+
+const $  = sel => document.querySelector(sel);
+const el = { screen:$('#screen'), scroll:$('#scroll'), hud:$('#hud'), footer:$('#footer'),
+             pips:$('#pips'), score:$('#score'), overlay:$('#overlay'), phone:$('#phone') };
+
+const kick = () => { Audio_.init(); if(S.music) Audio_.startMusic(); };
+const top0 = () => { el.scroll.scrollTop = 0; };
+
+/* =============================================================
+   5) SKRIN
+   ============================================================= */
+function screenTitle(){
+  return `
+  <div class="screen center">
+    <div class="tiles">
+      <div class="tile t-a">K</div><div class="tile t-b">O</div><div class="tile t-c">T</div><div class="tile t-d">A</div>
+    </div>
+    <h1 class="logo" style="margin:0">MISI KOTA<span class="l2">BAHASA</span></h1>
+    <div class="ribbon">${ICO.spark} Bahasa Melayu · Tingkatan 3</div>
+    ${mascot('idle',176)}
+    <div style="width:100%;display:flex;flex-direction:column;gap:12px;margin-top:6px">
+      <button class="btn btn--green" data-act="go" data-to="story">${ICO.play} Mula Misi<span class="sheen"></span></button>
+      <button class="btn btn--white sm" data-act="go" data-to="map">${ICO.map} Peta Pengembaraan</button>
+    </div>
+    <div class="hint">🔑 5 pintu · 5 kunci · 1 khazanah</div>
+  </div>`;
+}
+
+function screenStory(){
+  return `
+  <div class="screen">
+    <div class="qhead">
+      <div class="badge3d blue">${ICO.book}</div>
+      <div><div class="eyebrow">Cerita</div><div class="h-title">Peta Lama itu…</div></div>
+    </div>
+    ${CERITA.map(t=>`<div class="card"><div class="body-txt">${t}</div></div>`).join('')}
+    <div class="card card--mint" style="text-align:center;display:flex;align-items:center;gap:12px">
+      ${mascot('idle',86)}
+      <div style="flex:1;font-family:Fredoka;font-weight:500;font-size:19px;color:var(--ink);text-align:left">Adakah anda bersedia? 🔑</div>
+    </div>
+  </div>`;
+}
+
+function screenMap(){
+  const keys=S.keys, xs=[22,64,26,68,42], STEP=142;
+  const pts=[]; let gates='', dots='';
+  for(let i=0;i<5;i++){
+    const top=12+i*STEP;
+    pts.push({x:xs[i], y:top+42});
+    const done=i<keys, now=i===keys, lock=i>keys;
+    const cls = done?'done':(now?'now':'lock');
+    const glyph = done?ICO.key:(lock?ICO.lock:String(i+1));
+    gates += `<div class="gate" style="left:${xs[i]}%;top:${top}px">
+        <button class="node ${cls}" data-gate="${i}" aria-label="Pintu ${i+1}">${now?'<span class="halo"></span>':''}${glyph}</button>
+        <div class="plate ${lock?'lock':''}"><div class="nm">${MATERI[i].tajuk}</div><div class="sub">Pintu ${i+1}</div></div>
+      </div>`;
+  }
+  const doorTop = 12 + 5*STEP + 10;
+  pts.push({x:50, y:doorTop+56});
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i], b=pts[i+1], filled=i<keys;
+    [0.25,0.5,0.75].forEach(t=>{
+      dots += `<span class="dot" style="left:${(a.x+(b.x-a.x)*t).toFixed(2)}%;top:${Math.round(a.y+(b.y-a.y)*t)}px;background:${filled?'#78CE1E':'#BCEBD2'}"></span>`;
+    });
+  }
+  const opened = keys>=5;
+  return `
+  <div class="screen">
+    <div class="qhead" style="justify-content:space-between">
+      <div>
+        <div class="h-title">Peta Kota Bahasa</div>
+        <div style="font-size:13px;font-weight:700;color:var(--muted)">${opened?'Semua kunci lengkap — buka pintu kota!':'Buka pintu satu demi satu. '+keys+'/5 kunci dikumpul.'}</div>
+      </div>
+      <div class="badge3d amber">${ICO.key}</div>
+    </div>
+    <div class="field">
+      <div class="trail" style="height:${doorTop+215}px">
+        ${TREE(6,90,54,false)}${TREE(84,240,48,true)}${TREE(10,430,50,true)}${TREE(88,560,54,false)}${TREE(8,700,46,false)}
+        ${dots}
+        ${gates}
+        <div class="gatepack" style="top:${doorTop}px">
+          <button class="bigdoor ${opened?'open':'shut'}" data-act="door">${opened?ICO.castle:ICO.lock}</button>
+          <div class="plate"><div class="nm">Pintu Kota Bahasa</div>
+            <div class="sub" style="color:${opened?'var(--grass-x)':'var(--muted)'}">${opened?'Ketuk untuk masuk!':'Perlu 5 Kunci Bahasa'}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function screenMateri(){
+  const m = MATERI[S.level];
+  return `
+  <div class="screen">
+    <div class="qhead">
+      <div class="badge3d">${m.no}</div>
+      <div><div class="eyebrow">Bahan ${m.no}</div><div class="h-title">${m.tajuk}</div></div>
+    </div>
+    <div class="card card--blue"><div class="body-txt">${m.intro}</div></div>
+    ${m.blocks.map(b=>`
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;flex:none;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:18px;box-shadow:inset 0 -3px 0 var(--mint-2)">${b.icon}</div>
+          <div style="font-family:Fredoka;font-weight:500;font-size:18px;line-height:1.16;color:var(--ink)">${b.t}</div>
+        </div>
+        <div class="body-txt" style="margin-top:8px;font-size:13.8px">${b.d}</div>
+        ${b.ex.length?`<div class="tags">${b.ex.map(e=>`<span class="tag">${e}</span>`).join('')}</div>`:''}
+      </div>`).join('')}
+    <div class="card card--mint" style="display:flex;gap:10px;align-items:flex-start">
+      <span style="font-size:19px">💡</span>
+      <div style="font-size:13.8px;font-weight:800;color:var(--ink);line-height:1.5">${m.nota}</div>
+    </div>
+  </div>`;
+}
+
+function screenQuiz(){
+  const m = MATERI[S.level], q = QUIZ[S.level];
+  const ok = S.result==='ok', no = S.result==='no';
+  const opts = q.options.map((text,i)=>{
+    let cls='';
+    if(ok && i===q.answer) cls='right';
+    else if(no && i===S.picked) cls='wrong';
+    const mark = (ok&&i===q.answer)?'✓' : ((no&&i===S.picked)?'✕':'');
+    return `<button class="opt ${cls}" data-pick="${i}">
+      <span class="lt">${'ABCD'[i]}</span><span style="flex:1">${text}</span><span class="mk">${mark}</span></button>`;
+  }).join('');
+  const fb = (ok||no) ? `
+    <div class="fb ${ok?'ok':'no'}">
+      ${mascot(ok?'happy':'sad',62)}
+      <div style="flex:1">
+        <div class="t">${ok?'Betul! Anda mendapat Kunci Bahasa 🔑':'Belum tepat — cuba lagi! 💪'}</div>
+        ${ok?`<div class="d">${q.huraian}</div>`:'<div class="d">Baca semula bahan jika perlu, kemudian pilih jawapan lain.</div>'}
+      </div>
+    </div>` : '';
+  return `
+  <div class="screen">
+    <div class="qhead">
+      <div class="badge3d amber">${ICO.pad}</div>
+      <div><div class="eyebrow">Kuiz ${m.no} · ${q.pintu}</div><div class="h-title" style="font-size:22px">${m.tajuk}</div></div>
+    </div>
+    <div class="card"><div class="qtext">${q.soalan}</div></div>
+    <div class="opts">${opts}</div>
+    ${fb}
+  </div>`;
+}
+
+function screenWin(){
+  const grade = S.score>=95?'A+':(S.score>=80?'A':(S.score>=60?'B':'C'));
+  const conf = Array.from({length:28},(_,i)=>{
+    const c=['#9EE94D','#63B9FF','#FFC13C','#FF7E86','#FFFFFF'][i%5], sz=8+(i%3)*4;
+    return `<span class="confetti" style="left:${(i*37)%100}%;width:${sz}px;height:${sz}px;border-radius:${i%2?'50%':'4px'};background:${c};animation:fall ${(2.4+(i%5)*.45).toFixed(2)}s linear ${((i%9)*.28).toFixed(2)}s infinite"></span>`;
+  }).join('');
+  const board = [
+    {n:'Aisyah', p:110}, {n:PLAYER+' (anda)', p:S.score, me:true}, {n:'Danish', p:85}, {n:'Mei Ling', p:70}
+  ].sort((a,b)=>b.p-a.p);
+  return `
+  <div class="screen center" style="position:relative;overflow:hidden">
+    ${conf}
+    <div style="position:relative;font-family:Fredoka;font-weight:600;font-size:35px;color:var(--grass-x);animation:pop .5s ease-out both">🎉 Tahniah!</div>
+    <div style="position:relative;font-size:19px;font-weight:800;color:var(--ink)">${PLAYER}, Jaguh Bahasa!</div>
+    <div style="position:relative">${mascot('key',168)}</div>
+
+    <div class="card" style="width:100%;position:relative">
+      <div class="eyebrow">Lencana Jaguh Bahasa</div>
+      <div class="stats">
+        <div class="stat"><div class="v" style="color:var(--ink)">5</div><div class="k">KUNCI</div></div>
+        <div class="stat"><div class="v" style="color:var(--grass-x)">${S.score}</div><div class="k">MATA</div></div>
+        <div class="stat"><div class="v" style="color:var(--sky)">${grade}</div><div class="k">GRED</div></div>
+      </div>
+      <div class="body-txt" style="margin-top:12px;text-align:left">Anda menemui <b>Khazanah Bahasa Melayu</b> — lambang ilmu, kreativiti dan kemahiran berbahasa. Teruskan belajar dan gunakan bahasa dengan bangga!</div>
+    </div>
+
+    <div class="card" style="width:100%;position:relative">
+      <div class="eyebrow">Prestasi setiap pintu</div>
+      <div class="chartbox" id="chartbox"></div>
+    </div>
+
+    <div class="card" style="width:100%;position:relative">
+      <div class="eyebrow" style="margin-bottom:4px">Papan Juara Kelas</div>
+      ${board.map((b,i)=>`
+        <div class="rank ${b.me?'me':''}">
+          <div class="no">${i+1}</div>
+          <div class="av">${b.me?'🐻':['🦊','🐤','🐨','🐸'][i%4]}</div>
+          <div class="nm">${b.n}</div><div class="pt">${b.p}</div>
+        </div>`).join('')}
+    </div>
+
+    <div style="position:relative;width:100%;display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn--white sm" style="flex:1" data-act="go" data-to="map">${ICO.map} Peta</button>
+      <button class="btn btn--green sm" style="flex:1.4" data-act="restart">${ICO.refresh} Main semula</button>
+    </div>
+  </div>`;
+}
+
+/* =============================================================
+   6) GRAFIK PRESTASI — Chart.js (fallback: bar CSS)
+   ============================================================= */
+function drawChart(){
+  const box = document.getElementById('chartbox'); if(!box) return;
+  const labels = MATERI.map(m=>'P'+m.no), data = S.gains;
+  if(window.Chart){
+    box.innerHTML = '<canvas id="perf"></canvas>';
+    new Chart(document.getElementById('perf'), {
+      type:'bar',
+      data:{ labels, datasets:[{ data, backgroundColor:'#8CDC33', hoverBackgroundColor:'#78CE1E',
+              borderRadius:9, borderSkipped:false, barPercentage:.62 }] },
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>c.parsed.y+' mata' } } },
+        scales:{ x:{ grid:{display:false}, ticks:{ color:'#8FB6CC', font:{family:'Baloo 2',weight:'800',size:12} } },
+                 y:{ beginAtZero:true, max:20, grid:{color:'#E3F5EC'}, border:{display:false},
+                     ticks:{ stepSize:10, color:'#8FB6CC', font:{family:'Baloo 2',weight:'800',size:11} } } } }
+    });
+  } else {
+    box.innerHTML = '<div class="bars">' + data.map((v,i)=>
+      `<div class="b"><i style="--h:${Math.max(6,(v/20)*100)}%;animation-delay:${i*.08}s"></i><em>P${i+1}</em></div>`).join('') + '</div>';
+  }
+}
+
+/* =============================================================
+   7) RENDER + NAVIGASI
+   ============================================================= */
+function renderHUD(){
+  const show = S.screen!=='title' && S.screen!=='win';
+  el.hud.hidden = !show;
+  if(!show) return;
+  el.pips.innerHTML = Array.from({length:5},(_,i)=>
+    i<S.keys ? `<div class="pip got">${ICO.key}</div>` : `<div class="pip">${i+1}</div>`).join('');
+  el.score.textContent = S.score;
+  const btn = document.getElementById('musicBtn');
+  btn.classList.toggle('on', S.music);
+  document.getElementById('musicIcon').innerHTML = S.music ? ICO.musicIcon : ICO.muteIcon;
+}
+
+function renderFooter(){
+  const ok = S.result==='ok';
+  let html='';
+  if(S.screen==='story')
+    html = `<button class="btn btn--green" data-act="go" data-to="map">${ICO.play} Mula Pengembaraan<span class="sheen"></span></button>`;
+  else if(S.screen==='materi')
+    html = `<button class="btn btn--blue" data-act="quiz">${ICO.pad} Mula Kuiz ${MATERI[S.level].no}</button>`;
+  else if(S.screen==='quiz' && ok)
+    html = `<button class="btn btn--green" data-act="next">${ICO.key} ${S.keys>=5?'Buka Pintu Kota':'Ambil Kunci & Teruskan'}<span class="sheen"></span></button>`;
+  el.footer.hidden = !html;
+  el.footer.innerHTML = html;
+}
+
+function render(){
+  const map = { title:screenTitle, story:screenStory, map:screenMap, materi:screenMateri, quiz:screenQuiz, win:screenWin };
+  el.screen.innerHTML = map[S.screen]();
+  renderHUD(); renderFooter();
+  if(S.screen==='win') drawChart();
+}
+
+function go(screen){ kick(); Audio_.sfx('pop'); S.screen=screen; render(); top0(); }
+
+function openGate(i){
+  kick();
+  if(i > S.keys){ Audio_.sfx('lock'); return; }
+  Audio_.sfx('pop');
+  Object.assign(S,{level:i, screen:'materi', picked:null, result:null, tries:0});
+  render(); top0();
+}
+
+function pick(i){
+  kick();
+  const q = QUIZ[S.level];
+  if(S.result==='ok') return;
+  if(i === q.answer){
+    const first = S.tries===0, gain = first?20:10;
+    S.picked=i; S.result='ok'; S.keys=Math.max(S.keys, S.level+1); S.score+=gain; S.gains[S.level]=gain;
+    Audio_.sfx('ok'); render();
+    showKey();
+  } else {
+    S.picked=i; S.result='no'; Audio_.sfx('no'); render();
+    setTimeout(()=>{ S.picked=null; S.result=null; S.tries++; render(); }, 1150);
+  }
+}
+
+function showKey(){
+  document.getElementById('keyArt').innerHTML = BIGKEY;
+  document.getElementById('keyTitle').textContent = `Kunci Bahasa ${S.keys}/5`;
+  document.getElementById('keyMsg').textContent = S.keys>=5 ? 'Semua kunci lengkap!' : 'Hebat! Teruskan ke pintu seterusnya.';
+  el.overlay.classList.add('show');
+  setTimeout(()=>Audio_.sfx('key'), 240);
+  setTimeout(()=>el.overlay.classList.remove('show'), 1500);
+}
+
+function next(){
+  kick();
+  if(S.keys>=5){ Audio_.sfx('win'); S.screen='win'; }
+  else { Audio_.sfx('pop'); S.screen='map'; }
+  render(); top0();
+}
+
+function back(){
+  kick(); Audio_.sfx('tap');
+  S.screen = S.screen==='map' ? 'title' : (S.screen==='quiz' ? 'materi' : 'map');
+  S.picked=null; S.result=null; S.tries=0;
+  render(); top0();
+}
+
+/* =============================================================
+   8) EVENT (delegasi tunggal)
+   ============================================================= */
+el.phone.addEventListener('click', e=>{
+  const gate = e.target.closest('[data-gate]');
+  if(gate){ openGate(+gate.dataset.gate); return; }
+  const opt = e.target.closest('[data-pick]');
+  if(opt){ pick(+opt.dataset.pick); return; }
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  switch(btn.dataset.act){
+    case 'go': go(btn.dataset.to); break;
+    case 'back': back(); break;
+    case 'next': next(); break;
+    case 'quiz':
+      kick(); Audio_.sfx('pop');
+      Object.assign(S,{screen:'quiz', picked:null, result:null, tries:0});
+      render(); top0(); break;
+    case 'door':
+      kick();
+      if(S.keys>=5){ Audio_.sfx('win'); S.screen='win'; render(); top0(); }
+      else Audio_.sfx('lock');
+      break;
+    case 'restart':
+      kick(); Audio_.sfx('pop');
+      Object.assign(S,{screen:'title', level:0, keys:0, score:0, picked:null, result:null, tries:0, gains:[0,0,0,0,0]});
+      render(); top0(); break;
+    case 'music':
+      Audio_.init(); S.music = !S.music;
+      S.music ? Audio_.startMusic() : Audio_.stopMusic();
+      Audio_.sfx('tap'); renderHUD(); break;
+  }
+});
+
+/* mula */
+render();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Misi Kebun Buah Ajaib · Matematik Tahun 1–2</title>
+<meta name="theme-color" content="#2FB3F0">
+<meta name="description" content="Misi Kebun Buah Ajaib — game edukasi Matematik Tahun 1–2: cerita, 5 bahan dan 5 kuiz interaktif dalam Bahasa Melayu.">
+<meta name="author" content="Auzan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Misi Kebun Buah Ajaib · Matematik Tahun 1–2">
+<meta property="og:description" content="Game edukasi Matematik Tahun 1–2: kutip buah dengan menjawab kuiz tambah, tolak dan banding nombor.">
+<meta property="og:locale" content="ms_MY">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232FB3F0'/%3E%3Cpath d='M8 46 L6 20 L20 30 L32 12 L44 30 L58 20 L56 46 Z' fill='%23FFC93C' stroke='%23A85B00' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='40' r='9' fill='%23EE2F5F' stroke='%23A85B00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232FB3F0'/%3E%3Cpath d='M8 46 L6 20 L20 30 L32 12 L44 30 L58 20 L56 46 Z' fill='%23FFC93C' stroke='%23A85B00' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='40' r='9' fill='%23EE2F5F' stroke='%23A85B00' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- ===== ENJIN & PUSTAKA (CDN) =====
+     Phaser  : logik papan + animasi latar
+     GSAP    : animasi panel / bintang
+     Howler  : pengurusan audio (bunyi dijana sendiri, tiada fail luar)
+================================================== -->
+<script src="vendor/phaser.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/howler.min.js"></script>
+
+<style>
+/* ==========================================================
+   MISI KEBUN BUAH AJAIB — Design System "Noble Orchard"
+   Rujukan gaya: match-3 diraja (langit biru, panel merah
+   berbingkai emas, reben ungu, mahkota, butang 3D tebal)
+   ========================================================== */
+:root{
+  /* langit & taman */
+  --sky-1:#7FD9FF; --sky-2:#35B4F2; --sky-3:#1C93DC;
+  --grass:#8ED74C; --grass-d:#4E9B1E; --path:#F3DCA6;
+
+  /* panel diraja */
+  --red-1:#FF6E90; --red-2:#EE2F5F; --red-3:#C4123F; --red-ink:#8E0A2C;
+  --purple-1:#8B4DE0; --purple-2:#6A28C0; --purple-3:#4A1690;
+
+  /* emas */
+  --gold-1:#FFE99B; --gold-2:#FFC93C; --gold-3:#E89312; --gold-4:#B36405;
+
+  /* krim / slot */
+  --cream-1:#FFF6DF; --cream-2:#F6E3B4; --cream-3:#DCBE85;
+
+  /* butang hijau */
+  --green-1:#A8ED5E; --green-2:#68C42B; --green-3:#3E8A12; --green-4:#2A6208;
+
+  --ink:#6B2038; --ink-2:#9C3350;
+  --shadow:0 8px 0 rgba(0,0,0,.18);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Baloo 2',system-ui,sans-serif;
+  background:linear-gradient(180deg,#3FC1F5 0%,#1E9BE0 55%,#1682C4 100%);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;overscroll-behavior:none;color:var(--ink);
+}
+.display,h1,h2,h3,.ttl{font-family:'Luckiest Guy',cursive;font-weight:400;letter-spacing:.5px}
+
+/* ---------- RANGKA TELEFON ---------- */
+.stage{width:100%;height:100dvh;display:flex;align-items:center;justify-content:center}
+.phone{
+  position:relative;width:100%;max-width:430px;height:100dvh;max-height:960px;
+  overflow:hidden;
+  /* latar sandaran jika Phaser tidak dimuatkan */
+  background:
+    radial-gradient(120% 42% at 50% 100%, #8ED74C 0 55%, transparent 56%),
+    radial-gradient(90% 26% at 18% 82%, #6EC24A 0 60%, transparent 61%),
+    radial-gradient(circle at 82% 11%, #FFE477 0 7%, rgba(255,243,176,.5) 8% 11%, transparent 12%),
+    linear-gradient(180deg,#8FE0FF 0%,#2FB3F0 55%,#1C93DC 100%);
+  box-shadow:0 24px 60px rgba(4,40,70,.45);
+}
+@media(min-width:520px) and (min-height:720px){
+  .phone{border-radius:44px;height:min(94dvh,940px);border:10px solid #14212E}
+}
+#bg-canvas{position:absolute;inset:0;z-index:0}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(9,60,100,.28) 100%)}
+
+/* ---------- SKRIN ---------- */
+.screen{
+  position:absolute;inset:0;z-index:2;display:none;
+  flex-direction:column;align-items:center;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.screen.on{display:flex}
+
+/* ---------- TEKS BERGARIS (gaya logo game) ---------- */
+.stroke{
+  color:#fff;-webkit-text-stroke:6px var(--red-ink);paint-order:stroke fill;
+  text-shadow:0 4px 0 rgba(142,10,44,.55);
+}
+.stroke-gold{color:#FFF3C9;-webkit-text-stroke:6px #A85B00;paint-order:stroke fill;
+  text-shadow:0 4px 0 rgba(168,91,0,.5)}
+.small-stroke{-webkit-text-stroke-width:4px}
+
+/* ---------- BINGKAI EMAS SERBA GUNA ---------- */
+.frame{
+  padding:7px;border-radius:30px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3) 80%,var(--gold-4));
+  box-shadow:0 10px 0 rgba(120,60,0,.35),0 16px 26px rgba(10,50,80,.35),
+             inset 0 2px 0 rgba(255,255,255,.75);
+}
+.frame-in{
+  border-radius:24px;padding:16px 14px;
+  background:linear-gradient(180deg,var(--red-1),var(--red-2) 55%,var(--red-3));
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -8px 18px rgba(120,0,30,.45);
+}
+.frame.sm{padding:5px;border-radius:20px}
+.frame.sm .frame-in{border-radius:16px;padding:8px 10px}
+
+/* ---------- REBEN UNGU ---------- */
+.ribbon{
+  position:relative;margin:0 auto;padding:9px 30px;min-width:190px;text-align:center;
+  background:linear-gradient(180deg,var(--purple-1),var(--purple-2) 60%,var(--purple-3));
+  border:4px solid #FFD35C;border-radius:14px;
+  box-shadow:0 6px 0 rgba(58,12,110,.6),inset 0 3px 0 rgba(255,255,255,.28);
+  font-family:'Luckiest Guy',cursive;font-size:22px;color:#fff;
+  -webkit-text-stroke:4px #3D0F7A;paint-order:stroke fill;letter-spacing:1px;
+}
+.ribbon::before,.ribbon::after{
+  content:"";position:absolute;top:9px;width:26px;height:30px;z-index:-1;
+  background:linear-gradient(180deg,var(--purple-2),var(--purple-3));
+  border:4px solid #FFD35C;
+}
+.ribbon::before{left:-22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%);border-radius:6px 0 0 6px}
+.ribbon::after{right:-22px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%);border-radius:0 6px 6px 0}
+.ribbon.red{background:linear-gradient(180deg,var(--red-1),var(--red-2) 60%,var(--red-3));
+  box-shadow:0 6px 0 rgba(140,10,45,.6),inset 0 3px 0 rgba(255,255,255,.3);
+  -webkit-text-stroke-color:var(--red-ink)}
+.ribbon.red::before,.ribbon.red::after{background:linear-gradient(180deg,var(--red-2),var(--red-3))}
+
+/* ---------- BUTANG 3D ---------- */
+.btn{
+  font-family:'Luckiest Guy',cursive;font-size:24px;color:#fff;
+  -webkit-text-stroke:4px #2A6208;paint-order:stroke fill;letter-spacing:1px;
+  padding:12px 34px;border-radius:20px;border:4px solid var(--gold-2);
+  background:linear-gradient(180deg,var(--green-1),var(--green-2) 55%,var(--green-3));
+  box-shadow:0 7px 0 var(--green-4),0 12px 18px rgba(10,50,80,.3),
+             inset 0 3px 0 rgba(255,255,255,.5);
+  cursor:pointer;transition:transform .08s,box-shadow .08s;user-select:none;
+}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--green-4),inset 0 3px 0 rgba(255,255,255,.4)}
+.btn.red{-webkit-text-stroke-color:var(--red-ink);
+  background:linear-gradient(180deg,var(--red-1),var(--red-2) 55%,var(--red-3));
+  box-shadow:0 7px 0 #93062E,0 12px 18px rgba(10,50,80,.3),inset 0 3px 0 rgba(255,255,255,.45)}
+.btn.red:active{box-shadow:0 1px 0 #93062E,inset 0 3px 0 rgba(255,255,255,.4)}
+.btn.purple{-webkit-text-stroke-color:#3D0F7A;
+  background:linear-gradient(180deg,#A473F0,var(--purple-2) 55%,var(--purple-3));
+  box-shadow:0 7px 0 #34097A,0 12px 18px rgba(10,50,80,.3),inset 0 3px 0 rgba(255,255,255,.4)}
+.btn.purple:active{box-shadow:0 1px 0 #34097A,inset 0 3px 0 rgba(255,255,255,.35)}
+.btn.sm{font-size:17px;padding:9px 20px;border-radius:15px;border-width:3px;-webkit-text-stroke-width:3px}
+.btn[disabled]{filter:grayscale(.6) brightness(.9);pointer-events:none}
+
+/* butang bulat (main / tutup / roda) */
+.round{
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  border:5px solid var(--gold-2);
+  background:linear-gradient(180deg,var(--red-1),var(--red-2) 55%,var(--red-3));
+  box-shadow:0 7px 0 #93062E,0 12px 20px rgba(10,50,80,.35),inset 0 3px 0 rgba(255,255,255,.45);
+  transition:transform .08s,box-shadow .08s;
+}
+.round:active{transform:translateY(6px);box-shadow:0 1px 0 #93062E,inset 0 3px 0 rgba(255,255,255,.4)}
+.round.big{width:104px;height:104px;border-width:7px}
+.round.tiny{width:38px;height:38px;border-width:4px;box-shadow:0 5px 0 #93062E,inset 0 2px 0 rgba(255,255,255,.45)}
+.round.gold{background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  box-shadow:0 5px 0 var(--gold-4),inset 0 2px 0 rgba(255,255,255,.6);border-color:#fff}
+.round svg{width:56%;height:56%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+
+/* ---------- SLOT KRIM ---------- */
+.slot{
+  background:linear-gradient(180deg,var(--cream-2),var(--cream-1) 40%,var(--cream-2));
+  border:4px solid var(--gold-3);border-radius:16px;
+  box-shadow:inset 0 4px 8px rgba(150,110,50,.35),0 4px 0 rgba(120,80,20,.25);
+  color:#7A4310;font-family:'Luckiest Guy',cursive;
+}
+
+/* ---------- HUD ATAS ---------- */
+.topbar{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;z-index:4}
+.hud-box{min-width:104px;text-align:center}
+.hud-label{
+  font-family:'Luckiest Guy',cursive;font-size:13px;color:#fff;letter-spacing:1px;
+  -webkit-text-stroke:3px var(--red-ink);paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--red-1),var(--red-3));
+  border:3px solid var(--gold-2);border-radius:10px;padding:2px 12px;display:inline-block;
+  box-shadow:0 3px 0 rgba(140,10,45,.55);position:relative;top:6px;z-index:2;
+}
+.hud-body{padding:12px 8px 7px}
+.goal-row{display:flex;gap:8px;justify-content:center;align-items:center}
+.goal-item{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1}
+.gem{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  background:radial-gradient(circle at 32% 26%,#fff 0 12%,var(--g1,#FF8FA6) 45%,var(--g2,#D8214F) 100%);
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.2);
+  border:2px solid rgba(255,255,255,.6);
+}
+.gem.a{--g1:#FF9A9A;--g2:#D62828}
+.gem.b{--g1:#FFC46B;--g2:#E8760B}
+.gem.c{--g1:#FFE985;--g2:#E0B10A}
+.gem.d{--g1:#B7EE84;--g2:#4E9B1E}
+.goal-item b{font-family:'Luckiest Guy',cursive;font-size:13px;color:#7A4310;margin-top:2px}
+.goal-item.done .gem{filter:saturate(.35) brightness(1.05)}
+.goal-item.done::after{content:"✓";position:absolute;margin-top:-30px;font-size:20px;color:#2E8B12;
+  -webkit-text-stroke:3px #fff;paint-order:stroke fill}
+.moves-num{font-size:30px;line-height:1.05;color:#7A4310}
+
+/* ---------- KAWASAN TENGAH ---------- */
+.center{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.center::-webkit-scrollbar{display:none}
+.board-wrap{position:relative;width:100%;max-width:330px;height:clamp(176px,31dvh,320px);
+  margin:0 auto;display:flex;align-items:center;justify-content:center}
+#board-canvas{max-width:100%!important;max-height:100%!important;display:block}
+/* papan sandaran (bila Phaser tidak dimuatkan) */
+.board-dom{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  padding:9px;border-radius:24px;border:7px solid #E8A83C;
+  background:linear-gradient(180deg,#F6E3B4,#E2C48C)}
+.board-dom .bd{display:grid;place-items:center;border-radius:12px;font-size:clamp(18px,5.4vw,28px);
+  background:linear-gradient(180deg,#FFF6DF,#F0DCAC);
+  box-shadow:inset 0 -3px 0 rgba(160,120,50,.28);transition:transform .35s,opacity .35s}
+.board-dom .bd.gone{transform:scale(.2) translateY(26px);opacity:0}
+.board-dom.shake{animation:bdshake .4s}
+@keyframes bdshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.q-panel{width:100%;max-width:392px}
+.q-text{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16.5px;color:#fff;
+  text-align:center;line-height:1.4;text-shadow:0 2px 0 rgba(120,0,35,.55)}
+.q-text b{font-family:'Luckiest Guy',cursive;font-size:22px;letter-spacing:1px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:392px}
+.ans{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;cursor:pointer;text-align:left;
+  border:4px solid var(--gold-3);border-radius:16px;
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));
+  box-shadow:0 5px 0 rgba(140,95,25,.55),inset 0 2px 0 rgba(255,255,255,.8);
+  transition:transform .08s,box-shadow .08s,filter .15s;
+}
+.ans:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(140,95,25,.55)}
+.ans .tag{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Luckiest Guy',cursive;font-size:15px;color:#fff;-webkit-text-stroke:2px #3D0F7A;paint-order:stroke fill;
+  background:radial-gradient(circle at 32% 26%,#C79BFF 0 18%,var(--purple-2) 60%,var(--purple-3));
+  box-shadow:inset 0 -2px 5px rgba(0,0,0,.3)}
+.ans .lbl{font-family:'Baloo 2';font-weight:800;font-size:17px;color:#7A4310;line-height:1.15;word-break:break-word}
+.ans.ok{background:linear-gradient(180deg,#CFF6A4,#8FDD53);border-color:#3E8A12;box-shadow:0 5px 0 #2A6208}
+.ans.no{background:linear-gradient(180deg,#FFC0C8,#F2707F);border-color:#93062E;box-shadow:0 5px 0 #93062E}
+.ans.dim{filter:grayscale(.55) opacity(.65)}
+
+/* ---------- MODAL ---------- */
+.modal{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(8,45,80,.55);backdrop-filter:blur(2px)}
+.modal.on{display:flex}
+.card{width:100%;max-width:330px;position:relative}
+.crown{position:absolute;left:50%;top:-42px;transform:translateX(-50%);width:78px;z-index:3;
+  filter:drop-shadow(0 4px 0 rgba(120,70,0,.4))}
+.card .ribbon{position:relative;top:-24px;z-index:2}
+.card-body{margin-top:-14px}
+.close{position:absolute;right:-12px;top:-14px;z-index:5}
+
+/* bintang keputusan */
+.stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:2px 0 8px}
+.stars svg{width:60px;filter:drop-shadow(0 4px 0 rgba(120,60,0,.45))}
+.stars svg.mid{width:74px;margin-bottom:8px}
+svg.off{--st-fill:#A81742;--st-edge:#8E0A2C}
+.score-slot{padding:6px 10px;text-align:center;font-size:30px}
+.score-cap{font-family:'Luckiest Guy',cursive;font-size:13px;color:#FFE7B0;letter-spacing:2px;
+  -webkit-text-stroke:3px var(--red-ink);paint-order:stroke fill;text-align:center;display:block}
+.reward-row{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.reward{display:flex;align-items:center;gap:5px;background:rgba(120,0,35,.35);
+  border-radius:20px;padding:3px 12px 3px 4px;font-family:'Luckiest Guy',cursive;color:#fff;font-size:15px;
+  -webkit-text-stroke:3px var(--red-ink);paint-order:stroke fill}
+.reward .gem{width:28px;height:28px;font-size:15px}
+
+/* boosters */
+.booster-row{display:flex;justify-content:center;gap:12px;margin:10px 0 4px}
+.booster{position:relative;width:56px;height:56px;border-radius:16px;cursor:pointer;display:grid;place-items:center;
+  border:4px solid var(--gold-2);font-size:24px;
+  background:linear-gradient(180deg,#A473F0,var(--purple-2) 60%,var(--purple-3));
+  box-shadow:0 5px 0 #34097A,inset 0 3px 0 rgba(255,255,255,.35);transition:transform .08s}
+.booster:active{transform:translateY(4px)}
+.booster .cnt{position:absolute;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font-family:'Luckiest Guy',cursive;font-size:13px;color:#fff;
+  -webkit-text-stroke:2px var(--red-ink);paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--red-1),var(--red-3));border:3px solid var(--gold-2)}
+.booster[data-empty="1"]{filter:grayscale(.7) brightness(.85)}
+
+/* ---------- SPLASH ---------- */
+.logo-wrap{margin-top:6vh;text-align:center;position:relative}
+.logo-line1{font-size:42px;line-height:.92;display:block}
+.logo-line2{font-size:56px;line-height:.95;display:block;margin-top:-2px}
+.logo-sub{display:inline-block;margin-top:10px;font-family:'Luckiest Guy',cursive;font-size:14px;color:#fff;
+  letter-spacing:1px;-webkit-text-stroke:3px #3D0F7A;paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--purple-1),var(--purple-3));
+  border:3px solid var(--gold-2);border-radius:12px;padding:4px 16px;box-shadow:0 4px 0 rgba(58,12,110,.6)}
+.splash-bottom{margin-top:auto;margin-bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tap-hint{font-family:'Baloo 2';font-weight:700;color:#fff;font-size:14px;text-shadow:0 2px 4px rgba(0,60,110,.6)}
+
+/* ---------- PETA MISI ---------- */
+.map-scroll{flex:1;width:100%;overflow-y:auto;overflow-x:hidden;padding:6px 4px 20px;scrollbar-width:none}
+.map-scroll::-webkit-scrollbar{display:none}
+.map-path{position:relative;display:flex;flex-direction:column-reverse;gap:16px;padding:10px 0}
+.node{display:flex;align-items:center;gap:10px;width:100%}
+.node:nth-child(odd){justify-content:flex-start;padding-left:8%}
+.node:nth-child(even){justify-content:flex-end;padding-right:8%}
+.node-btn{
+  width:66px;height:66px;border-radius:50%;display:grid;place-items:center;cursor:pointer;position:relative;
+  border:5px solid var(--gold-2);font-family:'Luckiest Guy',cursive;font-size:22px;color:#fff;
+  -webkit-text-stroke:3px var(--red-ink);paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--red-1),var(--red-2) 55%,var(--red-3));
+  box-shadow:0 6px 0 #93062E,0 10px 16px rgba(10,50,80,.3),inset 0 3px 0 rgba(255,255,255,.4);
+  transition:transform .1s}
+.node-btn:active{transform:translateY(5px)}
+.node-btn.materi{background:linear-gradient(180deg,#A473F0,var(--purple-2) 55%,var(--purple-3));
+  -webkit-text-stroke-color:#3D0F7A;box-shadow:0 6px 0 #34097A,inset 0 3px 0 rgba(255,255,255,.35)}
+.node-btn.done{background:linear-gradient(180deg,var(--green-1),var(--green-2) 55%,var(--green-3));
+  -webkit-text-stroke-color:#2A6208;box-shadow:0 6px 0 var(--green-4),inset 0 3px 0 rgba(255,255,255,.45)}
+.node-btn.lock{background:linear-gradient(180deg,#C9D6DE,#8FA4B2 55%,#6C818F);
+  -webkit-text-stroke-color:#4A5C68;box-shadow:0 6px 0 #4A5C68;cursor:not-allowed}
+.node-btn.now{animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.node-cap{font-family:'Baloo 2';font-weight:800;font-size:13px;color:#fff;
+  background:rgba(20,70,110,.45);padding:3px 10px;border-radius:12px;backdrop-filter:blur(2px)}
+.node-stars{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);display:flex;gap:1px}
+.node-stars svg{width:15px}
+
+/* ---------- MATERI ---------- */
+.materi-body{width:100%;max-width:392px;flex:1;overflow-y:auto;scrollbar-width:none;min-height:0}
+.materi-body::-webkit-scrollbar{display:none}
+.m-text{font-family:'Fredoka';font-weight:500;font-size:16px;color:#fff;line-height:1.55;
+  text-shadow:0 2px 0 rgba(120,0,35,.5)}
+.m-demo{margin:10px 0;padding:10px 8px;text-align:center;font-size:26px;letter-spacing:2px;line-height:1.45}
+.m-demo .eq{font-family:'Luckiest Guy',cursive;font-size:26px;color:#7A4310;display:block;margin-top:4px;letter-spacing:1px}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 2px}
+.dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(120,0,35,.35)}
+.dot.on{background:var(--gold-2);border-color:#fff;transform:scale(1.25)}
+.row-btns{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+
+/* ---------- BAKUL / KOLEKSI ---------- */
+.shop-list{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.shop-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));border:3px solid var(--gold-3);
+  box-shadow:0 4px 0 rgba(140,95,25,.5)}
+.shop-row .nm{flex:1;font-family:'Baloo 2';font-weight:800;font-size:15px;color:#7A4310;line-height:1.15}
+.pill{font-family:'Luckiest Guy',cursive;font-size:14px;color:#fff;-webkit-text-stroke:3px #2A6208;paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--green-1),var(--green-3));border:3px solid var(--gold-2);
+  border-radius:12px;padding:2px 12px;box-shadow:0 4px 0 var(--green-4)}
+.pill.off{-webkit-text-stroke-color:#4A5C68;background:linear-gradient(180deg,#C9D6DE,#7E93A1);box-shadow:0 4px 0 #4A5C68}
+
+/* ---------- SETTING ---------- */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 4px}
+.set-row .ic{font-size:24px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.toggle{width:74px;height:34px;border-radius:20px;border:4px solid var(--gold-2);cursor:pointer;position:relative;
+  background:linear-gradient(180deg,#8FA4B2,#5E7381);box-shadow:inset 0 3px 6px rgba(0,0,0,.35)}
+.toggle .knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#D9E4EC);box-shadow:0 2px 4px rgba(0,0,0,.35);transition:left .16s}
+.toggle .txt{position:absolute;right:8px;top:4px;font-family:'Luckiest Guy',cursive;font-size:12px;color:#fff;
+  -webkit-text-stroke:2px #38505E;paint-order:stroke fill}
+.toggle.on{background:linear-gradient(180deg,var(--green-1),var(--green-3))}
+.toggle.on .knob{left:42px}
+.toggle.on .txt{right:auto;left:8px;-webkit-text-stroke-color:#2A6208}
+
+/* ---------- PENAMAT ---------- */
+.medal{width:132px;margin:2px auto 0;display:block;filter:drop-shadow(0 6px 0 rgba(120,60,0,.45))}
+.finish-txt{font-family:'Fredoka';font-weight:500;font-size:15px;color:#fff;text-align:center;line-height:1.5;
+  text-shadow:0 2px 0 rgba(120,0,35,.5)}
+
+/* ---------- TOAST ---------- */
+.toast{position:absolute;left:50%;top:16%;transform:translateX(-50%) scale(.6);opacity:0;z-index:20;
+  font-family:'Luckiest Guy',cursive;font-size:34px;color:#fff;pointer-events:none;white-space:nowrap;
+  -webkit-text-stroke:7px var(--red-ink);paint-order:stroke fill}
+.toast.good{-webkit-text-stroke-color:#2A6208}
+
+@media (max-height:700px){
+  .logo-line2{font-size:46px}.logo-line1{font-size:34px}
+  .round.big{width:88px;height:88px}
+  .m-demo{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <!-- ====== SIMBOL SVG (ikon UI) ====== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF0B4"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#E08A0C"/>
+      </linearGradient>
+      <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD23C"/><stop offset="1" stop-color="#F09B00"/>
+      </linearGradient>
+      <linearGradient id="gGem" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF9BD0"/><stop offset="1" stop-color="#C61E9E"/>
+      </linearGradient>
+
+      <symbol id="ic-crown" viewBox="0 0 100 78">
+        <path d="M8 62 L4 18 L28 36 L50 6 L72 36 L96 18 L92 62 Z" fill="url(#gGold)" stroke="#A85B00" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="8" y="58" width="84" height="14" rx="7" fill="url(#gGold)" stroke="#A85B00" stroke-width="6"/>
+        <circle cx="50" cy="30" r="7" fill="#E8365D" stroke="#A85B00" stroke-width="4"/>
+      </symbol>
+      <symbol id="ic-star" viewBox="0 0 100 96">
+        <path d="M50 4 L63 36 L98 39 L71 61 L80 95 L50 76 L20 95 L29 61 L2 39 L37 36 Z"
+              style="fill:var(--st-fill,url(#gStar))"/>
+        <path d="M50 4 L63 36 L98 39 L71 61 L80 95 L50 76 L20 95 L29 61 L2 39 L37 36 Z"
+              style="fill:none;stroke:var(--st-edge,#A85B00)" stroke-width="7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-play" viewBox="0 0 100 100">
+        <path d="M32 20 L82 50 L32 80 Z" fill="#fff" stroke="#93062E" stroke-width="7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-gear" viewBox="0 0 100 100">
+        <path d="M50 6l9 12 14-4 4 14 14 5-8 13 8 13-14 5-4 14-14-4-9 12-9-12-14 4-4-14-14-5 8-13-8-13 14-5 4-14 14 4z"
+              fill="#fff" stroke="#93062E" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="50" cy="50" r="13" fill="#EE2F5F" stroke="#93062E" stroke-width="6"/>
+      </symbol>
+      <symbol id="ic-x" viewBox="0 0 100 100">
+        <path d="M28 28 L72 72 M72 28 L28 72" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ic-back" viewBox="0 0 100 100">
+        <path d="M60 22 L28 50 L60 78" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-home" viewBox="0 0 100 100">
+        <path d="M50 16 L88 50 H74 V82 H26 V50 H12 Z" fill="#fff" stroke="#93062E" stroke-width="7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ic-basket" viewBox="0 0 100 100">
+        <path d="M18 40 h64 l-8 42 H26 Z" fill="url(#gGold)" stroke="#A85B00" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M32 40 a18 18 0 0 1 36 0" fill="none" stroke="#A85B00" stroke-width="6"/>
+      </symbol>
+      <symbol id="ic-medal" viewBox="0 0 120 140">
+        <path d="M32 6 L52 62 L36 70 Z" fill="#EE2F5F" stroke="#93062E" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M88 6 L68 62 L84 70 Z" fill="#8B4DE0" stroke="#4A1690" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="60" cy="92" r="40" fill="url(#gGold)" stroke="#A85B00" stroke-width="7"/>
+        <circle cx="60" cy="92" r="28" fill="#FFF0B4" stroke="#A85B00" stroke-width="5"/>
+        <text x="60" y="106" text-anchor="middle" font-family="Luckiest Guy,cursive" font-size="34" fill="#E08A0C" stroke="#A85B00" stroke-width="2">1</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= SKRIN: SPLASH ================= -->
+  <section class="screen on" id="scr-splash">
+    <div class="topbar">
+      <div></div>
+      <div class="round tiny gold" id="btn-set-splash" role="button" tabindex="0" aria-label="Tetapan">
+        <svg viewBox="0 0 100 100"><use href="#ic-gear"/></svg>
+      </div>
+    </div>
+
+    <div class="logo-wrap">
+      <svg class="crown" style="position:relative;left:auto;top:auto;transform:none;width:70px;margin-bottom:-6px" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <span class="display stroke logo-line1">MISI KEBUN</span>
+      <span class="display stroke-gold logo-line2">BUAH AJAIB</span>
+      <span class="logo-sub">MATEMATIK TAHUN 1–2</span>
+    </div>
+
+    <div class="splash-bottom">
+      <div class="round big" id="btn-play" role="button" tabindex="0" aria-label="Main">
+        <svg viewBox="0 0 100 100"><use href="#ic-play"/></svg>
+      </div>
+      <div class="tap-hint">Tekan untuk mula bermain</div>
+    </div>
+  </section>
+
+  <!-- ================= SKRIN: PETA MISI ================= -->
+  <section class="screen" id="scr-map">
+    <div class="topbar">
+      <div class="frame sm hud-box" style="min-width:96px">
+        <div class="frame-in" style="padding:6px 8px">
+          <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+            <svg style="width:26px" viewBox="0 0 100 100"><use href="#ic-basket"/></svg>
+            <span class="display" style="font-size:20px;color:#fff;-webkit-text-stroke:3px #8E0A2C;paint-order:stroke fill" id="hud-basket">0</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="round tiny gold" id="btn-bakul" role="button" tabindex="0" aria-label="Bakul"><svg viewBox="0 0 100 100"><use href="#ic-basket"/></svg></div>
+        <div class="round tiny gold" id="btn-set-map" role="button" tabindex="0" aria-label="Tetapan"><svg viewBox="0 0 100 100"><use href="#ic-gear"/></svg></div>
+      </div>
+    </div>
+
+    <div class="ribbon" style="margin-top:8px">PETA MISI</div>
+
+    <div class="map-scroll">
+      <div class="map-path" id="map-path"></div>
+    </div>
+  </section>
+
+  <!-- ================= SKRIN: MATERI ================= -->
+  <section class="screen" id="scr-materi">
+    <div class="topbar">
+      <div class="round tiny" id="btn-materi-back" role="button" tabindex="0" aria-label="Kembali"><svg viewBox="0 0 100 100"><use href="#ic-back"/></svg></div>
+      <div class="ribbon" style="min-width:150px;font-size:18px" id="materi-title">BAHAN</div>
+      <div class="round tiny gold" id="btn-set-materi" role="button" tabindex="0" aria-label="Tetapan"><svg viewBox="0 0 100 100"><use href="#ic-gear"/></svg></div>
+    </div>
+
+    <div class="materi-body" style="margin-top:14px">
+      <div class="frame">
+        <div class="frame-in" id="materi-card"></div>
+      </div>
+      <div class="pager" id="materi-pager"></div>
+      <div class="row-btns">
+        <button class="btn purple sm" id="btn-materi-prev">SEBELUM</button>
+        <button class="btn sm" id="btn-materi-next">SETERUSNYA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKRIN: KUIZ (GAMEPLAY) ================= -->
+  <section class="screen" id="scr-quiz">
+    <div class="topbar">
+      <div class="frame sm hud-box" style="flex:1;max-width:220px">
+        <div style="text-align:center"><span class="hud-label">MATLAMAT</span></div>
+        <div class="frame-in hud-body">
+          <div class="goal-row" id="goal-row"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div class="frame sm hud-box" style="min-width:86px">
+          <div style="text-align:center"><span class="hud-label">CUBAAN</span></div>
+          <div class="frame-in hud-body"><div class="slot moves-num" id="moves-num" style="padding:2px 6px">3</div></div>
+        </div>
+        <div class="round tiny gold" id="btn-set-quiz" role="button" tabindex="0" aria-label="Tetapan"><svg viewBox="0 0 100 100"><use href="#ic-gear"/></svg></div>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="board-wrap" id="board-wrap">
+        <canvas id="board-canvas"></canvas>
+        <div class="board-dom" id="board-dom" hidden></div>
+      </div>
+
+      <div class="frame q-panel">
+        <div class="frame-in" style="padding:12px 12px">
+          <div class="q-text" id="q-text">Soalan</div>
+        </div>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="booster-row" id="booster-row">
+        <div class="booster" id="bst-hint" role="button" tabindex="0" title="Petunjuk">💡<span class="cnt" id="cnt-hint">2</span></div>
+        <div class="booster" id="bst-fifty" role="button" tabindex="0" title="Buang 2 jawapan salah">✂️<span class="cnt" id="cnt-fifty">1</span></div>
+        <div class="booster" id="bst-heart" role="button" tabindex="0" title="Tambah cubaan">❤️<span class="cnt" id="cnt-heart">1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL: CERITA ================= -->
+  <div class="modal" id="md-cerita">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="ribbon">CERITA</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="q-text" style="text-align:left;font-size:15.5px">
+            Pada suatu pagi, <b>Ali</b> dan <b>Aina</b> pergi ke Kebun Buah Ajaib. Di kebun itu terdapat banyak buah-buahan yang lazat seperti epal, oren dan pisang.
+            <br><br>
+            Untuk mengutip buah-buahan itu, mereka perlu menyelesaikan cabaran Matematik daripada <b>Pak Cik Petani</b>. Setiap jawapan yang betul memberi <b>1 bakul buah</b>.
+          </div>
+          <div class="slot m-demo" style="margin-top:12px">🍎🍊🍌🥭🥕</div>
+          <div class="q-text" style="font-size:15px;margin-top:6px">Bolehkah anda membantu Ali dan Aina mengumpulkan semua buah?</div>
+          <div class="row-btns" style="margin-top:14px"><button class="btn" id="btn-cerita-go">MULA</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PRA-MISI (GOAL + BOOSTER) ================= -->
+  <div class="modal" id="md-level">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="round tiny close" id="lv-close" role="button" tabindex="0"><svg viewBox="0 0 100 100"><use href="#ic-x"/></svg></div>
+      <div class="ribbon" id="lv-title">KUIZ 1</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="stars" id="lv-stars">
+            <svg class="off" viewBox="0 0 100 96"><use href="#ic-star"/></svg>
+            <svg class="mid off" viewBox="0 0 100 96"><use href="#ic-star"/></svg>
+            <svg class="off" viewBox="0 0 100 96"><use href="#ic-star"/></svg>
+          </div>
+          <span class="score-cap">MATLAMAT</span>
+          <div class="slot" style="padding:8px;margin-top:6px">
+            <div class="goal-row" id="lv-goal"></div>
+          </div>
+          <span class="score-cap" style="margin-top:10px">PENGGALAK</span>
+          <div class="booster-row">
+            <div class="booster">💡<span class="cnt" id="lv-c1">2</span></div>
+            <div class="booster">✂️<span class="cnt" id="lv-c2">1</span></div>
+            <div class="booster">❤️<span class="cnt" id="lv-c3">1</span></div>
+          </div>
+          <div class="row-btns" style="margin-top:12px"><button class="btn" id="btn-lv-play">MAIN</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: MENANG ================= -->
+  <div class="modal" id="md-win">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="round tiny close" id="win-close" role="button" tabindex="0"><svg viewBox="0 0 100 100"><use href="#ic-x"/></svg></div>
+      <div class="ribbon">ANDA MENANG!</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="ribbon red" style="min-width:130px;font-size:16px;padding:5px 20px;margin-bottom:8px" id="win-lv">KUIZ 1</div>
+          <div class="stars" id="win-stars">
+            <svg viewBox="0 0 100 96"><use href="#ic-star"/></svg><svg class="mid" viewBox="0 0 100 96"><use href="#ic-star"/></svg><svg viewBox="0 0 100 96"><use href="#ic-star"/></svg>
+          </div>
+          <span class="score-cap">MARKAH</span>
+          <div class="slot score-slot" id="win-score">0</div>
+          <div class="reward-row">
+            <div class="reward"><span class="gem b">🧺</span><span id="win-basket">+1</span></div>
+            <div class="reward"><span class="gem c">⭐</span><span id="win-star">+3</span></div>
+          </div>
+          <div class="row-btns" style="margin-top:14px">
+            <div class="round tiny purple" id="win-map" role="button" tabindex="0" style="background:linear-gradient(180deg,#A473F0,#6A28C0 55%,#4A1690);box-shadow:0 5px 0 #34097A"><svg viewBox="0 0 100 100"><use href="#ic-back"/></svg></div>
+            <button class="btn" id="btn-win-next">TERUS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CUBA LAGI ================= -->
+  <div class="modal" id="md-lose">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="round tiny close" id="lose-close" role="button" tabindex="0"><svg viewBox="0 0 100 100"><use href="#ic-x"/></svg></div>
+      <div class="ribbon">CUBA LAGI</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="ribbon red" style="min-width:130px;font-size:16px;padding:5px 20px;margin-bottom:8px" id="lose-lv">KUIZ 1</div>
+          <div class="stars">
+            <svg class="off" viewBox="0 0 100 96"><use href="#ic-star"/></svg><svg class="mid off" viewBox="0 0 100 96"><use href="#ic-star"/></svg><svg class="off" viewBox="0 0 100 96"><use href="#ic-star"/></svg>
+          </div>
+          <span class="score-cap">MARKAH</span>
+          <div class="slot score-slot" id="lose-score">0</div>
+          <div class="q-text" style="font-size:14px;margin-top:8px" id="lose-tip">Baca semula bahan, kemudian cuba sekali lagi.</div>
+          <div class="row-btns" style="margin-top:14px">
+            <div class="round tiny purple" id="lose-map" role="button" tabindex="0" style="background:linear-gradient(180deg,#A473F0,#6A28C0 55%,#4A1690);box-shadow:0 5px 0 #34097A"><svg viewBox="0 0 100 100"><use href="#ic-back"/></svg></div>
+            <button class="btn red" id="btn-lose-retry">ULANG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: TETAPAN ================= -->
+  <div class="modal" id="md-set">
+    <div class="card" style="max-width:290px">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="round tiny close" id="set-close" role="button" tabindex="0"><svg viewBox="0 0 100 100"><use href="#ic-x"/></svg></div>
+      <div class="ribbon">TETAPAN</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="set-row">
+            <span class="ic">🔊</span>
+            <div class="toggle on" id="tg-sfx" role="button" tabindex="0" aria-label="Bunyi"><span class="txt">ON</span><span class="knob"></span></div>
+          </div>
+          <div class="set-row">
+            <span class="ic">🎵</span>
+            <div class="toggle" id="tg-music" role="button" tabindex="0" aria-label="Muzik"><span class="txt">OFF</span><span class="knob"></span></div>
+          </div>
+          <div class="row-btns" style="margin-top:12px">
+            <button class="btn sm" id="btn-set-back">KEMBALI</button>
+            <button class="btn red sm" id="btn-set-quit">KELUAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: BAKUL (KOLEKSI) ================= -->
+  <div class="modal" id="md-bakul">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="round tiny close" id="bakul-close" role="button" tabindex="0"><svg viewBox="0 0 100 100"><use href="#ic-x"/></svg></div>
+      <div class="ribbon">BAKUL SAYA</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <div class="shop-list" id="bakul-list"></div>
+          <div class="q-text" style="font-size:13px;margin-top:10px">Setiap kuiz yang selesai menambah buah ke dalam bakul.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PENAMAT ================= -->
+  <div class="modal" id="md-finish">
+    <div class="card">
+      <svg class="crown" viewBox="0 0 100 78"><use href="#ic-crown"/></svg>
+      <div class="ribbon">TAHNIAH!</div>
+      <div class="frame card-body">
+        <div class="frame-in">
+          <svg class="medal" viewBox="0 0 120 140"><use href="#ic-medal"/></svg>
+          <div class="ribbon red" style="min-width:200px;font-size:15px;padding:5px 16px;margin:8px auto">PINGAT MATEMATIK CILIK</div>
+          <div class="finish-txt">
+            Anda berjaya membantu Ali dan Aina mengumpulkan semua buah di Kebun Buah Ajaib.
+          </div>
+          <span class="score-cap" style="margin-top:10px">JUMLAH MARKAH</span>
+          <div class="slot score-slot" id="fin-score">0</div>
+          <div class="stars" id="fin-stars" style="margin-top:8px"></div>
+          <div class="finish-txt" style="font-size:14px;margin-top:6px">🌟 Teruskan berlatih supaya menjadi Juara Matematik!</div>
+          <div class="row-btns" style="margin-top:12px">
+            <button class="btn purple sm" id="btn-fin-map">PETA</button>
+            <button class="btn sm" id="btn-fin-again">MAIN LAGI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+</div>
+</div>
+
+<script>
+/* ==========================================================
+   MISI KEBUN BUAH AJAIB
+   HTML5 + CSS3 + Vanilla JS + Phaser 3 + GSAP + Howler
+   Semua grafik dijana (SVG/Canvas) & semua bunyi disintesis,
+   jadi fail ini berjalan tanpa aset luaran.
+   ========================================================== */
+'use strict';
+
+/* ---------- 1. KANDUNGAN PELAJARAN ---------- */
+const MATERI = [
+  { n:1, tajuk:'MENGENAL NOMBOR',
+    teks:'Nombor digunakan untuk mengira benda. Semakin banyak objek, semakin besar nomborya.',
+    demo:['🍎🍎🍎<span class="eq">= 3 BIJI EPAL</span>','🍌🍌🍌🍌🍌<span class="eq">= 5 BIJI PISANG</span>'] },
+  { n:2, tajuk:'OPERASI TAMBAH',
+    teks:'Tambah bermaksud menggabungkan dua kumpulan menjadi lebih banyak.',
+    demo:['🍎🍎 ➕ 🍎<span class="eq">= 🍎🍎🍎</span><span class="eq">2 + 1 = 3</span>'] },
+  { n:3, tajuk:'OPERASI TOLAK',
+    teks:'Tolak bermaksud mengambil atau mengurangkan sesuatu.',
+    demo:['🍊🍊🍊🍊 ➖ 🍊<span class="eq">= 🍊🍊🍊</span><span class="eq">4 − 1 = 3</span>'] },
+  { n:4, tajuk:'MEMBANDING NOMBOR',
+    teks:'Kita boleh membandingkan nombor. 5 lebih besar daripada 3. 2 lebih kecil daripada 4.',
+    demo:['5 ❯ 3<span class="eq">LEBIH BESAR</span>','2 ❮ 4<span class="eq">LEBIH KECIL</span>','3 = 3<span class="eq">SAMA BANYAK</span>'] },
+  { n:5, tajuk:'MENGIRA SETIAP HARI',
+    teks:'Matematik digunakan setiap hari dan membantu kita mengira dengan betul.',
+    demo:['🛒 gula-gula &nbsp; 🍎 buah<span class="eq">✏️ pensel &nbsp; 🧸 mainan</span>'] }
+];
+
+const KUIZ = [
+  { n:1, buah:'🍎', gem:'a', perlu:3, tip:'Kira semua epal: 2 dan tambah 1 lagi.',
+    soal:'Ali mempunyai <b>2</b> biji epal.<br>Pak Cik Petani memberi <b>1</b> biji lagi.<br>Berapakah jumlah epal Ali?',
+    pilih:['2','3','4','5'], jwb:1 },
+  { n:2, buah:'🍊', gem:'b', perlu:3, tip:'Mula dengan 5 oren, kemudian buang 2.',
+    soal:'Aina mempunyai <b>5</b> biji oren.<br>Dia makan <b>2</b> biji oren.<br>Berapa biji oren yang tinggal?',
+    pilih:['2','3','4','5'], jwb:1 },
+  { n:3, buah:'🥭', gem:'b', perlu:4, tip:'Bandingkan 4 dengan 2. Nombor mana lebih besar?',
+    soal:'Pokok pertama ada <b>4</b> biji mangga.<br>Pokok kedua ada <b>2</b> biji mangga.<br>Pokok manakah lebih banyak buah?',
+    pilih:['Pokok pertama','Pokok kedua','Sama banyak','Tiada jawapan'], jwb:0 },
+  { n:4, buah:'🧺', gem:'c', perlu:5, tip:'Gabungkan bakul pagi dan bakul petang: 3 tambah 2.',
+    soal:'Pak Cik Petani kumpul <b>3</b> bakul pada waktu pagi dan <b>2</b> bakul pada waktu petang.<br>Berapakah jumlah bakul buah?',
+    pilih:['4','5','6','7'], jwb:1 },
+  { n:5, buah:'🥕', gem:'b', perlu:5, tip:'Ada 6 batang lobak, beri 1 kepada rakan.',
+    soal:'Ali mempunyai <b>6</b> batang lobak merah.<br>Dia beri <b>1</b> batang kepada rakannya.<br>Berapa batang yang tinggal?',
+    pilih:['4','5','6','7'], jwb:1 }
+];
+
+/* urutan misi: cerita → materi/kuiz berselang → penamat */
+const NODES = [{k:'cerita'}];
+for (let i=0;i<5;i++){ NODES.push({k:'materi',i:i}); NODES.push({k:'kuiz',i:i}); }
+NODES.push({k:'tamat'});
+
+/* ---------- 2. KEADAAN PERMAINAN ---------- */
+const S = {
+  buka:1,               // node terbuka tertinggi
+  bintang:[0,0,0,0,0],  // bintang setiap kuiz
+  markah:0,
+  bakul:0,
+  koleksi:{},           // buah terkumpul
+  materiIdx:0,
+  kuizIdx:0,
+  cubaan:3,
+  salah:0,
+  bst:{hint:2,fifty:1,heart:1},
+  sfx:true, music:false, jawab:false
+};
+
+/* ---------- 3. AUDIO (Howler + sintesis WAV) ---------- */
+const Audio_ = (() => {
+  const RATE = 16000;
+  function toWav(buf){
+    const n=buf.length, ab=new ArrayBuffer(44+n*2), v=new DataView(ab);
+    const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+    w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVEfmt '); v.setUint32(16,16,true);
+    v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,RATE,true);
+    v.setUint32(28,RATE*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+    w(36,'data'); v.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++){ let s=Math.max(-1,Math.min(1,buf[i])); v.setInt16(44+i*2,s*32767,true); }
+    let bin='',b=new Uint8Array(ab);
+    for(let i=0;i<b.length;i++) bin+=String.fromCharCode(b[i]);
+    return 'data:audio/wav;base64,'+btoa(bin);
+  }
+  function osc(t,f,type){
+    const p=(t*f)%1;
+    if(type==='sq') return p<.5?.6:-.6;
+    if(type==='tri') return 4*Math.abs(p-.5)-1;
+    if(type==='saw') return 2*p-1;
+    return Math.sin(2*Math.PI*p);
+  }
+  // notes: [freq, start(s), dur(s), type, gain]
+  function render(notes,len){
+    const N=Math.ceil(len*RATE), out=new Float32Array(N);
+    notes.forEach(([f,st,du,ty,g])=>{
+      const a=Math.floor(st*RATE), b=Math.min(N,Math.floor((st+du)*RATE));
+      for(let i=a;i<b;i++){
+        const t=(i-a)/RATE, k=(i-a)/(b-a);
+        const env=Math.min(1,k*18)*Math.pow(1-k,1.6);
+        out[i]+=osc(t,typeof f==='function'?f(k):f,ty||'sine')*env*(g==null?.5:g);
+      }
+    });
+    for(let i=0;i<N;i++) out[i]=Math.max(-1,Math.min(1,out[i]*.85));
+    return out;
+  }
+  const N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,
+           C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784,A5:880,C6:1046.5};
+
+  let H=null;                       // dibina malas (selepas sentuhan pertama)
+  function build(){
+    if(H) return true;
+    if(typeof Howl==='undefined') return false;
+    try{
+      const bank = {
+        klik:  render([[660,0,.07,'sq',.35]],.09),
+        tap:   render([[880,0,.06,'tri',.4],[1320,.03,.06,'sine',.25]],.12),
+        betul: render([[N.C5,0,.12,'tri',.5],[N.E5,.09,.12,'tri',.5],[N.G5,.18,.22,'tri',.5],[N.C6,.27,.3,'sine',.4]],.62),
+        salah: render([[220,0,.16,'saw',.4],[165,.14,.26,'saw',.35]],.45),
+        pop:   render([[k=>420+k*680,0,.14,'sine',.45]],.18),
+        star:  render([[N.G5,0,.1,'sine',.4],[N.C6,.08,.18,'sine',.4]],.3),
+        menang:render([[N.C5,0,.13,'sq',.35],[N.E5,.12,.13,'sq',.35],[N.G5,.24,.13,'sq',.35],
+                       [N.C6,.36,.34,'sq',.4],[N.G5,.36,.34,'tri',.22],[N.E5,.36,.34,'tri',.18]],.78),
+        kalah: render([[N.E5,0,.16,'tri',.4],[N.C5,.15,.16,'tri',.4],[N.A4,.3,.34,'tri',.4]],.7)
+      };
+      // muzik latar: 4 bar riang (melodi + bass)
+      const mel=[N.C5,N.E5,N.G5,N.E5, N.F5,N.A5,N.G5,N.E5, N.D5,N.F5,N.A5,N.F5, N.G5,N.E5,N.D5,N.C5];
+      const bas=[N.C4,N.C4,N.F4,N.F4, N.G4,N.G4,N.C4,N.C4];
+      const mNotes=[];
+      mel.forEach((f,i)=>mNotes.push([f,i*.4,.34,'tri',.22]));
+      bas.forEach((f,i)=>mNotes.push([f/2,i*.8,.7,'sine',.3]));
+      bank.muzik = render(mNotes,6.4);
+
+      H={};
+      for(const k in bank) H[k]=new Howl({src:[toWav(bank[k])],format:['wav'],
+            volume:k==='muzik'?.28:.55, loop:k==='muzik'});
+      return true;
+    }catch(e){ console.warn('Audio tidak tersedia:',e); H={}; return false; }
+  }
+  return {
+    siap(){ try{ build(); }catch(e){} },
+    play(k){ if(!S.sfx) return; try{ if(build() && H[k]){ H[k].stop(); H[k].play(); } }catch(e){} },
+    music(on){ try{ if(!build()||!H.muzik) return;
+      on ? (H.muzik.playing()||H.muzik.play()) : H.muzik.pause(); }catch(e){} }
+  };
+})();
+
+/* ---------- 4. PEMBANTU ANIMASI (GSAP + fallback) ---------- */
+const G = window.gsap;
+const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function pop(el, d){
+  if(!el) return;
+  if(G && !reduce) G.fromTo(el,{scale:.72,opacity:0,y:18},{scale:1,opacity:1,y:0,duration:d||.42,ease:'back.out(1.7)'});
+}
+function shakeEl(el){
+  if(!el) return;
+  if(G && !reduce) G.fromTo(el,{x:-9},{x:0,duration:.5,ease:'elastic.out(1.6,.28)'});
+}
+function toast(txt, good){
+  const t=document.getElementById('toast');
+  t.textContent=txt; t.className='toast'+(good?' good':'');
+  if(G && !reduce){
+    G.killTweensOf(t);
+    G.fromTo(t,{scale:.5,opacity:0,y:10},{scale:1,opacity:1,y:0,duration:.35,ease:'back.out(2.2)'});
+    G.to(t,{opacity:0,y:-26,duration:.4,delay:.85});
+  }else{ t.style.opacity=1; setTimeout(()=>t.style.opacity=0,1100); }
+}
+
+/* ---------- 5. PHASER: LATAR KEBUN ---------- */
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif';
+const hasPhaser = typeof Phaser!=='undefined';
+
+let KebunScene=null, PapanScene=null;
+function definePhaserScenes(){
+KebunScene = class extends Phaser.Scene{
+  constructor(){ super('kebun'); }
+  create(){
+    const W=this.scale.width, H=this.scale.height;
+    this.drawScene(W,H);
+    this.clouds=[]; this.sparks=[];
+    for(let i=0;i<5;i++){
+      const c=this.add.image(Math.random()*W, 40+Math.random()*H*.28,'cloud')
+        .setScale(.5+Math.random()*.7).setAlpha(.85);
+      c.spd=6+Math.random()*10; this.clouds.push(c);
+    }
+    for(let i=0;i<16;i++){
+      const s=this.add.image(Math.random()*W, Math.random()*H,'spark')
+        .setScale(.2+Math.random()*.45).setAlpha(.5);
+      this.tweens.add({targets:s,y:s.y-30-Math.random()*40,alpha:.05,
+        duration:2600+Math.random()*2600,yoyo:true,repeat:-1,delay:Math.random()*2200});
+      this.sparks.push(s);
+    }
+    this.scale.on('resize',(g)=>{ this.drawScene(g.width,g.height); });
+  }
+  drawScene(W,H){
+    if(this.bg) this.bg.destroy();
+    const g=this.add.graphics(); this.bg=g; g.setDepth(-10);
+    // langit
+    g.fillGradientStyle(0x8FE0FF,0x8FE0FF,0x2FB3F0,0x1C93DC,1); g.fillRect(0,0,W,H);
+    // matahari
+    g.fillStyle(0xFFF3B0,.55); g.fillCircle(W*.82,H*.11,74);
+    g.fillStyle(0xFFE477,.9);  g.fillCircle(W*.82,H*.11,44);
+    // bukit jauh
+    g.fillStyle(0x6EC24A,1);
+    g.fillEllipse(W*.20,H*.66,W*.86,H*.22);
+    g.fillEllipse(W*.78,H*.65,W*.90,H*.26);
+    g.fillRect(0,H*.66,W,H*.34);
+    // rumput depan
+    g.fillStyle(0x8ED74C,1);
+    g.fillEllipse(W*.5,H*.78,W*1.5,H*.26);
+    g.fillRect(0,H*.78,W,H*.22);
+    g.fillStyle(0x76C336,.7); g.fillEllipse(W*.5,H*.94,W*1.3,H*.22);
+    // kolam
+    g.fillStyle(0x3FC9F5,.95); g.fillEllipse(W*.28,H*.80,W*.46,H*.09);
+    g.fillStyle(0x9BE9FF,.6);  g.fillEllipse(W*.24,H*.785,W*.20,H*.03);
+    // laluan
+    g.fillStyle(0xF3DCA6,.95); g.fillEllipse(W*.72,H*.86,W*.55,H*.13);
+    g.fillStyle(0xE2C48C,.9);  g.fillEllipse(W*.72,H*.885,W*.42,H*.07);
+    // pokok buah
+    const tree=(x,y,s,c1,c2)=>{
+      g.fillStyle(0x8A5A2B,1); g.fillRect(x-5*s,y-14*s,10*s,34*s);
+      g.fillStyle(c2,1); g.fillCircle(x-16*s,y-22*s,19*s); g.fillCircle(x+16*s,y-22*s,19*s);
+      g.fillStyle(c1,1); g.fillCircle(x,y-34*s,25*s);
+      g.fillStyle(0xE8365D,1);
+      g.fillCircle(x-12*s,y-26*s,4.5*s); g.fillCircle(x+13*s,y-32*s,4.5*s); g.fillCircle(x+2*s,y-16*s,4.5*s);
+    };
+    tree(W*.10,H*.68,1.1,0x63B32E,0x4E9B1E);
+    tree(W*.92,H*.70,1.3,0x63B32E,0x4E9B1E);
+    tree(W*.62,H*.64,.8,0x6FC034,0x55A320);
+    // bunga
+    g.fillStyle(0xFFFFFF,.85);
+    for(let i=0;i<14;i++){ const x=Math.random()*W, y=H*.74+Math.random()*H*.24; g.fillCircle(x,y,2.5); }
+    // tekstur awan & kilau (sekali sahaja)
+    if(!this.textures.exists('cloud')){
+      const c=this.add.graphics(); c.fillStyle(0xFFFFFF,1);
+      c.fillCircle(34,34,26); c.fillCircle(66,36,20); c.fillCircle(96,34,28); c.fillEllipse(66,48,110,26);
+      c.generateTexture('cloud',132,70); c.destroy();
+    }
+    if(!this.textures.exists('spark')){
+      const s=this.add.graphics(); s.fillStyle(0xFFFFFF,1);
+      s.fillCircle(16,16,7); s.fillStyle(0xFFFFFF,.5); s.fillCircle(16,16,14);
+      s.generateTexture('spark',32,32); s.destroy();
+    }
+  }
+  update(_,dt){
+    const W=this.scale.width;
+    (this.clouds||[]).forEach(c=>{ c.x+=c.spd*dt/1000; if(c.x>W+90) c.x=-90; });
+  }
+};
+
+/* ---------- 6. PHASER: PAPAN BUAH ---------- */
+PapanScene = class extends Phaser.Scene{
+  constructor(){ super('papan'); }
+  create(){
+    this.cols=4; this.rows=4; this.gems=[]; this.emoji='🍎';
+    this.mkTex();
+    this.build();
+  }
+  mkTex(){
+    if(this.textures.exists('cell')) return;
+    const g=this.add.graphics();
+    g.fillStyle(0xE2C48C,1); g.fillRoundedRect(0,0,64,64,14);
+    g.fillStyle(0xF6E3B4,1); g.fillRoundedRect(3,3,58,55,12);
+    g.generateTexture('cell',64,64); g.clear();
+    g.fillStyle(0xFFFFFF,1); g.fillCircle(8,8,8);
+    g.generateTexture('dot',16,16); g.destroy();
+  }
+  build(){
+    const W=this.scale.width, H=this.scale.height;
+    this.tweens.killAll(); this.children.removeAll(true); this.gems=[];
+    const pad=Math.round(W*.06), size=Math.min(W,H)-pad*2;
+    const cell=size/this.cols, ox=(W-size)/2, oy=(H-size)/2;
+    this.ox=ox; this.oy=oy; this.cell=cell;
+
+    const plate=this.add.graphics();
+    plate.fillStyle(0xE8A83C,1); plate.fillRoundedRect(ox-12,oy-12,size+24,size+24,26);
+    plate.fillStyle(0xF6E3B4,1); plate.fillRoundedRect(ox-5,oy-5,size+10,size+10,20);
+    plate.fillStyle(0xE2C48C,.55); plate.fillRoundedRect(ox-5,oy+size*.5,size+10,size*.5+5,20);
+
+    for(let r=0;r<this.rows;r++) for(let c=0;c<this.cols;c++){
+      const x=ox+cell*(c+.5), y=oy+cell*(r+.5);
+      this.add.image(x,y,'cell').setDisplaySize(cell*.94,cell*.94).setAlpha(.9);
+      const t=this.add.text(x,y,this.emoji,{fontSize:Math.round(cell*.6)+'px',fontFamily:EMOJI_FONT})
+        .setOrigin(.5).setScale(0);
+      t.gx=x; t.gy=y;
+      this.gems.push(t);
+      this.tweens.add({targets:t,scale:1,duration:340,ease:'Back.out',delay:(r*this.cols+c)*32});
+    }
+    // bakul di bawah kanan
+    this.basket=this.add.text(ox+size-cell*.42, oy+size+2,'🧺',
+      {fontSize:Math.round(cell*.58)+'px',fontFamily:EMOJI_FONT}).setOrigin(.5).setAlpha(0);
+  }
+  setBuah(e){
+    this.emoji=e;
+    this.gems.forEach((t,i)=>{
+      this.tweens.add({targets:t,scale:0,duration:150,delay:i*18,onComplete:()=>{
+        t.setText(e); this.tweens.add({targets:t,scale:1,duration:280,ease:'Back.out'});
+      }});
+    });
+  }
+  petik(n,done){
+    const hidup=this.gems.filter(g=>g.scale>.2);
+    Phaser.Utils.Array.Shuffle(hidup);
+    const amb=hidup.slice(0,n);
+    this.basket.setAlpha(1);
+    amb.forEach((t,i)=>{
+      this.tweens.add({targets:t,x:this.basket.x,y:this.basket.y,scale:.35,duration:520,
+        delay:i*130,ease:'Cubic.inOut',
+        onStart:()=>{ this.burst(t.x,t.y); Audio_.play('pop'); },
+        onComplete:()=>{
+          this.tweens.add({targets:this.basket,scaleX:1.22,scaleY:.85,duration:110,yoyo:true});
+          t.setPosition(t.gx,t.gy); t.setScale(0);
+          this.tweens.add({targets:t,scale:1,duration:320,ease:'Back.out',delay:180});
+          if(i===amb.length-1 && done) this.time.delayedCall(220,done);
+        }});
+    });
+    if(!amb.length && done) done();
+  }
+  burst(x,y){
+    for(let i=0;i<9;i++){
+      const d=this.add.image(x,y,'dot').setTint([0xFFD23C,0xFF6E90,0x8FD44A,0xFFFFFF][i%4]).setScale(.5);
+      const a=Math.random()*Math.PI*2, r=26+Math.random()*40;
+      this.tweens.add({targets:d,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,alpha:0,scale:.1,
+        duration:420+Math.random()*220,ease:'Cubic.out',onComplete:()=>d.destroy()});
+    }
+  }
+  goyang(){
+    this.cameras.main.shake(240,.012);
+    this.gems.forEach((t,i)=>this.tweens.add({targets:t,angle:i%2?9:-9,duration:90,yoyo:true,repeat:2,
+      onComplete:()=>t.setAngle(0)}));
+  }
+  raikan(){
+    for(let i=0;i<26;i++){
+      const x=Math.random()*this.scale.width;
+      const d=this.add.image(x,-10,'dot').setTint([0xFFD23C,0xFF6E90,0x8B4DE0,0x8FD44A][i%4]).setScale(.7);
+      this.tweens.add({targets:d,y:this.scale.height+20,x:x+(Math.random()*60-30),angle:360,
+        duration:1200+Math.random()*900,delay:Math.random()*500,onComplete:()=>d.destroy()});
+    }
+  }
+};
+}
+
+let bgGame=null, papanGame=null, papan=null;
+function initPhaser(){
+  if(!hasPhaser){ domBoardInit(); return; }
+  try{
+    definePhaserScenes();
+    const phone=document.getElementById('phone');
+    bgGame=new Phaser.Game({
+      type:Phaser.AUTO, canvas:document.getElementById('bg-canvas'),
+      width:phone.clientWidth, height:phone.clientHeight,
+      scale:{mode:Phaser.Scale.RESIZE, parent:phone}, scene:[KebunScene],
+      transparent:false, banner:false
+    });
+    papanGame=new Phaser.Game({
+      type:Phaser.AUTO, canvas:document.getElementById('board-canvas'),
+      scale:{ mode:Phaser.Scale.FIT, autoCenter:Phaser.Scale.CENTER_BOTH,
+              parent:document.getElementById('board-wrap'), width:660, height:660 },
+      scene:[PapanScene], transparent:true, banner:false
+    });
+    const grab=()=>{ try{ papan=papanGame.scene.getScene('papan'); }catch(e){} };
+    papanGame.events.once('ready',grab); setTimeout(grab,400); setTimeout(grab,1200);
+    // jika papan Phaser gagal bermula, tukar ke papan DOM supaya kuiz kekal boleh dimainkan
+    setTimeout(()=>{ if(!papan) domBoardInit(); },2000);
+  }catch(err){
+    console.warn('Phaser gagal, guna papan sandaran:',err);
+    domBoardInit();
+  }
+}
+
+/* ---------- 6b. PAPAN SANDARAN (DOM) ---------- */
+let domBoard=null;
+function domBoardInit(){
+  domBoard=document.getElementById('board-dom');
+  if(!domBoard) return;
+  domBoard.hidden=false;
+  domBoard.innerHTML='';
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div'); d.className='bd'; d.textContent='🍎';
+    domBoard.appendChild(d);
+  }
+  const c=document.getElementById('board-canvas'); if(c) c.style.display='none';
+}
+/* API papan bersatu: guna Phaser jika ada, jika tidak guna DOM */
+const Board = {
+  setBuah(e){
+    if(papan) return papan.setBuah(e);
+    if(domBoard) Array.from(domBoard.children).forEach((d,i)=>{
+      setTimeout(()=>{ d.classList.remove('gone'); d.textContent=e; },i*24);
+    });
+  },
+  petik(n,cb){
+    if(papan) return papan.petik(n,cb);
+    if(!domBoard){ if(cb) setTimeout(cb,600); return; }
+    const hidup=Array.from(domBoard.children).filter(d=>!d.classList.contains('gone'));
+    hidup.sort(()=>Math.random()-.5).slice(0,n).forEach((d,i)=>{
+      setTimeout(()=>{ d.classList.add('gone'); Audio_.play('pop'); },i*160);
+    });
+    if(cb) setTimeout(cb,n*160+520);
+  },
+  goyang(){ if(papan) return papan.goyang();
+    if(domBoard){ domBoard.classList.remove('shake'); void domBoard.offsetWidth; domBoard.classList.add('shake'); } },
+  raikan(){ if(papan) return papan.raikan(); }
+};
+
+/* ---------- 7. NAVIGASI SKRIN ---------- */
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+function show(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  const el=$('#'+id); pop(el,.4);
+}
+function openM(id){ const m=$('#'+id); m.classList.add('on'); pop(m.querySelector('.card'),.45); }
+function closeM(id){ $('#'+id).classList.remove('on'); }
+function tap(el, fn){
+  if(!el) return;
+  el.addEventListener('click',e=>{ Audio_.play('klik'); fn(e); });
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); } });
+}
+
+/* ---------- 8. PETA MISI ---------- */
+function starSvg(on){
+  return '<svg class="'+(on?'':'off')+'" viewBox="0 0 100 96"><use href="#ic-star"/></svg>';
+}
+function renderMap(){
+  const wrap=$('#map-path'); wrap.innerHTML='';
+  NODES.forEach((nd,idx)=>{
+    const el=document.createElement('div'); el.className='node';
+    const lock = idx>S.buka;
+    let cls='node-btn', label='', cap='';
+    if(nd.k==='cerita'){ label='📖'; cap='Cerita'; }
+    else if(nd.k==='materi'){ cls+=' materi'; label='B'+(nd.i+1); cap='Bahan '+(nd.i+1); }
+    else if(nd.k==='kuiz'){ label='K'+(nd.i+1); cap='Kuiz '+(nd.i+1); if(S.bintang[nd.i]>0) cls+=' done'; }
+    else { label='🏆'; cap='Penamat'; }
+    if(lock) cls+=' lock';
+    if(idx===S.buka && !lock) cls+=' now';
+
+    let stars='';
+    if(nd.k==='kuiz' && S.bintang[nd.i]>0){
+      stars='<div class="node-stars">'+[1,2,3].map(i=>starSvg(i<=S.bintang[nd.i])).join('')+'</div>';
+    }
+    el.innerHTML='<div class="'+cls+'" data-idx="'+idx+'">'+(lock?'🔒':label)+stars+'</div><span class="node-cap">'+cap+'</span>';
+    const btn=el.querySelector('.node-btn');
+    if(!lock) tap(btn,()=>openNode(idx));
+    wrap.appendChild(el);
+  });
+  $('#hud-basket').textContent=S.bakul;
+}
+function openNode(idx){
+  const nd=NODES[idx];
+  if(nd.k==='cerita') openM('md-cerita');
+  else if(nd.k==='materi'){ S.materiIdx=nd.i; showMateri(); }
+  else if(nd.k==='kuiz'){ S.kuizIdx=nd.i; preQuiz(); }
+  else showFinish();
+}
+function unlock(idx){ if(idx>S.buka) S.buka=Math.min(idx,NODES.length-1); }
+
+/* ---------- 9. MATERI ---------- */
+function showMateri(){
+  const m=MATERI[S.materiIdx];
+  $('#materi-title').textContent='BAHAN '+m.n;
+  $('#materi-card').innerHTML =
+    '<div class="ribbon red" style="min-width:0;font-size:17px;padding:5px 18px;margin-bottom:10px">'+m.tajuk+'</div>'+
+    '<div class="m-text">'+m.teks+'</div>'+
+    m.demo.map(d=>'<div class="slot m-demo">'+d+'</div>').join('');
+  $('#materi-pager').innerHTML=MATERI.map((_,i)=>'<span class="dot'+(i===S.materiIdx?' on':'')+'"></span>').join('');
+  $('#btn-materi-prev').disabled = S.materiIdx===0;
+  $('#btn-materi-next').textContent = 'MULA KUIZ '+(S.materiIdx+1);
+  show('scr-materi');
+  pop($('#materi-card'),.45);
+}
+
+/* ---------- 10. KUIZ ---------- */
+function goalHTML(k, kutip){
+  return '<div class="goal-item"><span class="gem '+k.gem+'">'+k.buah+'</span><b>'+(kutip==null?('x'+k.perlu):(kutip+'/'+k.perlu))+'</b></div>';
+}
+function preQuiz(){
+  const k=KUIZ[S.kuizIdx];
+  $('#lv-title').textContent='KUIZ '+k.n;
+  $('#lv-goal').innerHTML=goalHTML(k);
+  $$('#lv-stars svg').forEach((s,i)=>s.classList.toggle('off', i>=S.bintang[S.kuizIdx]));
+  $('#lv-c1').textContent=S.bst.hint; $('#lv-c2').textContent=S.bst.fifty; $('#lv-c3').textContent=S.bst.heart;
+  openM('md-level');
+}
+function startQuiz(){
+  const k=KUIZ[S.kuizIdx];
+  S.cubaan=3; S.salah=0; S.jawab=false;
+  $('#moves-num').textContent=S.cubaan;
+  $('#goal-row').innerHTML=goalHTML(k,0);
+  $('#q-text').innerHTML=k.soal;
+  $('#answers').innerHTML=k.pilih.map((p,i)=>
+    '<div class="ans" data-i="'+i+'"><span class="tag">'+'ABCD'[i]+'</span><span class="lbl">'+p+'</span></div>').join('');
+  $$('#answers .ans').forEach(a=>tap(a,()=>jawab(+a.dataset.i,a)));
+  updBst();
+  show('scr-quiz');
+  Board.setBuah(k.buah);
+  $$('#answers .ans').forEach((a,i)=>{ if(G&&!reduce) G.fromTo(a,{y:26,opacity:0},{y:0,opacity:1,duration:.35,delay:i*.06,ease:'back.out(1.6)'}); });
+}
+function updBst(){
+  $('#cnt-hint').textContent=S.bst.hint;   $('#bst-hint').dataset.empty=S.bst.hint?0:1;
+  $('#cnt-fifty').textContent=S.bst.fifty; $('#bst-fifty').dataset.empty=S.bst.fifty?0:1;
+  $('#cnt-heart').textContent=S.bst.heart; $('#bst-heart').dataset.empty=S.bst.heart?0:1;
+}
+function jawab(i, el){
+  if(S.jawab) return;
+  const k=KUIZ[S.kuizIdx];
+  if(i===k.jwb){
+    S.jawab=true;
+    el.classList.add('ok'); Audio_.play('betul'); toast('BETUL!',true);
+    $$('#answers .ans').forEach(a=>{ if(a!==el) a.classList.add('dim'); });
+    $('#goal-row').innerHTML=goalHTML(k,k.perlu);
+    Board.petik(k.perlu, ()=>{ Board.raikan(); setTimeout(menang,450); });
+  }else{
+    el.classList.add('no'); el.classList.add('dim');
+    Audio_.play('salah'); toast('CUBA LAGI');
+    S.salah++; S.cubaan--;
+    $('#moves-num').textContent=Math.max(0,S.cubaan);
+    shakeEl($('#moves-num').closest('.frame'));
+    Board.goyang();
+    if(S.cubaan<=0) setTimeout(kalah,700);
+  }
+}
+function menang(){
+  const k=KUIZ[S.kuizIdx];
+  const bintang = S.salah===0?3 : S.salah===1?2 : 1;
+  const markah = bintang*400 + (3-S.salah)*120 + k.perlu*30;
+  S.bintang[S.kuizIdx]=Math.max(S.bintang[S.kuizIdx],bintang);
+  S.markah+=markah; S.bakul+=1;
+  S.koleksi[k.buah]=(S.koleksi[k.buah]||0)+k.perlu;
+  unlock(NODES.findIndex(n=>n.k==='kuiz'&&n.i===S.kuizIdx)+1);
+
+  $('#win-lv').textContent='KUIZ '+k.n;
+  $('#win-score').textContent=markah.toLocaleString('ms-MY');
+  $('#win-basket').textContent='+1';
+  $('#win-star').textContent='+'+bintang;
+  $$('#win-stars svg').forEach((s,i)=>s.classList.toggle('off', i>=bintang));
+  Audio_.play('menang');
+  openM('md-win');
+  $$('#win-stars svg').forEach((s,i)=>{
+    if(i<bintang && G && !reduce) G.fromTo(s,{scale:0,rotation:-.5},
+      {scale:1,rotation:0,duration:.5,delay:.18+i*.18,ease:'back.out(2.4)',
+       onStart:()=>Audio_.play('star')});
+  });
+}
+function kalah(){
+  const k=KUIZ[S.kuizIdx];
+  $('#lose-lv').textContent='KUIZ '+k.n;
+  $('#lose-score').textContent='0';
+  $('#lose-tip').textContent=k.tip;
+  Audio_.play('kalah');
+  openM('md-lose');
+}
+
+/* ---------- 11. PENAMAT & BAKUL ---------- */
+function showFinish(){
+  $('#fin-score').textContent=S.markah.toLocaleString('ms-MY');
+  const jum=S.bintang.reduce((a,b)=>a+b,0);
+  $('#fin-stars').innerHTML='<div class="reward"><span class="gem c">⭐</span>'+jum+' / 15</div>';
+  Audio_.play('menang');
+  openM('md-finish');
+  Board.raikan();
+}
+function showBakul(){
+  const rows=KUIZ.map((k,i)=>{
+    const ada=S.bintang[i]>0;
+    return '<div class="shop-row"><span class="gem '+k.gem+'">'+k.buah+'</span>'+
+           '<span class="nm">Kuiz '+k.n+'</span>'+
+           '<span class="pill'+(ada?'':' off')+'">'+(ada?('x'+(S.koleksi[k.buah]||k.perlu)):'—')+'</span></div>';
+  }).join('');
+  $('#bakul-list').innerHTML=rows+
+    '<div class="shop-row"><span class="gem d">🧺</span><span class="nm">Jumlah bakul</span><span class="pill">'+S.bakul+'</span></div>';
+  openM('md-bakul');
+}
+
+/* ---------- 12. IKATAN PERISTIWA ---------- */
+tap($('#btn-play'), ()=>{ renderMap(); show('scr-map'); if(S.buka===1) openM('md-cerita'); });
+tap($('#btn-cerita-go'), ()=>{ closeM('md-cerita'); unlock(1); renderMap(); S.materiIdx=0; showMateri(); });
+
+tap($('#btn-materi-back'), ()=>{ renderMap(); show('scr-map'); });
+tap($('#btn-materi-prev'), ()=>{ if(S.materiIdx>0){ S.materiIdx--; showMateri(); } });
+tap($('#btn-materi-next'), ()=>{
+  const idx=NODES.findIndex(n=>n.k==='materi'&&n.i===S.materiIdx);
+  unlock(idx+1);
+  S.kuizIdx=S.materiIdx; preQuiz();
+});
+
+tap($('#lv-close'), ()=>{ closeM('md-level'); renderMap(); show('scr-map'); });
+tap($('#btn-lv-play'), ()=>{ closeM('md-level'); startQuiz(); });
+
+tap($('#btn-win-next'), ()=>{
+  closeM('md-win');
+  const idx=NODES.findIndex(n=>n.k==='kuiz'&&n.i===S.kuizIdx)+1;
+  unlock(idx); renderMap();
+  const nx=NODES[idx];
+  if(!nx){ show('scr-map'); return; }
+  if(nx.k==='materi'){ S.materiIdx=nx.i; showMateri(); }
+  else if(nx.k==='tamat'){ show('scr-map'); showFinish(); }
+  else show('scr-map');
+});
+tap($('#win-map'), ()=>{ closeM('md-win'); renderMap(); show('scr-map'); });
+tap($('#win-close'), ()=>{ closeM('md-win'); renderMap(); show('scr-map'); });
+
+tap($('#btn-lose-retry'), ()=>{ closeM('md-lose'); startQuiz(); });
+tap($('#lose-map'), ()=>{ closeM('md-lose'); renderMap(); show('scr-map'); });
+tap($('#lose-close'), ()=>{ closeM('md-lose'); renderMap(); show('scr-map'); });
+
+tap($('#btn-bakul'), showBakul);
+tap($('#bakul-close'), ()=>closeM('md-bakul'));
+
+tap($('#btn-fin-map'), ()=>{ closeM('md-finish'); renderMap(); show('scr-map'); });
+tap($('#btn-fin-again'), ()=>{
+  closeM('md-finish');
+  S.buka=1; S.bintang=[0,0,0,0,0]; S.markah=0; S.bakul=0; S.koleksi={};
+  S.bst={hint:2,fifty:1,heart:1};
+  renderMap(); show('scr-splash');
+});
+
+['#btn-set-splash','#btn-set-map','#btn-set-materi','#btn-set-quiz'].forEach(s=>tap($(s),()=>openM('md-set')));
+tap($('#set-close'), ()=>closeM('md-set'));
+tap($('#btn-set-back'), ()=>closeM('md-set'));
+tap($('#btn-set-quit'), ()=>{ closeM('md-set'); show('scr-splash'); });
+tap($('#tg-sfx'), ()=>{ S.sfx=!S.sfx; const t=$('#tg-sfx'); t.classList.toggle('on',S.sfx);
+  t.querySelector('.txt').textContent=S.sfx?'ON':'OFF'; });
+tap($('#tg-music'), ()=>{ S.music=!S.music; const t=$('#tg-music'); t.classList.toggle('on',S.music);
+  t.querySelector('.txt').textContent=S.music?'ON':'OFF'; Audio_.music(S.music); });
+
+/* penggalak */
+tap($('#bst-hint'), ()=>{ if(!S.bst.hint) return; S.bst.hint--; updBst(); toast('PETUNJUK'); 
+  setTimeout(()=>{ $('#q-text').innerHTML=KUIZ[S.kuizIdx].soal+'<br><span style="font-size:14px">💡 '+KUIZ[S.kuizIdx].tip+'</span>'; },200); });
+tap($('#bst-fifty'), ()=>{
+  if(!S.bst.fifty||S.jawab) return; S.bst.fifty--; updBst();
+  const k=KUIZ[S.kuizIdx];
+  const salah=$$('#answers .ans').filter(a=>+a.dataset.i!==k.jwb && !a.classList.contains('dim'));
+  salah.slice(0,2).forEach(a=>a.classList.add('dim'));
+  toast('BUANG 2 SALAH',true);
+});
+tap($('#bst-heart'), ()=>{ if(!S.bst.heart) return; S.bst.heart--; S.cubaan++; 
+  $('#moves-num').textContent=S.cubaan; updBst(); toast('+1 CUBAAN',true); pop($('#moves-num')); });
+
+/* ---------- 13. MULA ---------- */
+window.addEventListener('pointerdown', ()=>Audio_.siap(), {once:true});
+window.addEventListener('load', ()=>{
+  initPhaser();
+  renderMap();
+  if(G && !reduce){
+    G.from('.logo-line1',{y:-40,opacity:0,duration:.6,ease:'back.out(1.8)'});
+    G.from('.logo-line2',{y:-30,opacity:0,duration:.6,delay:.12,ease:'back.out(1.8)'});
+    G.from('.logo-sub',{scale:.5,opacity:0,duration:.5,delay:.3,ease:'back.out(2)'});
+    G.from('#btn-play',{scale:0,duration:.6,delay:.42,ease:'back.out(2.2)'});
+    G.to('#btn-play',{scale:1.06,duration:.85,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.1});
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Cipta! — Reka Bentuk &amp; Teknologi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3E63C7; --bg:#DCE6FA; --panel:#EAF1FF; --pink:#FF7BB0;
+    --yellow:#FFCB4D; --sky:#5B9BF0; --white:#FFFFFF;
+    --muted:#5C71A8; --muted2:#6F82B0; --body:#43518A;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; background:var(--bg); overscroll-behavior:none; }
+  body{
+    font-family:'Nunito',system-ui,sans-serif; color:var(--blue);
+    -webkit-font-smoothing:antialiased;
+  }
+  .disp{ font-family:'Fredoka',system-ui,sans-serif; font-weight:600; }
+  button{ font-family:inherit; }
+
+  #shell{
+    min-height:100dvh;
+    display:flex; align-items:stretch; justify-content:center;
+    background:radial-gradient(circle at 20% 10%, #F2F6FF 0%, #DCE6FA 65%);
+  }
+  #brand{ display:none; }
+
+  .phone{
+    width:100%; max-width:460px;
+    min-height:100dvh;
+    background:var(--panel);
+    position:relative; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+
+  /* On roomier screens, frame it like a device instead of edge-to-edge */
+  @media (min-width:640px){
+    #shell{ align-items:center; padding:32px 16px; gap:22px; flex-direction:column; }
+    #brand{ display:flex; align-items:center; gap:12px; }
+    #brand .dot{ width:30px; height:30px; border-radius:10px; background:var(--pink); border:2.5px solid var(--blue); }
+    #brand .word{ font-size:20px; color:var(--blue); letter-spacing:-.01em; }
+    .phone{
+      min-height:0; height:min(860px, 88dvh);
+      border-radius:42px; border:3px solid var(--blue);
+      box-shadow:0 14px 0 -6px rgba(62,99,199,.12), 0 24px 46px rgba(62,99,199,.28);
+    }
+  }
+
+  .screen{ flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .screen::-webkit-scrollbar{ width:0; height:0; }
+
+  .safe-top{ padding-top:max(22px, env(safe-area-inset-top)); }
+  .nav-safe{ padding-bottom:max(14px, env(safe-area-inset-bottom)); }
+
+  .tag{ font-size:12px; font-weight:800; letter-spacing:.16em; color:var(--muted); }
+  .card{ background:var(--white); border:2.5px solid var(--blue); border-radius:22px; box-shadow:0 4px 0 var(--blue); }
+  .btn{
+    border:2.5px solid var(--blue); border-radius:22px; box-shadow:0 5px 0 var(--blue);
+    font-family:'Fredoka',system-ui,sans-serif; font-weight:600; font-size:18px;
+    text-align:center; padding:16px; cursor:pointer; user-select:none;
+    transition:transform .12s ease; -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{ transform:translateY(5px); box-shadow:0 0 0 var(--blue); }
+  .rowcard{
+    display:flex; align-items:center; gap:14px; padding:14px; cursor:pointer;
+    background:var(--white); border:2.5px solid var(--blue); border-radius:24px; box-shadow:0 4px 0 var(--blue);
+    transition:transform .12s ease;
+  }
+  .rowcard:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--blue); }
+
+  .pill{ padding:9px 15px; border-radius:999px; border:2.5px solid var(--blue); font-weight:800; font-size:14px; }
+
+  .bot{ position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--white); border:2.5px solid var(--blue); flex-shrink:0; }
+  .bot .cap{ position:absolute; top:0; left:0; right:0; background:var(--yellow); border-bottom:2.5px solid var(--blue); }
+  .bot .cheek{ position:absolute; border-radius:50%; background:var(--pink); }
+  .bot .eyes{ display:flex; }
+  .bot .eye{ border-radius:20px; background:var(--blue); animation:blink 5s infinite; }
+  .bot .mouth{ border:2.5px solid var(--blue); border-top:none; }
+
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:none; } }
+  @keyframes popIn{ 0%{ opacity:0; transform:scale(.86);} 62%{ transform:scale(1.03);} 100%{ opacity:1; transform:scale(1);} }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-7px);} }
+  @keyframes wiggle{ 0%,100%{ transform:rotate(0deg);} 30%{ transform:rotate(-5deg);} 70%{ transform:rotate(5deg);} }
+  @keyframes slideIn{ from{ opacity:0; transform:translateX(24px);} to{ opacity:1; transform:none; } }
+  @keyframes blink{ 0%,92%,100%{ transform:scaleY(1);} 96%{ transform:scaleY(.12);} }
+  .anim-rise{ animation:riseIn .4s cubic-bezier(.2,.8,.3,1) both; }
+  .anim-pop{ animation:popIn .4s cubic-bezier(.2,.8,.3,1) both; }
+  .anim-slide{ animation:slideIn .28s cubic-bezier(.2,.8,.3,1) both; }
+  .anim-float{ animation:floaty 4s ease-in-out infinite; }
+  .anim-wiggle{ animation:wiggle 3s ease-in-out infinite; }
+
+  .navbar{
+    position:absolute; left:12px; right:12px; bottom:0;
+    margin-bottom:14px;
+    display:flex; gap:8px; padding:8px;
+    background:var(--white); border:2.5px solid var(--blue); border-radius:26px; box-shadow:0 5px 0 var(--blue);
+  }
+  .navitem{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:9px 0; border-radius:19px; cursor:pointer; }
+  .navitem .ic{ width:20px; height:20px; }
+  .navitem .lb{ font-size:12px; font-weight:800; }
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="brand"><div class="dot"></div><div class="disp word">Cipta! — Aplikasi Reka Bentuk &amp; Teknologi</div></div>
+  <div class="phone" id="phone"></div>
+</div>
+
+<script>
+const ANS = { 1:'b', 2:'c', 3:'b', 4:'b', 5:'b' };
+const LETTERS = ['a','b','c','d'];
+const NAMA = 'Aisyah';
+const TUNJUK_TIP = true;
+const INSTANT = true;
+
+let state = { tab:'belajar', screen:'home', materi:0, done:{}, qi:1, picked:{}, result:false };
+function setState(patch){
+  state = Object.assign({}, state, typeof patch === 'function' ? patch(state) : patch);
+  render();
+}
+
+function esc(s){ return s; }
+
+function bot({size, cap, faceBorder='var(--blue)', shape='22%', cheekTint=true, wiggle=false, float=false}){
+  const capH = Math.round(size*0.24);
+  const cheekY = Math.round(size*0.565);
+  const cheekX = Math.round(size*0.12);
+  const cheekW = Math.round(size*0.17);
+  const cheekH = Math.round(size*0.09);
+  const gap = Math.round(size*0.19);
+  const eyeW = Math.round(size*0.12);
+  const eyeH = Math.round(size*0.155);
+  const mouthW = Math.round(size*0.21);
+  const mouthH = Math.round(size*0.09);
+  const cls = 'bot' + (wiggle?' anim-wiggle':'') + (float?' anim-float':'');
+  return `<div class="${cls}" style="width:${size}px;height:${size}px;border-radius:${shape}">
+    <div class="cap" style="height:${capH}px;background:${cap}"></div>
+    <div class="cheek" style="left:${cheekX}px;top:${cheekY}px;width:${cheekW}px;height:${cheekH}px"></div>
+    <div class="cheek" style="right:${cheekX}px;top:${cheekY}px;width:${cheekW}px;height:${cheekH}px"></div>
+    <div style="margin-top:${Math.round(size*0.19)}px;display:flex;flex-direction:column;align-items:center">
+      <div class="eyes" style="gap:${gap}px">
+        <div class="eye" style="width:${eyeW}px;height:${eyeH}px"></div>
+        <div class="eye" style="width:${eyeW}px;height:${eyeH}px"></div>
+      </div>
+      <div class="mouth" style="width:${mouthW}px;height:${mouthH}px;border-radius:0 0 ${mouthW}px ${mouthW}px;margin-top:3px"></div>
+    </div>
+  </div>`;
+}
+
+function moduleIcon(size, cap, shape){ return bot({size, cap, shape}); }
+
+function computeDerived(){
+  const s = state;
+  const doneCount = [1,2,3,4,5].filter(n=>s.done[n]).length;
+  const score = [1,2,3,4,5].filter(q=>s.picked[q]===ANS[q]).length;
+  const answered = s.picked[s.qi] !== undefined;
+  const badgeCount = doneCount + (score>=4?1:0);
+  return { doneCount, score, answered, badgeCount };
+}
+
+/* ---------- Screens ---------- */
+
+function homeScreen(){
+  const { doneCount } = computeDerived();
+  const pct = (doneCount/5)*100;
+  const materiList = [
+    {n:1, cap:'#FFCB4D', shape:'32%', title:'Apakah RBT?'},
+    {n:2, cap:'#FF7BB0', shape:'50%', title:'Ciri Produk Yang Baik'},
+    {n:3, cap:'#5B9BF0', shape:'32%', title:'Alat dan Bahan'},
+    {n:4, cap:'#FFCB4D', shape:'50%', title:'Proses Hasilkan Produk'},
+    {n:5, cap:'#FF7BB0', shape:'32% 32% 46% 46%', title:'Keselamatan Bengkel'},
+  ];
+  const rows = materiList.map((m,i)=>{
+    const done = state.done[m.n];
+    return `<div class="rowcard anim-rise" style="animation-delay:${0.06+i*0.04}s" data-action="open" data-materi="${m.n}">
+      ${moduleIcon(56, m.cap, m.shape)}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)">BAHAN ${String(m.n).padStart(2,'0')}</div>
+        <div class="disp" style="font-size:18px;line-height:1.2;margin-top:2px">${m.title}</div>
+      </div>
+      <div style="width:30px;height:30px;border-radius:50%;border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex-shrink:0;background:${done?'#5B9BF0':'#FFFFFF'};color:${done?'#fff':'var(--blue)'}">${done?'✓':''}</div>
+    </div>`;
+  }).join('');
+
+  const tip = TUNJUK_TIP ? `
+    <div class="card anim-rise" style="margin:22px 18px 0;padding:18px;background:var(--yellow);cursor:pointer;display:flex;align-items:center;gap:14px" data-action="opentip">
+      ${bot({size:46, cap:'#fff', shape:'50%', wiggle:true})}
+      <div>
+        <div class="disp" style="font-size:19px;line-height:1.1">Tahukah Anda?</div>
+        <div style="font-size:14px;font-weight:700;opacity:.75;margin-top:2px">Idea mudah boleh jadi produk hebat.</div>
+      </div>
+    </div>` : '';
+
+  return `
+  <div class="screen safe-top" style="padding-bottom:118px">
+    <div class="anim-rise" style="padding:0 18px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div>
+        <div class="tag">JOM BELAJAR</div>
+        <div class="disp" style="font-size:31px;line-height:1.08;margin-top:6px">Hai, ${NAMA}!</div>
+        <div style="font-size:15px;font-weight:600;color:var(--muted2);margin-top:4px">Hari ini kita reka sesuatu.</div>
+      </div>
+      ${bot({size:58, cap:'#FFCB4D', shape:'26%', float:true})}
+    </div>
+
+    <div class="anim-rise" style="margin:18px 18px 0;padding:18px;border-radius:24px;background:var(--sky);border:2.5px solid var(--blue);box-shadow:0 5px 0 var(--blue);color:#EAF1FF;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-26px;top:-26px;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.22)"></div>
+      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.85">KEMAJUAN KAMU</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;margin-top:6px">
+        <div class="disp" style="font-size:36px;line-height:1">${doneCount}</div>
+        <div style="font-size:15px;font-weight:700;padding-bottom:6px">/ 5 bahan selesai</div>
+      </div>
+      <div style="margin-top:12px;height:14px;border-radius:9px;background:rgba(62,99,199,.28);border:2px solid var(--blue);overflow:hidden">
+        <div style="height:100%;background:var(--yellow);border-radius:6px;transition:width .5s ease;width:${pct}%"></div>
+      </div>
+    </div>
+
+    <div style="padding:24px 18px 10px" class="tag">MODUL PEMBELAJARAN</div>
+    <div style="padding:0 18px;display:flex;flex-direction:column;gap:12px">${rows}</div>
+
+    ${tip}
+
+    <div class="anim-rise" style="margin:12px 18px 0;padding:20px;border-radius:26px;background:var(--blue);box-shadow:0 5px 0 var(--blue);color:#EAF1FF;cursor:pointer;position:relative;overflow:hidden" data-action="gokuiz">
+      <div style="position:absolute;right:-18px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.22)"></div>
+      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.85">CABARAN</div>
+      <div class="disp" style="font-size:24px;margin-top:4px">Kuiz Interaktif</div>
+      <div style="font-size:14px;font-weight:700;opacity:.85;margin-top:2px">5 soalan · uji kefahaman kamu</div>
+      <div style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--blue);border:2.5px solid var(--blue);border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px">Mula Kuiz →</div>
+    </div>
+  </div>`;
+}
+
+function materiHeader(num, title, bg, textColor, circleOpacity){
+  return `<div style="background:${bg};border-bottom:2.5px solid var(--blue);border-radius:0 0 32px 32px;padding:0 18px 26px;color:${textColor};position:relative;overflow:hidden" class="safe-top">
+    <div style="position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,${circleOpacity})"></div>
+    <div style="width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;cursor:pointer;position:relative" data-action="back">←</div>
+    <div style="font-size:12px;font-weight:800;letter-spacing:.16em;margin-top:16px;opacity:.85">BAHAN ${String(num).padStart(2,'0')}</div>
+    <div class="disp" style="font-size:29px;line-height:1.12;margin-top:6px">${title}</div>
+  </div>`;
+}
+
+function finishBtn(){
+  return `<div class="btn anim-none" style="margin:26px 18px 0;background:var(--sky);color:#fff" data-action="selesai">Saya Sudah Faham!</div>`;
+}
+
+function m1Screen(){
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    ${materiHeader(1,'Apakah Reka Bentuk dan Teknologi?','var(--pink)','#fff',.22)}
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Reka Bentuk dan Teknologi, atau singkatannya <b>RBT</b>, ialah mata pelajaran yang mengajar murid cara mereka bentuk, mencipta, membina dan menambah baik sesuatu produk supaya dapat digunakan dalam kehidupan harian.</div>
+    <div style="padding:20px 18px 0" class="disp" style="font-size:20px">Produk di sekeliling kita</div>
+    <div style="padding:12px 18px 0;display:flex;flex-wrap:wrap;gap:9px">
+      <div class="pill" style="background:var(--yellow)">Kerusi</div>
+      <div class="pill" style="background:var(--sky)">Meja</div>
+      <div class="pill" style="background:var(--pink)">Botol air</div>
+      <div class="pill" style="background:var(--sky);color:#fff">Beg sekolah</div>
+      <div class="pill" style="background:var(--yellow)">Basikal</div>
+      <div class="pill" style="background:var(--blue);color:#fff">Telefon pintar</div>
+    </div>
+    <div class="card" style="margin:18px 18px 0;padding:16px;font-size:15px;font-weight:700;line-height:1.55">Semua produk ini dihasilkan melalui <b>proses mereka bentuk</b> sebelum digunakan oleh orang ramai.</div>
+    <div style="padding:24px 18px 0" class="disp"><span style="font-size:20px">Selain menghasilkan produk, murid belajar:</span></div>
+    <div style="padding:12px 18px 0;display:flex;flex-direction:column;gap:10px">
+      ${['Berfikir secara kreatif','Menyelesaikan masalah','Membuat keputusan','Bekerjasama dalam kumpulan','Menggunakan alatan dengan betul'].map((t,i)=>`
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border:2.5px solid var(--blue);border-radius:18px;font-weight:800;font-size:15px"><div style="width:12px;height:12px;border-radius:50%;background:${['#FF7BB0','#5B9BF0','#5B9BF0','#FF7BB0','#3E63C7'][i]};flex-shrink:0"></div>${t}</div>`).join('')}
+    </div>
+    <div style="margin:22px 18px 0;padding:18px;background:var(--blue);color:#EAF1FF;border-radius:22px;font-size:15px;font-weight:700;line-height:1.55">RBT bukan sekadar menghasilkan barang yang cantik — tetapi produk yang <b style="color:#FFCB4D">berguna, selamat</b> dan memenuhi keperluan pengguna.</div>
+    ${finishBtn()}
+  </div>`;
+}
+
+function m2Screen(){
+  const items = [
+    {n:1,bg:'#FF7BB0',color:'#fff',title:'Selamat digunakan',body:'Produk tidak mempunyai bahagian tajam atau berbahaya.',ex:'Contoh: Kerusi mestilah kukuh supaya tidak mudah patah.',exbg:'#FFF4D6'},
+    {n:2,bg:'#5B9BF0',color:'var(--blue)',title:'Mudah digunakan',body:'Produk hendaklah mudah difahami oleh pengguna.',ex:'Contoh: Botol air mudah dibuka dan ditutup.',exbg:'#E6EFFF'},
+    {n:3,bg:'#FF7BB0',color:'var(--blue)',title:'Cantik',body:'Produk yang menarik akan disukai oleh pengguna.',ex:'Contoh: Bekas pensel mempunyai warna yang menarik.',exbg:'#FFE9F2'},
+    {n:4,bg:'#FFCB4D',color:'var(--blue)',title:'Tahan lama',body:'Produk perlu dibuat daripada bahan berkualiti supaya tidak mudah rosak.'},
+    {n:5,bg:'#5B9BF0',color:'#fff',title:'Mesra alam',body:'Produk yang boleh dikitar semula lebih baik untuk alam sekitar.',ex:'Contoh: Menggunakan kotak terpakai untuk menghasilkan kraftangan.',exbg:'#E6EFFF'},
+  ];
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    ${materiHeader(2,'Ciri-Ciri Produk Yang Baik','var(--sky)','#fff',.22)}
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Sebelum menghasilkan sesuatu produk, kita perlu tahu apakah ciri-ciri produk yang baik.</div>
+    <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:12px">
+      ${items.map(it=>`
+      <div class="card anim-pop" style="padding:16px">
+        <div style="display:flex;align-items:center;gap:11px"><div style="width:32px;height:32px;border-radius:11px;background:${it.bg};border:2.5px solid var(--blue);color:${it.color};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">${it.n}</div><div class="disp" style="font-size:19px">${it.title}</div></div>
+        <div style="margin-top:9px;font-size:15px;font-weight:600;line-height:1.55;color:var(--body)">${it.body}</div>
+        ${it.ex?`<div style="margin-top:10px;padding:10px 12px;background:${it.exbg};border-radius:14px;font-size:14px;font-weight:800">${it.ex}</div>`:''}
+      </div>`).join('')}
+    </div>
+    ${finishBtn()}
+  </div>`;
+}
+
+function m3Screen(){
+  const tools = [
+    {ic:'✂',bg:'#FF7BB0',name:'Gunting',d:'Memotong kertas atau kad.'},
+    {ic:'📏',bg:'#FFCB4D',name:'Pembaris',d:'Mengukur panjang.'},
+    {ic:'✏',bg:'#5B9BF0',name:'Pensel',d:'Membuat lakaran.'},
+    {ic:'🧽',bg:'#FF7BB0',name:'Pemadam',d:'Memadam kesilapan.'},
+    {ic:'🖇',bg:'#3E63C7',name:'Gam',d:'Melekatkan bahan.'},
+  ];
+  const materials = [
+    {t:'Kertas warna',bg:'#FF7BB0'},{t:'Kad manila',bg:'#FFCB4D'},{t:'Kotak',bg:'#fff'},
+    {t:'Kayu aiskrim',bg:'#5B9BF0',c:'#fff'},{t:'Straw',bg:'#5B9BF0'},{t:'Benang',bg:'#fff'},
+    {t:'Span',bg:'#FF7BB0',c:'#fff'},{t:'Plastik',bg:'#3E63C7',c:'#fff'},
+  ];
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    ${materiHeader(3,'Alat dan Bahan Dalam RBT','var(--sky)','var(--blue)',.4)}
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Semasa menghasilkan sesuatu produk, kita menggunakan pelbagai alat dan bahan.</div>
+    <div style="padding:20px 18px 0" class="disp"><span style="font-size:20px">Contoh alat</span></div>
+    <div style="padding:12px 18px 0;display:flex;flex-direction:column;gap:10px">
+      ${tools.map(t=>`<div style="display:flex;align-items:center;gap:13px;padding:12px 14px;background:#fff;border:2.5px solid var(--blue);border-radius:20px;box-shadow:0 4px 0 var(--blue)">
+        <div style="width:44px;height:44px;border-radius:15px;background:${t.bg};border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0">${t.ic}</div>
+        <div><div class="disp" style="font-size:17px">${t.name}</div><div style="font-size:14px;font-weight:700;color:var(--muted2)">${t.d}</div></div>
+      </div>`).join('')}
+    </div>
+    <div style="padding:22px 18px 0" class="disp"><span style="font-size:20px">Contoh bahan</span></div>
+    <div style="padding:12px 18px 0;display:flex;flex-wrap:wrap;gap:9px">
+      ${materials.map(m=>`<div class="pill" style="background:${m.bg};${m.c?`color:${m.c}`:''}">${m.t}</div>`).join('')}
+    </div>
+    <div style="margin:20px 18px 0;padding:16px;background:var(--blue);color:#EAF1FF;border-radius:22px;font-size:15px;font-weight:700;line-height:1.55">Pemilihan bahan bergantung kepada <b style="color:#5B9BF0">jenis produk</b> yang ingin dihasilkan.</div>
+    ${finishBtn()}
+  </div>`;
+}
+
+function m4Screen(){
+  const steps = [
+    {n:1,bg:'#FF7BB0',c:'#fff',t:'Kenal pasti masalah',d:'Contoh: pensel selalu berselerak di atas meja.'},
+    {n:2,bg:'#FFCB4D',c:'var(--blue)',t:'Menjana idea',d:'Fikirkan beberapa cara. Contoh: membuat bekas pensel daripada kotak terpakai.'},
+    {n:3,bg:'#5B9BF0',c:'var(--blue)',t:'Melakar reka bentuk',d:'Lakaran membantu kita melihat rupa produk sebelum membinanya.'},
+    {n:4,bg:'#FF7BB0',c:'var(--blue)',t:'Memilih alat dan bahan',d:'Contoh: kotak, gam, gunting dan kertas warna.'},
+    {n:5,bg:'#5B9BF0',c:'#fff',t:'Menghasilkan produk',d:'Bina mengikut lakaran. Pastikan setiap langkah dilakukan dengan kemas.'},
+    {n:6,bg:'#3E63C7',c:'#fff',t:'Menguji produk',d:'Periksa sama ada produk boleh digunakan. Jika ada masalah, lakukan penambahbaikan.'},
+  ];
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    ${materiHeader(4,'Proses Menghasilkan Produk','var(--blue)','#fff',.22)}
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Sebelum menghasilkan sesuatu produk, kita perlu mengikuti enam langkah ini.</div>
+    <div style="padding:16px 18px 0;display:flex;flex-direction:column">
+      ${steps.map((s,i)=>`<div style="display:flex;gap:14px">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+          <div style="width:38px;height:38px;border-radius:50%;background:${s.bg};border:2.5px solid var(--blue);color:${s.c};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px">${s.n}</div>
+          ${i<steps.length-1?'<div style="flex:1;width:3px;background:var(--blue);opacity:.2"></div>':''}
+        </div>
+        <div style="flex:1;padding-bottom:${i<steps.length-1?'16px':'0'}">
+          <div class="disp" style="font-size:19px">${s.t}</div>
+          <div style="margin-top:6px;padding:11px 13px;background:#fff;border:2.5px solid var(--blue);border-radius:18px;font-size:14px;font-weight:700;line-height:1.5">${s.d}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    ${finishBtn()}
+  </div>`;
+}
+
+function m5Screen(){
+  const rules = ['Mendengar arahan guru','Menggunakan gunting dengan berhati-hati','Tidak bermain semasa menggunakan alatan','Menyimpan alat selepas digunakan','Membersihkan kawasan kerja','Memakai apron jika diperlukan','Melaporkan kepada guru jika berlaku kemalangan'];
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    ${materiHeader(5,'Keselamatan Semasa Aktiviti RBT','var(--pink)','var(--blue)',.4)}
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Keselamatan sangat penting semasa menjalankan aktiviti RBT. Sentiasa amalkan langkah berikut.</div>
+    <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:10px">
+      ${rules.map(r=>`<div style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:2.5px solid var(--blue);border-radius:20px;box-shadow:0 4px 0 var(--blue);font-weight:800;font-size:15px">
+        <div style="width:26px;height:26px;border-radius:50%;background:#5B9BF0;border:2.5px solid var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">✓</div>${r}</div>`).join('')}
+    </div>
+    <div style="margin:20px 18px 0;padding:18px;background:var(--blue);color:#EAF1FF;border-radius:22px;font-size:15px;font-weight:700;line-height:1.55">Dengan menjaga keselamatan, aktiviti pembelajaran menjadi lebih <b style="color:#FF7BB0">menyeronokkan</b> dan selamat.</div>
+    ${finishBtn()}
+  </div>`;
+}
+
+function tipScreen(){
+  const cards = [
+    {ic:'📱',bg:'#3E63C7',c:'#fff',t:'Telefon pintar'},
+    {ic:'🚲',bg:'#5B9BF0',c:'var(--blue)',t:'Basikal'},
+    {ic:'🪑',bg:'#FF7BB0',c:'var(--blue)',t:'Kerusi'},
+    {ic:'🎒',bg:'#5B9BF0',c:'#fff',t:'Beg sekolah'},
+  ];
+  return `<div class="screen anim-slide" style="padding-bottom:34px">
+    <div style="background:var(--yellow);border-bottom:2.5px solid var(--blue);border-radius:0 0 32px 32px;padding:0 18px 26px;position:relative;overflow:hidden" class="safe-top">
+      <div class="anim-float" style="position:absolute;right:-24px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.5)"></div>
+      <div style="width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;cursor:pointer;position:relative" data-action="back">←</div>
+      <div style="font-size:12px;font-weight:800;letter-spacing:.16em;margin-top:16px;opacity:.7">BONUS</div>
+      <div class="disp" style="font-size:29px;line-height:1.12;margin-top:6px">Tahukah Anda?</div>
+    </div>
+    <div style="padding:22px 18px 0;font-size:16px;line-height:1.62;font-weight:600;color:var(--body)">Banyak produk di sekeliling kita bermula daripada satu idea yang mudah.</div>
+    <div style="padding:16px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      ${cards.map(c=>`<div class="anim-pop" style="padding:18px 14px;background:${c.bg};border:2.5px solid var(--blue);border-radius:22px;box-shadow:0 4px 0 var(--blue);text-align:center;color:${c.c}">
+        <div style="font-size:30px">${c.ic}</div><div class="disp" style="font-size:17px;margin-top:6px">${c.t}</div>
+      </div>`).join('')}
+    </div>
+    <div style="margin:20px 18px 0;padding:18px;background:var(--blue);color:#EAF1FF;border-radius:22px;font-size:15px;font-weight:700;line-height:1.6">Semuanya direka oleh seseorang yang kreatif dan berani mencuba idea baharu. Mungkin suatu hari nanti <b style="color:#FFCB4D">anda</b> juga menjadi pereka bentuk atau jurutera yang menghasilkan produk hebat untuk masyarakat.</div>
+    <div class="btn" style="margin:26px 18px 0;background:var(--yellow)" data-action="back">Kembali</div>
+  </div>`;
+}
+
+const QUESTIONS = {
+  1:{q:'Apakah maksud RBT?',bg:'#FFCB4D',c:'var(--blue)',opts:{a:'Mata pelajaran tentang muzik',b:'Mata pelajaran yang mengajar mereka bentuk dan menghasilkan produk',c:'Mata pelajaran tentang sukan',d:'Mata pelajaran tentang memasak'}},
+  2:{q:'Antara berikut, yang manakah ciri produk yang baik?',bg:'#5B9BF0',c:'var(--blue)',opts:{a:'Mudah rosak',b:'Berbahaya',c:'Selamat digunakan',d:'Sukar digunakan'}},
+  3:{q:'Alat manakah digunakan untuk memotong kertas?',bg:'#FF7BB0',c:'var(--blue)',opts:{a:'Pembaris',b:'Gunting',c:'Gam',d:'Pensel'}},
+  4:{q:'Apakah langkah pertama dalam menghasilkan produk?',bg:'#5B9BF0',c:'#fff',opts:{a:'Menguji produk',b:'Kenal pasti masalah',c:'Menghias produk',d:'Menjual produk'}},
+  5:{q:'Apakah yang perlu dilakukan semasa aktiviti RBT?',bg:'#FF7BB0',c:'#fff',opts:{a:'Bermain dengan alatan',b:'Mengikut arahan guru',c:'Berlari di dalam bengkel',d:'Meninggalkan tempat kerja yang bersepah'}},
+};
+
+function quizScreen(){
+  const { score, answered } = computeDerived();
+  const qi = state.qi;
+  const Q = QUESTIONS[qi];
+  const pick = state.picked[qi];
+
+  const pips = [1,2,3,4,5].map(q=>{
+    const p = state.picked[q];
+    let color = p===undefined ? (q===qi ? 'var(--yellow)' : '#fff') : (INSTANT ? (p===ANS[q] ? '#5B9BF0' : '#FF7BB0') : 'var(--blue)');
+    return `<div style="flex:1;height:10px;border-radius:6px;border:2px solid var(--blue);background:${color}"></div>`;
+  }).join('');
+
+  const opts = LETTERS.map(l=>{
+    let bg='#FFFFFF', bd='var(--blue)', mark='';
+    if(pick !== undefined){
+      if(!INSTANT){
+        if(pick===l){ bg='#FFE9B0'; mark='•'; }
+        else { bg='#EDF1FA'; bd='#C3D0EA'; }
+      } else if(l===ANS[qi]){
+        bg = pick===l ? '#C7E0FF' : '#EDF4FF'; bd='#5B9BF0'; mark='✓';
+      } else if(pick===l){
+        bg='#FFDCEB'; bd='#FF7BB0'; mark='✕';
+      } else {
+        bg='#EDF1FA'; bd='#C3D0EA';
+      }
+    }
+    return `<div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;border:2.5px solid ${bd};cursor:pointer;font-weight:800;font-size:15px;line-height:1.35;background:${bg}" data-action="pick" data-q="${qi}" data-l="${l}">
+      <div style="width:28px;height:28px;border-radius:50%;border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:rgba(255,255,255,.75)">${mark}</div>${Q.opts[l]}</div>`;
+  }).join('');
+
+  const nextLabel = qi===5 ? 'Lihat Keputusan →' : 'Soalan Seterusnya →';
+
+  return `<div class="screen anim-rise safe-top" style="padding:0 18px 118px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <div class="tag">KUIZ INTERAKTIF</div>
+        <div class="disp" style="font-size:26px;margin-top:4px">Soalan ${qi} / 5</div>
+      </div>
+      <div style="width:52px;height:52px;border-radius:18px;background:var(--blue);border:2.5px solid var(--blue);box-shadow:0 4px 0 var(--blue);color:#fff;display:flex;align-items:center;justify-content:center" class="disp"><span style="font-size:22px">${score}</span></div>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:16px">${pips}</div>
+    <div class="anim-slide">
+      <div style="margin-top:22px;padding:20px;background:${Q.bg};color:${Q.c};border:2.5px solid var(--blue);border-radius:24px;box-shadow:0 5px 0 var(--blue)" class="disp"><span style="font-size:22px;line-height:1.25">${Q.q}</span></div>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:11px">${opts}</div>
+    </div>
+    ${answered ? `<div class="btn anim-pop" style="margin-top:20px;background:var(--blue);color:#EAF1FF" data-action="next">${nextLabel}</div>` : ''}
+  </div>`;
+}
+
+function resultScreen(){
+  const { score } = computeDerived();
+  const title = score===5 ? 'Hebat sekali!' : score>=3 ? 'Bagus!' : 'Jom cuba lagi!';
+  const msg = score===5 ? 'Semua jawapan betul. Kamu memang pereka bentuk sejati.'
+    : score>=3 ? 'Kamu sudah faham asas RBT. Ulang kaji sedikit lagi, ya.'
+    : 'Baca semula bahan, kemudian cuba kuiz sekali lagi.';
+  return `<div class="screen anim-rise safe-top" style="padding:0 18px 118px">
+    <div style="text-align:center">
+      ${bot({size:132, cap:'#FFCB4D', shape:'34%'})}
+      <div class="disp" style="font-size:30px;margin-top:22px">${title}</div>
+      <div style="font-size:16px;font-weight:700;color:var(--muted2);margin-top:6px;line-height:1.5">${msg}</div>
+      <div style="margin:22px auto 0;display:inline-flex;align-items:baseline;gap:6px;padding:14px 26px;background:var(--blue);color:#fff;border:2.5px solid var(--blue);border-radius:24px;box-shadow:0 5px 0 var(--blue)">
+        <div class="disp" style="font-size:44px;line-height:1">${score}</div>
+        <div style="font-size:18px;font-weight:800">/ 5 betul</div>
+      </div>
+    </div>
+    <div style="margin-top:26px;display:flex;flex-direction:column;gap:11px">
+      <div class="btn" style="background:var(--sky);color:#fff" data-action="restart">Cuba Lagi</div>
+      <div class="btn" style="background:#fff" data-action="gobelajar">Kembali ke Bahan</div>
+    </div>
+  </div>`;
+}
+
+function bintangScreen(){
+  const { doneCount, score, badgeCount } = computeDerived();
+  const badges = [
+    {n:1,name:'Kenal RBT',cap:'#FFCB4D',shape:'32%'},
+    {n:2,name:'Mata Tajam',cap:'#FF7BB0',shape:'50%'},
+    {n:3,name:'Tukang Alat',cap:'#5B9BF0',shape:'32%'},
+    {n:4,name:'Pereka Muda',cap:'#FFCB4D',shape:'50%'},
+    {n:5,name:'Wira Selamat',cap:'#FF7BB0',shape:'32% 32% 46% 46%'},
+  ];
+  const cards = badges.map(b=>{
+    const earned = !!state.done[b.n];
+    return `<div style="padding:18px 14px;text-align:center;background:#fff;border:2.5px solid var(--blue);border-radius:22px;box-shadow:0 4px 0 var(--blue);opacity:${earned?1:.58}">
+      ${moduleIcon(44, b.cap, b.shape)}<div class="disp" style="font-size:15px;margin-top:9px">${b.name}</div>
+    </div>`;
+  }).join('');
+  const quizEarned = score>=4;
+  return `<div class="screen anim-rise safe-top" style="padding:0 18px 118px">
+    <div class="tag">KOLEKSI KAMU</div>
+    <div class="disp" style="font-size:29px;margin-top:4px">Lencana Pereka</div>
+    <div style="margin-top:18px;padding:20px;background:var(--pink);color:#fff;border:2.5px solid var(--blue);border-radius:24px;box-shadow:0 5px 0 var(--blue);display:flex;align-items:center;gap:16px">
+      <div class="anim-float" style="width:64px;height:64px;border-radius:22px;background:var(--yellow);border:2.5px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center" class="disp"><span style="font-size:26px">${badgeCount}</span></div>
+      <div><div class="disp" style="font-size:21px">Lencana diperoleh</div><div style="font-size:14px;font-weight:700;opacity:.85;margin-top:2px">Habiskan semua bahan dan kuiz untuk 6 lencana.</div></div>
+    </div>
+    <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      ${cards}
+      <div style="padding:18px 14px;text-align:center;background:#fff;border:2.5px solid var(--blue);border-radius:22px;box-shadow:0 4px 0 var(--blue);opacity:${quizEarned?1:.58}">
+        ${bot({size:44,cap:'#5B9BF0',shape:'50%'})}<div class="disp" style="font-size:15px;margin-top:9px">Juara Kuiz</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function navBar(){
+  const show = state.screen==='home' || state.tab!=='belajar';
+  if(!show) return '';
+  const on = {bg:'var(--blue)', fg:'var(--yellow)'};
+  const off = {bg:'transparent', fg:'var(--blue)'};
+  const b = state.tab==='belajar'?on:off, k = state.tab==='kuiz'?on:off, s = state.tab==='bintang'?on:off;
+  return `<div class="navbar nav-safe">
+    <div class="navitem" style="background:${b.bg}" data-action="gobelajar"><div class="ic" style="border-radius:7px;background:${b.fg}"></div><div class="lb" style="color:${b.fg}">Belajar</div></div>
+    <div class="navitem" style="background:${k.bg}" data-action="gokuiz"><div class="ic" style="border-radius:50%;background:${k.fg}"></div><div class="lb" style="color:${k.fg}">Kuiz</div></div>
+    <div class="navitem" style="background:${s.bg}" data-action="gobintang"><div class="ic" style="border-radius:6px;transform:rotate(45deg);background:${s.fg}"></div><div class="lb" style="color:${s.fg}">Lencana</div></div>
+  </div>`;
+}
+
+function render(){
+  let body;
+  if(state.tab==='belajar' && state.screen==='home') body = homeScreen();
+  else if(state.tab==='belajar' && state.screen==='materi' && state.materi===1) body = m1Screen();
+  else if(state.tab==='belajar' && state.screen==='materi' && state.materi===2) body = m2Screen();
+  else if(state.tab==='belajar' && state.screen==='materi' && state.materi===3) body = m3Screen();
+  else if(state.tab==='belajar' && state.screen==='materi' && state.materi===4) body = m4Screen();
+  else if(state.tab==='belajar' && state.screen==='materi' && state.materi===5) body = m5Screen();
+  else if(state.tab==='belajar' && state.screen==='tip') body = tipScreen();
+  else if(state.tab==='kuiz' && !state.result) body = quizScreen();
+  else if(state.tab==='kuiz' && state.result) body = resultScreen();
+  else if(state.tab==='bintang') body = bintangScreen();
+
+  document.getElementById('phone').innerHTML = body + navBar();
+}
+
+document.getElementById('phone').addEventListener('click', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const action = el.dataset.action;
+  if(action==='open') setState({ screen:'materi', materi:Number(el.dataset.materi) });
+  else if(action==='back') setState({ screen:'home' });
+  else if(action==='selesai') setState(st=>({ screen:'home', done:Object.assign({}, st.done, { [st.materi]: true }) }));
+  else if(action==='opentip') setState({ screen:'tip' });
+  else if(action==='gobelajar') setState({ tab:'belajar', screen:'home' });
+  else if(action==='gokuiz') setState({ tab:'kuiz' });
+  else if(action==='gobintang') setState({ tab:'bintang' });
+  else if(action==='pick'){
+    const q = Number(el.dataset.q), l = el.dataset.l;
+    if(state.picked[q] !== undefined) return;
+    setState(st=>({ picked: Object.assign({}, st.picked, { [q]: l }) }));
+  }
+  else if(action==='next') setState(st=> st.qi===5 ? { result:true } : { qi: st.qi+1 });
+  else if(action==='restart') setState({ qi:1, picked:{}, result:false });
+});
+
+render();
+</script>
+</body>
+</html>
