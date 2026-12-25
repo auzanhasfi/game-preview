@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klinik · Tempahan temujanji</title>
+<meta name="description" content="Tempah temujanji klinik: pilih perkhidmatan, doktor, tarikh dan masa, kemudian hantar melalui WhatsApp.">
+<meta name="theme-color" content="#F6F0E4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<a class="langkau" href="#tempah">Terus ke tempahan</a>
+<header class="atas"><div class="lebar">
+  <a class="jenama" href="#utama"><img src="favicon.svg" alt=""><b data-nama></b></a>
+  <nav aria-label="Menu utama"><a href="#perkhidmatan">Perkhidmatan</a><a href="#doktor">Doktor</a><a href="#lokasi">Waktu & lokasi</a><a href="#soalan">Soalan</a><a href="#saya">Tempahan saya <span class="kira" data-kira hidden></span></a></nav>
+  <a class="btn utama" href="#tempah">Tempah</a>
+</div></header>
+<main>
+  <section class="hero lebar" id="utama">
+    <div><p id="status" class="status"></p><h1>Pilih masa anda. Kami sediakan doktornya.</h1><p class="besar">Tempah temujanji untuk diri sendiri, anak atau ibu bapa anda. Pilih perkhidmatan untuk bermula.</p>
+      <form id="borang-cepat" class="cepat"><label for="cepat" class="sr">Perkhidmatan</label><select id="cepat"></select><button class="btn utama">Lihat masa</button></form></div>
+    <div id="bangunan"></div>
+  </section>
+  <section class="lebar" id="perkhidmatan"><div class="tajuk"><h2>Perkhidmatan</h2><div class="tapis" id="tapis" role="group" aria-label="Tapis perkhidmatan"></div></div><div class="servis" id="servis-senarai"></div></section>
+  <section class="lebar" id="tempah"><h2>Tempah temujanji</h2><div class="kad" id="wizard"></div></section>
+  <section class="lebar" id="saya"><h2>Tempahan saya</h2><div id="saya-senarai"></div></section>
+  <section class="lebar" id="doktor"><h2>Doktor kami</h2><div class="doktors" id="doktor-senarai"></div></section>
+  <section class="lebar" id="lokasi"><h2>Waktu & lokasi</h2><div class="lokasi"><div class="kad"><dl class="waktu" id="waktu"></dl><p class="nota" id="rehat"></p></div>
+    <div class="kad gelap"><h3 data-nama></h3><p class="baris"><span data-ik="pin"></span><span id="alamat"></span></p><p class="baris"><span data-ik="telefon"></span><a id="telefon"></a></p><div class="kawalan"><a class="btn daun" id="arah" target="_blank" rel="noopener">Buka peta</a><a class="btn garisgelap" data-wa target="_blank" rel="noopener">Tanya di WhatsApp</a></div><p class="cemas">Kecemasan? Hubungi 999 atau pergi ke hospital terdekat.</p></div></div></section>
+  <section class="lebar" id="soalan"><h2>Soalan lazim</h2><div class="soalan" id="soalan-senarai"></div></section>
+</main>
+<footer class="lebar"><b data-nama></b><span>Tempahan disimpan dalam peranti anda sahaja.</span></footer>
+<nav class="bawah" aria-label="Menu pantas"><a href="#perkhidmatan"><span data-ik="nadi"></span>Perkhidmatan</a><a href="#tempah" class="pusat"><span data-ik="kalendar"></span>Tempah</a><a href="#saya"><span data-ik="beg"></span>Saya <span class="kira" data-kira hidden></span></a><a href="#lokasi"><span data-ik="pin"></span>Lokasi</a></nav>
+<dialog id="dialog"></dialog>
+<script src="js/klinik.js"></script>
+<script src="js/lukisan.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
