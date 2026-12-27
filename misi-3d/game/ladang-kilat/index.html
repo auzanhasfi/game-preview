@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ladang Kilat · Edu Game Labs</title>
+<link rel="icon" href="../../gambar/ikon.svg">
+<!-- ta:head -->
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E2230" media="(prefers-color-scheme: dark)">
+<style id="ta-loader-css">
+  /* Techartist loader (toolkit/brand): the iamtechartist.com home page loader since 2026-12-01 (the user: every project
+     without sound gets "a loader like home page", no Enter). Cream ground, slate when the visitor reads iamtechartist.com
+     dark (else the system's choice); the orange ball bouncing on its ink i, the word, the piece's title, a bar with a live
+     percentage, four small physics sketches moving the way their formulas say (two on phones) and the ©.
+     Pieces WITHOUT sound: loader.done() when ready, and install with --silent (no Enter markup at all).
+     Pieces WITH sound: loader.ready(onEnter) shows Enter + Enter without sound (the click unlocks audio).
+     Critical CSS: inline it so the very first paint is already branded. Same markup hooks as before (loader.js).
+     (Daylight sky 2026-11-29, Bounce 2026-11-18.) Keep in step with techartist-site/site-assets/js/light-loader.js. */
+  #ta-loader { --ld-paper: #F7F4EC; --ld-ink: #121225; --ld-muted: #4A4A62; --ld-track: rgba(18, 18, 37, 0.12);
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; container-type: size;
+    background: var(--ld-paper); color: var(--ld-ink); font: 700 13px/1.4 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: opacity 0.5s ease, visibility 0s 0.55s; }
+  #ta-loader.ta-ld-dark { --ld-paper: #1E2230; --ld-ink: #F7F4EC; --ld-muted: #CBCED9; --ld-track: rgba(247, 244, 236, 0.16); }
+  #ta-loader.ta-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  #ta-loader .ta-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 24px; }
+  #ta-loader .ta-bnc { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  #ta-loader .ta-bnc-mk { position: relative; width: 60px; height: 104px; }
+  #ta-loader .ta-bnc-mk i { position: absolute; left: 20px; bottom: 0; width: 20px; height: 44px; border-radius: 10px; background: var(--ld-ink); }
+  #ta-loader .ta-bnc-mk b { position: absolute; left: 15px; bottom: 50px; width: 30px; height: 30px; border-radius: 50%; background: #FF6A12; transform-origin: 50% 100%; animation: ta-bnc-b 0.9s infinite; }
+  @keyframes ta-bnc-b { 0%, 100% { translate: 0 -48px; scale: 1; animation-timing-function: cubic-bezier(.45, 0, 1, .6); } 46% { translate: 0 0; scale: 1; animation-timing-function: linear; } 52% { translate: 0 1px; scale: 1.28 0.72; animation-timing-function: linear; } 58% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0, .45, .6, 1); } }
+  #ta-loader .ta-bnc svg { display: block; width: 196px; height: auto; color: var(--ld-ink); }
+  #ta-loader .ta-title { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+  #ta-loader .ta-bar { width: 180px; height: 10px; border-radius: 9px; background: var(--ld-track); overflow: hidden; }
+  #ta-loader .ta-bar i { position: relative; display: block; height: 100%; width: calc(var(--ta-p, 0) * 100%); min-width: 14%; border-radius: inherit; background: #FF6A12; overflow: hidden; transition: width 0.35s ease; }
+  #ta-loader .ta-bar i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0)); transform: translateX(-100%); animation: ta-shimmer 1.1s ease-in-out infinite; }
+  #ta-loader.ta-wait .ta-bar i { animation: ta-run 1.3s ease-in-out infinite; }
+  #ta-loader .ta-pct { font: 800 14px/1 Manrope, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+  #ta-loader.ta-ready .ta-pct { display: none; }
+  #ta-loader .ta-msg { max-width: 440px; text-align: center; min-height: 1em; }
+  #ta-loader .ta-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); text-align: center; font-size: 13px; font-weight: 700; }
+  @keyframes ta-shimmer { to { transform: translateX(100%); } }
+  @keyframes ta-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(700%); } }
+  @keyframes ta-fade { from { opacity: 0; } to { opacity: 1; } }
+  /* Enter gate, pieces with sound only: the loader finishes on Enter (the click unlocks sound), with a quiet way in without
+     sound. The site's ink pill (cream in dark) and a plain underlined link. */
+  #ta-loader .ta-go { display: none; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
+  #ta-loader.ta-ready .ta-go { display: flex; animation: ta-fade 0.4s ease both; }
+  #ta-loader.ta-ready .ta-bar { display: none; }
+  #ta-loader .ta-enter { font: 800 15px/1 Manrope, system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    padding: 14px 32px; border-radius: 999px; border: 0; color: var(--ld-paper); background: var(--ld-ink); transition: translate 0.15s ease; }
+  #ta-loader .ta-enter:hover { translate: 0 -2px; }
+  #ta-loader .ta-enter:active { translate: 0 1px; }
+  #ta-loader .ta-enter:focus-visible { outline: 3px solid #FF6A12; outline-offset: 3px; }
+  #ta-loader .ta-quiet { font: 700 13px/1.2 Manrope, system-ui, -apple-system, sans-serif; color: var(--ld-ink); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  /* the four sketches, as on the home page: a pendulum, a ball going round, a spring, a wave */
+  #ta-loader .ta-ph { position: absolute; z-index: 0; margin: 0; display: grid; justify-items: center; gap: 8px; opacity: 0; animation: ta-ph-in 0.9s ease forwards; pointer-events: none; }
+  #ta-loader .ta-ph svg { display: block; width: 168px; height: auto; overflow: visible; }
+  #ta-loader .ta-ph--pend { left: 19%; top: 13%; animation-delay: 0.25s; } #ta-loader .ta-ph--orb { right: 19%; top: 13%; animation-delay: 0.45s; }
+  #ta-loader .ta-ph--spring { left: 19%; bottom: 14%; animation-delay: 0.65s; } #ta-loader .ta-ph--wave { right: 19%; bottom: 14%; animation-delay: 0.85s; }
+  @keyframes ta-ph-in { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
+  #ta-loader .ta-ph .st { fill: none; stroke: var(--ld-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ta-loader .ta-ph .ns { vector-effect: non-scaling-stroke; }
+  #ta-loader .ta-ph .gd { fill: none; stroke: var(--ld-muted); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+  #ta-loader .ta-ph .bd { fill: var(--c); stroke: var(--ld-ink); stroke-width: 2.5; }
+  #ta-loader .ta-ph .pt { fill: var(--ld-ink); }
+  #ta-loader .ta-ph .wv { fill: none; stroke: #2BCB63; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  #ta-loader .ta-ph .dt { fill: var(--ld-ink); stroke: var(--ld-paper); stroke-width: 3; animation: ta-ph-dot 2s infinite -1.833s; }
+  #ta-loader .ta-ph--wave svg { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  #ta-loader .ta-swing { transform-origin: 80px 14px; animation: ta-ph-swing 0.8s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-orbit { transform-origin: 80px 60px; animation: ta-ph-orbit 3.2s linear infinite; }
+  #ta-loader .ta-coil { transform-origin: 80px 12px; animation: ta-ph-coil 0.55s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-mass { animation: ta-ph-mass 0.55s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-wv { animation: ta-ph-wv 2s linear infinite; }
+  @keyframes ta-ph-swing { from { rotate: 24deg; } to { rotate: -24deg; } }
+  @keyframes ta-ph-orbit { to { rotate: 360deg; } }
+  @keyframes ta-ph-coil { from { scale: 1 0.8; } to { scale: 1 1.2; } }
+  @keyframes ta-ph-mass { from { translate: 0 -11.6px; } to { translate: 0 11.6px; } }
+  @keyframes ta-ph-wv { to { translate: 60px 0; } }
+  @keyframes ta-ph-dot { 0%, 100% { translate: 0 18px; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 50% { translate: 0 -18px; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } }
+  #ta-loader .ta-fx { font: 400 20px/1 "Times New Roman", "STIX Two Text", Georgia, serif; color: var(--ld-muted); white-space: nowrap; }
+  #ta-loader .ta-fx i { font-style: italic; }
+  #ta-loader .ta-ov { border-top: 1.5px solid currentColor; padding: 2px 2px 0; margin-left: 1px; }
+  @container (max-width: 640px) { #ta-loader .ta-ph--orb, #ta-loader .ta-ph--spring { display: none; } #ta-loader .ta-ph--pend { left: 50%; top: 5%; translate: -50% 0; } #ta-loader .ta-ph--wave { left: 50%; right: auto; bottom: 8%; translate: -50% 0; } #ta-loader .ta-ph svg { width: 140px; } }
+  @container (max-height: 640px) { #ta-loader .ta-ph { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #ta-loader *, #ta-loader .ta-ph { animation: none !important; opacity: 1; } #ta-loader .ta-bnc-mk b { translate: 0 -10px; } }
+</style>
+<!-- /ta:head -->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0a23; overflow: hidden; overscroll-behavior: none; }
+  body { font: 600 12px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #e5cef2; -webkit-user-select: none; user-select: none; }
+  #view { position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; cursor: crosshair; display: block; }
+  #hint { position: fixed; left: 50%; bottom: calc(34px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 6px 10px; background: #0b0a23cc; border: 2px solid #3c2789; color: #dba6f4; white-space: nowrap; letter-spacing: .04em; transition: opacity .6s; pointer-events: none; }
+  #hint.off { opacity: 0; }
+  #hud { position: fixed; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); display: flex; gap: 8px; align-items: center; }
+  #hud .box { padding: 6px 9px; background: #0b0a23cc; border: 2px solid #3c2789; color: #dba6f4; letter-spacing: .04em; }
+  #hud b { color: #f9f4f8; font-weight: 700; }
+  #btns { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); display: flex; gap: 8px; }
+  button.px { font: inherit; color: #dba6f4; background: #0b0a23cc; border: 2px solid #3c2789; padding: 6px 9px; cursor: pointer; letter-spacing: .04em; }
+  button.px:hover, button.px:focus-visible { border-color: #b15ff5; color: #f9f4f8; outline: none; }
+  button.px[aria-pressed="true"] { background: #3c2789; color: #f9f4f8; }
+  /* the code: a link to the repository, under the buttons */
+  #code { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(52px + env(safe-area-inset-top)); display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; background: #0b0a23cc; border: 2px solid #3c2789; color: #dba6f4; letter-spacing: .04em; text-decoration: none; }
+  #code:hover, #code:focus-visible { border-color: #b15ff5; color: #f9f4f8; outline: none; }
+  #code svg { width: 14px; height: 14px; fill: currentColor; display: block; }
+  /* on iamtechartist.com the page sits in a frame with the site's menu button over its top-left corner */
+  html.framed #hud { top: calc(60px + env(safe-area-inset-top)); }
+  body.noui #hud, body.noui #btns, body.noui #hint, body.noui #copy, body.noui #code { display: none !important; }
+  #copy { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); color: #e5cef2; opacity: .8; font-size: 12px; text-shadow: 0 1px 0 #0b0a23, 0 0 6px #0b0a23; pointer-events: none; }
+  @media (max-width: 560px) { #copy { right: auto; left: 50%; transform: translateX(-50%); } #hint { bottom: calc(40px + env(safe-area-inset-bottom)); } }
+  /* a narrow phone: the hint wraps inside the window, and the counter drops under the buttons, where it has room to grow */
+  @media (max-width: 400px) { #hint { white-space: normal; width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; text-align: center; } #hud { top: calc(52px + env(safe-area-inset-top)); } }
+</style>
+</head>
+<body>
+
+<canvas id="view" aria-label="Lightning Farm: a storm cloud tethered over a field of lightning rods and glowing jars"></canvas>
+<div id="hud"><div class="box">BOTTLED <b id="volts">0</b> kV</div></div>
+<div id="btns">
+  <button class="px" id="turnL" aria-label="Turn left">&#9664;</button>
+  <button class="px" id="turnR" aria-label="Turn right">&#9654;</button>
+  <button class="px" id="mute" aria-pressed="false" aria-label="Sound">SOUND OFF</button>
+</div>
+
+<div id="hint">CLICK A ROD TO CALL A STRIKE &middot; DRAG TO TURN</div>
+<span id="year" hidden></span>
+<script type="module" src="./main.js"></script>
+<script src="../../misi/data.js"></script>
+<script src="../../misi/misi.js" data-game="ladang-kilat"></script>
+</body>
+</html>

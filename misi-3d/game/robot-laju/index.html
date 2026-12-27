@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robot Laju · Edu Game Labs</title>
+<link rel="icon" href="../../gambar/ikon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --text: #eef9ff;
+      --muted: rgba(217, 236, 250, 0.72);
+      --track: rgba(255, 255, 255, 0.09);
+      --fill-a: #4eeaff;
+      --fill-b: #52ffd2;
+      --fill-c: #7b82ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0e1b28;
+    }
+
+    button, input { font: inherit; }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 46%, transparent 52%, rgba(3, 8, 14, 0.30) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.04));
+    }
+
+    .control-island {
+      position: fixed;
+      z-index: 5;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 7px 8px;
+      border: 1px solid rgba(132, 211, 255, 0.16);
+      border-radius: 18px;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(26, 38, 54, 0.62), rgba(13, 23, 36, 0.42));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.09),
+        0 16px 40px rgba(0,0,0,0.20);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+    }
+
+    .control-island::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,0.10), transparent 32%, transparent 72%, rgba(78,234,255,0.08));
+    }
+
+    .icon-button {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,0.045);
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+
+    .icon-button:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(108, 210, 255, 0.20);
+    }
+
+    .icon-button svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .divider {
+      position: relative;
+      z-index: 1;
+      width: 1px;
+      height: 24px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .speed-control {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: auto 110px auto;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .speed-label,
+    .speed-value {
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .speed-value {
+      width: 31px;
+      color: #ddfaff;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-wrap {
+      --fill: 43%;
+      position: relative;
+      display: grid;
+      align-items: center;
+      width: 110px;
+      height: 28px;
+    }
+
+    .range-wrap::before,
+    .range-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      height: 5px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .range-wrap::before {
+      width: 100%;
+      background: var(--track);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.24);
+    }
+
+    .range-wrap::after {
+      width: var(--fill);
+      background: linear-gradient(90deg, var(--fill-a), var(--fill-b) 52%, var(--fill-c));
+      box-shadow:
+        0 0 10px rgba(78, 234, 255, 0.48),
+        0 0 20px rgba(82, 255, 210, 0.18);
+    }
+
+    input[type="range"] {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      background: transparent;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -5.5px;
+      border: 1px solid rgba(16, 35, 50, 0.26);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5f7ff 48%, #bfd9ea 100%);
+      box-shadow:
+        0 0 0 4px rgba(90, 218, 255, 0.13),
+        0 4px 12px rgba(0,0,0,0.24);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 5px;
+      background: transparent;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(16, 35, 50, 0.26);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5f7ff 48%, #bfd9ea 100%);
+      box-shadow:
+        0 0 0 4px rgba(90, 218, 255, 0.13),
+        0 4px 12px rgba(0,0,0,0.24);
+    }
+
+    .status-dot {
+      position: relative;
+      z-index: 1;
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #52ffd2;
+      box-shadow: 0 0 14px rgba(82, 255, 210, 0.95);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    #status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.72; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @media (max-width: 520px) {
+      .control-island {
+        right: 12px;
+      }
+
+      .speed-control {
+        grid-template-columns: 92px auto;
+      }
+
+      .speed-label {
+        display: none;
+      }
+
+      .range-wrap {
+        width: 92px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../pustaka/three-0.185.1/build/three.module.js",
+        "three/addons/": "../../pustaka/three-0.185.1/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Animated spider robot"></canvas>
+  <div class="vignette"></div>
+
+  <section class="control-island" aria-label="Scene controls">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="status" aria-live="polite">Loading robot…</span>
+
+    <button id="pause" class="icon-button" type="button" aria-label="Pause animation" aria-pressed="false" title="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+
+    <button id="reset-view" class="icon-button" type="button" aria-label="Reset camera" title="Reset camera">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 15a7 7 0 0 0 11.8 2.3L20 14M4 10l2.7-3.3A7 7 0 0 1 18.5 9"/></svg>
+    </button>
+
+    <span class="divider" aria-hidden="true"></span>
+
+    <label class="speed-control">
+      <span class="speed-label">Speed</span>
+      <span class="range-wrap" id="range-wrap">
+        <input id="speed" type="range" min="0.4" max="1.8" value="1" step="0.1" aria-label="Walking speed">
+      </span>
+      <span id="speed-value" class="speed-value">1.0×</span>
+    </label>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+<script src="../../misi/data.js"></script>
+<script src="../../misi/misi.js" data-game="robot-laju"></script>
+</body>
+</html>

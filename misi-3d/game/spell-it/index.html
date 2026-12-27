@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spell It! · Edu Game Labs</title>
+<link rel="icon" href="../../gambar/ikon.svg">
+<!-- ta:head -->
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E2230" media="(prefers-color-scheme: dark)">
+<style id="ta-loader-css">
+  /* Techartist loader (toolkit/brand): the iamtechartist.com home page loader since 2026-12-01 (the user: every project
+     without sound gets "a loader like home page", no Enter). Cream ground, slate when the visitor reads iamtechartist.com
+     dark (else the system's choice); the orange ball bouncing on its ink i, the word, the piece's title, a bar with a live
+     percentage, four small physics sketches moving the way their formulas say (two on phones) and the ©.
+     Pieces WITHOUT sound: loader.done() when ready, and install with --silent (no Enter markup at all).
+     Pieces WITH sound: loader.ready(onEnter) shows Enter + Enter without sound (the click unlocks audio).
+     Critical CSS: inline it so the very first paint is already branded. Same markup hooks as before (loader.js).
+     (Daylight sky 2026-11-29, Bounce 2026-11-18.) Keep in step with techartist-site/site-assets/js/light-loader.js. */
+  #ta-loader { --ld-paper: #F7F4EC; --ld-ink: #121225; --ld-muted: #4A4A62; --ld-track: rgba(18, 18, 37, 0.12);
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; container-type: size;
+    background: var(--ld-paper); color: var(--ld-ink); font: 700 13px/1.4 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: opacity 0.5s ease, visibility 0s 0.55s; }
+  #ta-loader.ta-ld-dark { --ld-paper: #1E2230; --ld-ink: #F7F4EC; --ld-muted: #CBCED9; --ld-track: rgba(247, 244, 236, 0.16); }
+  #ta-loader.ta-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  #ta-loader .ta-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 24px; }
+  #ta-loader .ta-bnc { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  #ta-loader .ta-bnc-mk { position: relative; width: 60px; height: 104px; }
+  #ta-loader .ta-bnc-mk i { position: absolute; left: 20px; bottom: 0; width: 20px; height: 44px; border-radius: 10px; background: var(--ld-ink); }
+  #ta-loader .ta-bnc-mk b { position: absolute; left: 15px; bottom: 50px; width: 30px; height: 30px; border-radius: 50%; background: #FF6A12; transform-origin: 50% 100%; animation: ta-bnc-b 0.9s infinite; }
+  @keyframes ta-bnc-b { 0%, 100% { translate: 0 -48px; scale: 1; animation-timing-function: cubic-bezier(.45, 0, 1, .6); } 46% { translate: 0 0; scale: 1; animation-timing-function: linear; } 52% { translate: 0 1px; scale: 1.28 0.72; animation-timing-function: linear; } 58% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0, .45, .6, 1); } }
+  #ta-loader .ta-bnc svg { display: block; width: 196px; height: auto; color: var(--ld-ink); }
+  #ta-loader .ta-title { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+  #ta-loader .ta-bar { width: 180px; height: 10px; border-radius: 9px; background: var(--ld-track); overflow: hidden; }
+  #ta-loader .ta-bar i { position: relative; display: block; height: 100%; width: calc(var(--ta-p, 0) * 100%); min-width: 14%; border-radius: inherit; background: #FF6A12; overflow: hidden; transition: width 0.35s ease; }
+  #ta-loader .ta-bar i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0)); transform: translateX(-100%); animation: ta-shimmer 1.1s ease-in-out infinite; }
+  #ta-loader.ta-wait .ta-bar i { animation: ta-run 1.3s ease-in-out infinite; }
+  #ta-loader .ta-pct { font: 800 14px/1 Manrope, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+  #ta-loader.ta-ready .ta-pct { display: none; }
+  #ta-loader .ta-msg { max-width: 440px; text-align: center; min-height: 1em; }
+  #ta-loader .ta-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); text-align: center; font-size: 13px; font-weight: 700; }
+  @keyframes ta-shimmer { to { transform: translateX(100%); } }
+  @keyframes ta-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(700%); } }
+  @keyframes ta-fade { from { opacity: 0; } to { opacity: 1; } }
+  /* Enter gate, pieces with sound only: the loader finishes on Enter (the click unlocks sound), with a quiet way in without
+     sound. The site's ink pill (cream in dark) and a plain underlined link. */
+  #ta-loader .ta-go { display: none; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
+  #ta-loader.ta-ready .ta-go { display: flex; animation: ta-fade 0.4s ease both; }
+  #ta-loader.ta-ready .ta-bar { display: none; }
+  #ta-loader .ta-enter { font: 800 15px/1 Manrope, system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    padding: 14px 32px; border-radius: 999px; border: 0; color: var(--ld-paper); background: var(--ld-ink); transition: translate 0.15s ease; }
+  #ta-loader .ta-enter:hover { translate: 0 -2px; }
+  #ta-loader .ta-enter:active { translate: 0 1px; }
+  #ta-loader .ta-enter:focus-visible { outline: 3px solid #FF6A12; outline-offset: 3px; }
+  #ta-loader .ta-quiet { font: 700 13px/1.2 Manrope, system-ui, -apple-system, sans-serif; color: var(--ld-ink); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  /* the four sketches, as on the home page: a pendulum, a ball going round, a spring, a wave */
+  #ta-loader .ta-ph { position: absolute; z-index: 0; margin: 0; display: grid; justify-items: center; gap: 8px; opacity: 0; animation: ta-ph-in 0.9s ease forwards; pointer-events: none; }
+  #ta-loader .ta-ph svg { display: block; width: 168px; height: auto; overflow: visible; }
+  #ta-loader .ta-ph--pend { left: 19%; top: 13%; animation-delay: 0.25s; } #ta-loader .ta-ph--orb { right: 19%; top: 13%; animation-delay: 0.45s; }
+  #ta-loader .ta-ph--spring { left: 19%; bottom: 14%; animation-delay: 0.65s; } #ta-loader .ta-ph--wave { right: 19%; bottom: 14%; animation-delay: 0.85s; }
+  @keyframes ta-ph-in { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
+  #ta-loader .ta-ph .st { fill: none; stroke: var(--ld-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ta-loader .ta-ph .ns { vector-effect: non-scaling-stroke; }
+  #ta-loader .ta-ph .gd { fill: none; stroke: var(--ld-muted); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+  #ta-loader .ta-ph .bd { fill: var(--c); stroke: var(--ld-ink); stroke-width: 2.5; }
+  #ta-loader .ta-ph .pt { fill: var(--ld-ink); }
+  #ta-loader .ta-ph .wv { fill: none; stroke: #2BCB63; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  #ta-loader .ta-ph .dt { fill: var(--ld-ink); stroke: var(--ld-paper); stroke-width: 3; animation: ta-ph-dot 2s infinite -1.833s; }
+  #ta-loader .ta-ph--wave svg { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  #ta-loader .ta-swing { transform-origin: 80px 14px; animation: ta-ph-swing 0.8s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-orbit { transform-origin: 80px 60px; animation: ta-ph-orbit 3.2s linear infinite; }
+  #ta-loader .ta-coil { transform-origin: 80px 12px; animation: ta-ph-coil 0.55s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-mass { animation: ta-ph-mass 0.55s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  #ta-loader .ta-wv { animation: ta-ph-wv 2s linear infinite; }
+  @keyframes ta-ph-swing { from { rotate: 24deg; } to { rotate: -24deg; } }
+  @keyframes ta-ph-orbit { to { rotate: 360deg; } }
+  @keyframes ta-ph-coil { from { scale: 1 0.8; } to { scale: 1 1.2; } }
+  @keyframes ta-ph-mass { from { translate: 0 -11.6px; } to { translate: 0 11.6px; } }
+  @keyframes ta-ph-wv { to { translate: 60px 0; } }
+  @keyframes ta-ph-dot { 0%, 100% { translate: 0 18px; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 50% { translate: 0 -18px; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } }
+  #ta-loader .ta-fx { font: 400 20px/1 "Times New Roman", "STIX Two Text", Georgia, serif; color: var(--ld-muted); white-space: nowrap; }
+  #ta-loader .ta-fx i { font-style: italic; }
+  #ta-loader .ta-ov { border-top: 1.5px solid currentColor; padding: 2px 2px 0; margin-left: 1px; }
+  @container (max-width: 640px) { #ta-loader .ta-ph--orb, #ta-loader .ta-ph--spring { display: none; } #ta-loader .ta-ph--pend { left: 50%; top: 5%; translate: -50% 0; } #ta-loader .ta-ph--wave { left: 50%; right: auto; bottom: 8%; translate: -50% 0; } #ta-loader .ta-ph svg { width: 140px; } }
+  @container (max-height: 640px) { #ta-loader .ta-ph { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #ta-loader *, #ta-loader .ta-ph { animation: none !important; opacity: 1; } #ta-loader .ta-bnc-mk b { translate: 0 -10px; } }
+</style>
+<!-- /ta:head -->
+<style>
+  :root { --ink: #f3e7d6; --dim: rgba(243, 231, 214, 0.6); --gold: #ffb45a; --line: rgba(255, 214, 170, 0.2); --pane: rgba(14, 12, 14, 0.74); --hue: #ff8a3c; }
+  html, body { margin: 0; height: 100%; background: #03050a; overflow: hidden; font: 500 13px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  [hidden] { display: none !important; }
+  button { font: inherit; }
+
+  /* the spell menu: a column down the left on wide windows */
+  #menu { position: fixed; left: max(14px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); width: 214px; box-sizing: border-box; padding: 12px 8px 8px;
+    background: var(--pane); border: 1px solid var(--line); border-radius: 16px; opacity: 0; transition: opacity .5s; }
+  body.ready #menu { opacity: 1; }
+  #menu h1 { margin: 0 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  #menu p { margin: 0 8px 8px; font-size: 11.5px; color: var(--dim); }
+  #spells { display: flex; flex-direction: column; gap: 2px; }
+  #spells button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 20px 12px 1fr; align-items: center; column-gap: 8px; row-gap: 0;
+    width: 100%; padding: 6px 8px; border-radius: 10px; color: var(--ink); }
+  #spells button:hover { background: rgba(255, 255, 255, 0.07); }
+  #spells button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  #spells button[aria-pressed="true"] { background: color-mix(in srgb, var(--hue) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 55%, transparent); }
+  #spells kbd { grid-row: 1 / 3; font: 600 11px/18px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; width: 18px; height: 18px; border-radius: 5px; color: var(--dim); background: rgba(255, 255, 255, 0.08); }
+  #spells .sw { grid-row: 1 / 3; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 8px var(--hue); }
+  #spells .nm { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; }
+  #spells .el { grid-column: 3; font-size: 11px; color: var(--dim); }
+  #spells button[aria-pressed="true"] kbd { color: #14100c; background: var(--hue); }
+
+  /* the controls */
+  #bar { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+    background: var(--pane); border: 1px solid var(--line); border-radius: 999px; opacity: 0; transition: opacity .5s; }
+  body.ready #bar { opacity: 1; }
+  #bar button { all: unset; box-sizing: border-box; cursor: pointer; height: 34px; min-width: 34px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center;
+    color: var(--ink); font: inherit; letter-spacing: .02em; white-space: nowrap; }
+  #bar button:hover { background: rgba(255, 255, 255, 0.1); }
+  #bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  #bar svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  #play[data-on="1"] .i-play, #play[data-on="0"] .i-pause { display: none; }
+  #bar #slow[data-on="1"], #bar #all[data-on="1"] { background: var(--ink); color: #14100c; }
+  #bar #sound, #bar #all { display: inline-flex; align-items: center; gap: 6px; }
+  #sound[data-on="1"] .i-off, #sound[data-on="0"] .i-on, #sound[data-on="1"] .lbl { display: none; }
+  #sound[data-on="1"] { color: var(--gold); }
+  #track { --p: 0; position: relative; width: min(30vw, 280px); height: 34px; margin: 0 8px 0 4px; }
+  #track::before, #rail { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 2px; }
+  #track::before { background: rgba(255, 255, 255, 0.14); }
+  #rail { overflow: hidden; }
+  #fill { width: 100%; height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--hue) 45%, #ffffff00), var(--hue)); transform-origin: 0 50%; transform: scaleX(0); }
+  #ticks i { position: absolute; top: 11px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: rgba(243, 231, 214, 0.32); }
+  #track::after { content: ""; position: absolute; top: 10px; left: calc(var(--p) * 100% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 45%, transparent); pointer-events: none; }
+  #scrub { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  #track:focus-within::after { box-shadow: 0 0 0 3px var(--gold); }
+  #beat { position: fixed; left: 50%; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 52px); transform: translateX(-50%); display: flex; gap: 10px; align-items: baseline; padding: 5px 12px; border-radius: 999px;
+    background: var(--pane); border: 1px solid var(--line); white-space: nowrap; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #beat b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--hue); min-width: 3.2em; text-align: right; }
+  body.scrubbing #beat, body:has(#track:hover) #beat, body:has(#scrub:focus-visible) #beat { opacity: 1; }
+  /* the spell's name, large, bottom left of the picture on wide windows only */
+  #name { display: none; }
+
+  /* narrow windows: the menu lies above the controls and scrolls sideways */
+  @media (max-width: 760px), (max-height: 560px) {
+    #menu { left: 0; right: 0; top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 54px); transform: none; width: auto; padding: 0; background: none; border: 0; border-radius: 0; }
+    #menu h1, #menu p { display: none; }
+    #spells { flex-direction: row; gap: 6px; overflow-x: auto; padding: 4px max(10px, env(safe-area-inset-left)); scrollbar-width: none; scroll-snap-type: x proximity; }
+    #spells::-webkit-scrollbar { display: none; }
+    #spells button { width: auto; flex: none; grid-template-columns: 10px auto; padding: 8px 12px 8px 10px; border-radius: 999px; background: var(--pane); border: 1px solid var(--line); scroll-snap-align: center; }
+    #spells button:hover { background: var(--pane); }
+    #spells button[aria-pressed="true"] { background: color-mix(in srgb, var(--hue) 34%, #0e0c0e); }
+    #spells kbd, #spells .el { display: none; }
+    #spells .sw { grid-row: auto; }
+    #bar { bottom: max(10px, env(safe-area-inset-bottom)); gap: 2px; }
+    #track { width: min(34vw, 170px); }
+    #sound .lbl, #all .lbl { display: none; }
+    #beat { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 104px); }
+  }
+  /* the code: a link to the repository, top right */
+  #code { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 11px; border-radius: 999px;
+    background: var(--pane); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .5s, background-color .2s; }
+  body.ready #code { opacity: 1; }
+  #code:hover { background: rgba(46, 38, 34, 0.92); }
+  #code:focus-visible { outline: 2px solid var(--hue, #f0a04b); outline-offset: 2px; }
+  #code svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  /* the © stays on screen: people screen-record live pieces */
+  #copy { position: fixed; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 42px); padding: 3px 9px; border-radius: 999px; background: rgba(14, 12, 14, 0.58); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: rgba(243, 231, 214, 0.92); pointer-events: none; }
+  #nogpu { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 16px; line-height: 1.5; background: #0b0a0d; }
+  /* ?noui: the stage alone, for stills */
+  body.noui #menu, body.noui #bar, body.noui #beat, body.noui #name, body.noui #copy, body.noui #code { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #menu, #bar, #beat, #code { transition: none; } }
+</style>
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+<nav id="menu" aria-label="Spells">
+  <h1>Spell VFX Pack</h1>
+  <p>Eight attacks. Pick one, or press 1 to 8.</p>
+  <div id="spells" role="group" aria-label="Choose a spell"></div>
+</nav>
+<div id="bar">
+  <button id="play" data-on="1" aria-label="Pause">
+    <svg class="i-pause" viewBox="0 0 16 16"><rect x="3" y="2.5" width="3.6" height="11" rx="1"/><rect x="9.4" y="2.5" width="3.6" height="11" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.6v10.8a.6.6 0 0 0 .92.5l8.3-5.4a.6.6 0 0 0 0-1L4.92 2.1A.6.6 0 0 0 4 2.6z"/></svg>
+  </button>
+  <button id="again" aria-label="Cast again">
+    <svg viewBox="0 0 16 16"><path d="M8 2.2a5.8 5.8 0 1 0 5.6 7.3.75.75 0 0 0-1.45-.4A4.3 4.3 0 1 1 8 3.7c1.1 0 2.1.42 2.86 1.1L9.3 6.3a.5.5 0 0 0 .36.86h3.6a.5.5 0 0 0 .5-.5v-3.6a.5.5 0 0 0-.86-.36l-1 1A5.8 5.8 0 0 0 8 2.2z"/></svg>
+  </button>
+  <div id="track">
+    <div id="rail"><div id="fill"></div></div>
+    <div id="ticks"></div>
+    <input id="scrub" type="range" min="0" max="6" step="0.01" value="0" aria-label="Time in the spell, seconds">
+  </div>
+  <button id="slow" data-on="0" aria-pressed="false" aria-label="Quarter speed">&frac14;&times;</button>
+  <button id="all" data-on="1" aria-pressed="true" aria-label="Play every spell in turn">
+    <svg viewBox="0 0 16 16"><path d="M2.2 3.4h7.9a.7.7 0 0 1 0 1.4H2.2a.7.7 0 0 1 0-1.4zm0 3.9h7.9a.7.7 0 0 1 0 1.4H2.2a.7.7 0 0 1 0-1.4zm0 3.9h4.9a.7.7 0 0 1 0 1.4H2.2a.7.7 0 0 1 0-1.4zM10.6 9.7v4.2a.5.5 0 0 0 .77.42l3.3-2.1a.5.5 0 0 0 0-.84l-3.3-2.1a.5.5 0 0 0-.77.42z"/></svg>
+    <span class="lbl">Play all</span>
+  </button>
+  <button id="sound" data-on="0" aria-label="Turn sound on">
+    <svg class="i-off" viewBox="0 0 16 16"><path d="M7.3 2.7 4.4 5.2H2.6a.8.8 0 0 0-.8.8v4a.8.8 0 0 0 .8.8h1.8l2.9 2.5a.6.6 0 0 0 1-.46V3.16a.6.6 0 0 0-1-.46z"/><path d="m10.4 6.2 3.6 3.6m0-3.6-3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="i-on" viewBox="0 0 16 16"><path d="M7.3 2.7 4.4 5.2H2.6a.8.8 0 0 0-.8.8v4a.8.8 0 0 0 .8.8h1.8l2.9 2.5a.6.6 0 0 0 1-.46V3.16a.6.6 0 0 0-1-.46z"/><path d="M10.3 5.7a3.2 3.2 0 0 1 0 4.6M12 4a5.6 5.6 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span class="lbl">Sound</span>
+  </button>
+</div>
+<div id="beat"><b>0.0 s</b><span></span></div>
+<div id="name"></div>
+
+<span id="year" hidden></span>
+<div id="nogpu" hidden>These spells run on WebGPU. Open this page in a current Chrome, Edge or Safari.</div>
+<script type="module" src="./main.js"></script>
+<script src="../../misi/data.js"></script>
+<script src="../../misi/misi.js" data-game="spell-it"></script>
+</body>
+</html>

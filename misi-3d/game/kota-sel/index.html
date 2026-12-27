@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kota Sel · Edu Game Labs</title>
+<link rel="icon" href="../../gambar/ikon.svg">
+<style>
+:root {
+--accent: rgba(255, 118, 48, 0.96);
+--accent-soft: rgba(255, 98, 35, 0.16);
+--text: rgba(247, 250, 255, 0.96);
+--muted: rgba(202, 216, 236, 0.70);
+--faint: rgba(180, 200, 225, 0.44);
+--font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html,
+body {
+width: 100%;
+height: 100%;
+margin: 0;
+overflow: hidden;
+background:
+radial-gradient(circle at 52% 46%, rgba(12, 24, 51, 0.42), transparent 41%),
+radial-gradient(circle at center, #040916 0%, #02050d 58%, #010207 100%);
+color: var(--text);
+font-family: var(--font);
+user-select: none;
+-webkit-user-select: none;
+}
+button { font: inherit; }
+#app,
+#scene {
+position: fixed;
+inset: 0;
+}
+#scene { z-index: 1; }
+.vignette {
+position: fixed;
+inset: 0;
+z-index: 2;
+pointer-events: none;
+background:
+radial-gradient(circle at 50% 48%, transparent 26%, rgba(1, 3, 8, 0.12) 58%, rgba(1, 2, 6, 0.78) 100%),
+linear-gradient(180deg, rgba(28, 51, 91, 0.035), transparent 32%, rgba(0,0,0,0.08));
+}
+#info-panel {
+position: fixed;
+top: 20px;
+left: 20px;
+z-index: 6;
+width: 248px;
+border-radius: 18px;
+overflow: hidden;
+background:
+radial-gradient(circle at 16% 8%, rgba(255,255,255,0.17), transparent 34%),
+linear-gradient(145deg, rgba(255,255,255,0.095), rgba(255,255,255,0.022) 52%, rgba(255,255,255,0.048)),
+rgba(7, 13, 27, 0.30);
+border: 1px solid rgba(255,255,255,0.14);
+box-shadow:
+0 22px 54px rgba(0,0,0,0.46),
+inset 0 1px 0 rgba(255,255,255,0.20),
+inset 0 -1px 0 rgba(255,255,255,0.035),
+0 0 34px var(--accent-soft);
+backdrop-filter: blur(22px) saturate(170%);
+-webkit-backdrop-filter: blur(22px) saturate(170%);
+transition:
+width 0.48s cubic-bezier(0.2, 1, 0.2, 1),
+border-color 0.32s ease,
+box-shadow 0.32s ease;
+}
+#info-panel.expanded {
+width: 318px;
+border-color: rgba(255,255,255,0.21);
+box-shadow:
+0 28px 66px rgba(0,0,0,0.52),
+inset 0 1px 0 rgba(255,255,255,0.24),
+inset 0 -1px 0 rgba(255,255,255,0.04),
+0 0 42px var(--accent-soft);
+}
+.info-head {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 10px;
+padding: 11px 11px 10px 13px;
+}
+.info-kicker {
+margin: 0 0 4px;
+color: var(--accent);
+font-size: 8px;
+line-height: 1;
+font-weight: 750;
+letter-spacing: 2.4px;
+text-transform: uppercase;
+transition: color 0.35s ease;
+}
+#info-title {
+margin: 0;
+color: rgba(255,255,255,0.98);
+font-size: 12.5px;
+line-height: 1.15;
+font-weight: 670;
+letter-spacing: 1.35px;
+text-transform: uppercase;
+text-shadow: 0 2px 12px rgba(0,0,0,0.30);
+}
+#info-subtitle {
+margin: 4px 0 0;
+color: rgba(211, 226, 244, 0.64);
+font-size: 9px;
+line-height: 1.35;
+letter-spacing: 0.15px;
+}
+#info-toggle {
+flex: 0 0 auto;
+width: 30px;
+height: 30px;
+border: 1px solid rgba(255,255,255,0.15);
+border-radius: 50%;
+display: grid;
+place-items: center;
+color: rgba(247,251,255,0.92);
+background:
+radial-gradient(circle at 34% 24%, rgba(255,255,255,0.19), transparent 48%),
+rgba(255,255,255,0.055);
+box-shadow:
+0 8px 19px rgba(0,0,0,0.24),
+inset 0 1px 0 rgba(255,255,255,0.11);
+cursor: pointer;
+transition:
+transform 0.28s ease,
+background 0.28s ease,
+border-color 0.28s ease;
+}
+#info-toggle:hover {
+transform: scale(1.06);
+background: rgba(255,255,255,0.10);
+border-color: rgba(255,255,255,0.27);
+}
+#info-toggle:active { transform: scale(0.94); }
+#info-toggle span {
+font-size: 12px;
+line-height: 1;
+font-weight: 620;
+transform: translateY(-0.5px);
+}
+.glass-rule {
+height: 1px;
+margin: 0 17px;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.17), transparent);
+}
+#info-body {
+max-height: 0;
+opacity: 0;
+overflow: hidden;
+transform: translateY(-7px);
+transition:
+max-height 0.56s cubic-bezier(0.19, 1, 0.22, 1),
+opacity 0.34s ease,
+transform 0.46s cubic-bezier(0.19, 1, 0.22, 1);
+}
+#info-panel.expanded #info-body {
+max-height: 390px;
+opacity: 1;
+transform: translateY(0);
+}
+#info-copy {
+margin: 0;
+padding: 14px 18px 11px;
+color: var(--muted);
+font-size: 11.5px;
+line-height: 1.66;
+}
+.info-grid {
+display: grid;
+gap: 8px;
+padding: 0 18px 18px;
+}
+.info-row {
+display: grid;
+grid-template-columns: 82px 1fr;
+gap: 11px;
+align-items: start;
+}
+.info-row span {
+padding-top: 2px;
+color: var(--faint);
+font-size: 8.5px;
+line-height: 1.4;
+font-weight: 750;
+letter-spacing: 1.9px;
+text-transform: uppercase;
+}
+.info-row strong {
+color: rgba(244,249,255,0.90);
+font-size: 10.7px;
+line-height: 1.48;
+font-weight: 500;
+}
+#nav {
+position: fixed;
+left: 20px;
+bottom: 20px;
+z-index: 6;
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 7px;
+border-radius: 999px;
+background:
+radial-gradient(circle at 17% 16%, rgba(255,255,255,0.15), transparent 42%),
+linear-gradient(145deg, rgba(255,255,255,0.082), rgba(255,255,255,0.024)),
+rgba(6, 11, 23, 0.34);
+border: 1px solid rgba(255,255,255,0.14);
+box-shadow:
+0 18px 42px rgba(0,0,0,0.47),
+inset 0 1px 0 rgba(255,255,255,0.16),
+0 0 30px var(--accent-soft);
+backdrop-filter: blur(19px) saturate(165%);
+-webkit-backdrop-filter: blur(19px) saturate(165%);
+transition: box-shadow 0.35s ease;
+}
+.nav-btn {
+width: 43px;
+height: 43px;
+border-radius: 50%;
+border: 1px solid rgba(255,255,255,0.13);
+display: grid;
+place-items: center;
+color: rgba(242,248,255,0.92);
+background:
+radial-gradient(circle at 34% 24%, rgba(255,255,255,0.18), transparent 50%),
+rgba(255,255,255,0.052);
+box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+cursor: pointer;
+transition:
+transform 0.24s ease,
+background 0.24s ease,
+border-color 0.24s ease;
+}
+.nav-btn:hover {
+transform: scale(1.065);
+background: rgba(255,255,255,0.105);
+border-color: var(--accent);
+}
+.nav-btn:active { transform: scale(0.94); }
+.nav-btn:disabled {
+cursor: default;
+opacity: 0.48;
+transform: none;
+}
+.nav-btn svg {
+width: 19px;
+height: 19px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2.15;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.nav-center {
+min-width: 86px;
+padding: 0 8px;
+text-align: center;
+}
+.nav-label {
+color: rgba(242,248,255,0.76);
+font-size: 9.5px;
+line-height: 1;
+font-weight: 760;
+letter-spacing: 3px;
+text-transform: uppercase;
+}
+.nav-dots {
+display: flex;
+justify-content: center;
+gap: 5px;
+margin-top: 7px;
+}
+.nav-dot {
+width: 4px;
+height: 4px;
+border-radius: 50%;
+background: rgba(255,255,255,0.22);
+transition:
+width 0.34s cubic-bezier(0.2, 1, 0.2, 1),
+background 0.3s ease,
+box-shadow 0.3s ease;
+}
+.nav-dot.active {
+width: 14px;
+border-radius: 999px;
+background: var(--accent);
+box-shadow: 0 0 12px var(--accent);
+}
+#interaction-hint {
+position: fixed;
+right: 20px;
+bottom: 20px;
+z-index: 5;
+color: rgba(209,225,244,0.42);
+font-size: 8.5px;
+line-height: 1.65;
+font-weight: 650;
+letter-spacing: 2.1px;
+text-align: right;
+text-transform: uppercase;
+pointer-events: none;
+}
+@media (max-width: 760px) {
+#info-panel {
+top: 14px;
+left: 14px;
+width: min(248px, calc(100vw - 28px));
+}
+#info-panel.expanded {
+width: min(308px, calc(100vw - 28px));
+}
+#nav {
+left: 14px;
+bottom: 14px;
+}
+#interaction-hint { display: none; }
+}
+:root {
+--panel: rgba(8, 14, 28, 0.62);
+--panel-strong: rgba(8, 13, 26, 0.84);
+--hairline: rgba(226, 239, 255, 0.14);
+--hairline-bright: rgba(235, 245, 255, 0.27);
+--ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+html, body {
+background:
+radial-gradient(circle at 50% 44%, rgba(24, 52, 92, 0.22), transparent 38%),
+radial-gradient(circle at 8% 12%, rgba(42, 95, 122, 0.12), transparent 34%),
+radial-gradient(circle at 91% 84%, rgba(42, 25, 86, 0.14), transparent 30%),
+#01030a;
+}
+body::before {
+content: "";
+position: fixed;
+inset: 0;
+z-index: 0;
+opacity: .28;
+pointer-events: none;
+background-image:
+linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+background-size: 72px 72px;
+mask-image: radial-gradient(circle at 50% 48%, black, transparent 78%);
+-webkit-mask-image: radial-gradient(circle at 50% 48%, black, transparent 78%);
+}
+button:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 3px;
+}
+#scene canvas { cursor: grab; }
+#scene canvas:active { cursor: grabbing; }
+.vignette {
+background:
+radial-gradient(circle at 50% 47%, transparent 18%, rgba(1, 3, 8, 0.10) 56%, rgba(1, 2, 7, 0.80) 108%),
+linear-gradient(180deg, rgba(7, 13, 27, 0.34), transparent 18%, transparent 78%, rgba(0,0,0,.34));
+}
+.noise {
+position: fixed;
+inset: -20%;
+z-index: 3;
+opacity: .026;
+pointer-events: none;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+animation: grain .72s steps(2) infinite;
+will-change: transform;
+}
+@keyframes grain {
+0% { transform: translate3d(0,0,0); }
+25% { transform: translate3d(2%, -3%, 0); }
+50% { transform: translate3d(-3%, 2%, 0); }
+75% { transform: translate3d(3%, 4%, 0); }
+100% { transform: translate3d(-2%, -2%, 0); }
+}
+.topbar {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 7;
+min-height: 76px;
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+align-items: center;
+padding: 0 28px;
+border-bottom: 1px solid rgba(255,255,255,.075);
+background: linear-gradient(180deg, rgba(2,5,13,.62), rgba(2,5,13,.08));
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+pointer-events: none;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
+}
+.brand-mark {
+width: 29px;
+height: 29px;
+display: grid;
+place-items: center;
+border: 1px solid var(--hairline-bright);
+border-radius: 50%;
+color: var(--accent);
+box-shadow: inset 0 0 18px var(--accent-soft), 0 0 22px var(--accent-soft);
+transition: color .4s ease, box-shadow .4s ease;
+}
+.brand-mark svg { width: 13px; height: 13px; }
+.brand-copy { display: grid; gap: 3px; }
+.brand-name,
+.topbar-center,
+.topbar-meta {
+font-size: 9px;
+line-height: 1;
+font-weight: 700;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+}
+.brand-name { color: rgba(244,249,255,.9); }
+.brand-edition { color: var(--faint); font-size: 8px; letter-spacing: 1.35px; }
+.topbar-center { color: rgba(223,234,249,.46); letter-spacing: 3.8px; }
+.topbar-meta {
+justify-self: end;
+display: flex;
+align-items: center;
+gap: 9px;
+color: rgba(226,238,252,.58);
+letter-spacing: 1.65px;
+}
+.live-dot {
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: var(--accent);
+box-shadow: 0 0 10px var(--accent);
+animation: live 2.2s ease-in-out infinite;
+}
+@keyframes live { 50% { opacity: .28; transform: scale(.72); } }
+#info-panel {
+top: 106px;
+left: 28px;
+width: 286px;
+border-radius: 4px;
+overflow: visible;
+background:
+linear-gradient(135deg, rgba(255,255,255,.085), transparent 34%),
+var(--panel);
+border: 1px solid var(--hairline);
+border-left-color: rgba(255,255,255,.25);
+box-shadow: 0 28px 72px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.07);
+backdrop-filter: blur(26px) saturate(145%);
+-webkit-backdrop-filter: blur(26px) saturate(145%);
+transition: width .55s var(--ease-out), border-color .35s ease, box-shadow .35s ease, opacity .45s ease, transform .6s var(--ease-out);
+}
+#info-panel::before {
+content: "";
+position: absolute;
+left: -1px;
+top: 20px;
+width: 1px;
+height: 54px;
+background: var(--accent);
+box-shadow: 0 0 18px var(--accent);
+transition: background .4s ease, box-shadow .4s ease;
+}
+#info-panel.expanded { width: 350px; }
+.info-head { padding: 20px 18px 18px 21px; gap: 16px; }
+.info-kicker { margin-bottom: 9px; font-size: 8px; letter-spacing: 2.7px; }
+#info-title { font-size: 16px; line-height: 1.1; letter-spacing: 1.05px; }
+#info-subtitle { margin-top: 7px; color: rgba(211,226,244,.58); font-size: 9.5px; letter-spacing: .15px; }
+#info-toggle {
+width: 32px;
+height: 32px;
+border-radius: 2px;
+border-color: var(--hairline);
+background: rgba(255,255,255,.045);
+box-shadow: none;
+}
+#info-toggle:hover { background: rgba(255,255,255,.10); border-color: var(--hairline-bright); }
+.glass-rule { margin: 0; background: linear-gradient(90deg, var(--accent), rgba(255,255,255,.11) 25%, transparent 82%); opacity: .5; }
+#info-copy { padding: 17px 21px 14px; font-size: 11.5px; line-height: 1.72; }
+.info-grid { gap: 12px; padding: 0 21px 22px; }
+.info-row { grid-template-columns: 74px 1fr; gap: 14px; }
+.info-row span { font-size: 7.5px; letter-spacing: 1.8px; }
+.info-row strong { color: rgba(239,246,255,.82); font-size: 10.5px; line-height: 1.5; }
+.specimen-ghost {
+position: fixed;
+right: 26px;
+top: 50%;
+z-index: 4;
+display: flex;
+align-items: center;
+gap: 13px;
+transform: translateY(-50%);
+pointer-events: none;
+}
+.ghost-rule { width: 1px; height: 112px; background: linear-gradient(transparent, var(--hairline-bright), transparent); }
+#ghost-index { color: rgba(238,246,255,.15); font-size: 74px; line-height: .8; font-weight: 300; letter-spacing: -5px; writing-mode: vertical-rl; }
+.control-dock {
+position: fixed;
+z-index: 8;
+right: 27px;
+top: 96px;
+display: grid;
+gap: 8px;
+}
+.tool-btn {
+width: 40px;
+height: 40px;
+display: grid;
+place-items: center;
+border: 1px solid var(--hairline);
+border-radius: 3px;
+color: rgba(233,243,255,.70);
+background: rgba(7,13,26,.46);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+cursor: pointer;
+transition: transform .3s var(--ease-out), color .25s ease, border-color .25s ease, background .25s ease;
+}
+.tool-btn:hover { transform: translateX(-3px); color: rgba(255,255,255,.96); border-color: var(--hairline-bright); background: rgba(255,255,255,.08); }
+.tool-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 24px var(--accent-soft); }
+.tool-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tool-tip {
+position: absolute;
+right: 49px;
+padding: 7px 9px;
+border: 1px solid var(--hairline);
+border-radius: 2px;
+color: rgba(239,246,255,.76);
+background: var(--panel-strong);
+font-size: 8px;
+font-weight: 700;
+letter-spacing: 1.4px;
+text-transform: uppercase;
+white-space: nowrap;
+opacity: 0;
+transform: translateX(5px);
+pointer-events: none;
+transition: opacity .2s ease, transform .25s var(--ease-out);
+}
+.tool-btn:hover .tool-tip, .tool-btn:focus-visible .tool-tip { opacity: 1; transform: translateX(0); }
+#nav {
+left: 50%;
+bottom: 25px;
+width: min(492px, calc(100vw - 56px));
+min-height: 66px;
+justify-content: space-between;
+gap: 14px;
+padding: 8px;
+border-radius: 5px;
+transform: translateX(-50%);
+background:
+linear-gradient(145deg, rgba(255,255,255,.075), transparent 45%),
+rgba(6,11,23,.66);
+border-color: var(--hairline);
+box-shadow: 0 24px 58px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.07), 0 0 42px var(--accent-soft);
+backdrop-filter: blur(24px) saturate(150%);
+-webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+#nav::before {
+content: "";
+position: absolute;
+left: 50%;
+bottom: -1px;
+width: 72px;
+height: 1px;
+transform: translateX(-50%);
+background: var(--accent);
+box-shadow: 0 0 15px var(--accent);
+}
+.nav-btn {
+width: 49px;
+height: 49px;
+flex: 0 0 auto;
+border-radius: 3px;
+border-color: var(--hairline);
+background: rgba(255,255,255,.035);
+}
+.nav-btn:hover { transform: none; background: rgba(255,255,255,.09); }
+.nav-center { flex: 1; min-width: 0; padding: 0 6px; }
+.nav-label { font-size: 8px; letter-spacing: 2.6px; color: rgba(223,235,250,.42); }
+#nav-cell-name { margin-top: 5px; overflow: hidden; color: rgba(247,251,255,.92); font-size: 10.5px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap; }
+.nav-dots { gap: 8px; margin-top: 8px; }
+.nav-dot {
+width: 24px;
+height: 3px;
+padding: 0;
+border: 0;
+border-radius: 0;
+background: rgba(255,255,255,.15);
+cursor: pointer;
+overflow: hidden;
+transition: background .3s ease, box-shadow .3s ease, width .3s var(--ease-out);
+}
+.nav-dot.active { width: 42px; height: 3px; border-radius: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.nav-dot:hover { background: rgba(255,255,255,.40); }
+#interaction-hint {
+right: 27px;
+bottom: 27px;
+padding-right: 13px;
+border-right: 1px solid var(--hairline-bright);
+color: rgba(209,225,244,.38);
+font-size: 7.5px;
+letter-spacing: 1.8px;
+}
+.morph-state {
+position: fixed;
+left: 28px;
+bottom: 30px;
+z-index: 5;
+display: flex;
+align-items: center;
+gap: 10px;
+color: rgba(209,225,244,.38);
+font-size: 7.5px;
+font-weight: 700;
+letter-spacing: 1.7px;
+text-transform: uppercase;
+pointer-events: none;
+}
+.state-signal { width: 18px; height: 1px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.loader {
+position: fixed;
+inset: 0;
+z-index: 30;
+display: grid;
+place-items: center;
+background:
+radial-gradient(circle at center, rgba(11, 27, 51, .96), rgba(1,3,9,.99) 55%),
+#010309;
+transition: opacity .9s ease, visibility .9s ease;
+}
+.loader.is-ready { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { display: grid; place-items: center; gap: 22px; text-align: center; }
+.loader-orbit { position: relative; width: 68px; height: 68px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
+.loader-orbit::before, .loader-orbit::after { content: ""; position: absolute; border-radius: 50%; }
+.loader-orbit::before { inset: 8px; border: 1px solid rgba(255,255,255,.08); }
+.loader-orbit::after { width: 7px; height: 7px; top: -4px; left: 30px; background: var(--accent); box-shadow: 0 0 18px var(--accent); transform-origin: 3px 37px; animation: orbit 1.35s linear infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.loader-title { color: rgba(245,250,255,.90); font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+.loader-sub { margin-top: 7px; color: rgba(208,224,244,.38); font-size: 8px; letter-spacing: 1.9px; text-transform: uppercase; }
+.transition-curtain {
+position: fixed;
+inset: 0;
+z-index: 4;
+pointer-events: none;
+background: radial-gradient(circle at center, transparent 26%, var(--accent-soft) 100%);
+opacity: 0;
+transition: opacity .4s ease;
+}
+body.is-morphing .transition-curtain { opacity: .52; }
+body.is-morphing #info-panel { opacity: .46; transform: translateX(-8px); }
+body.is-morphing #ghost-index { opacity: .22; }
+@property --border-angle {
+syntax: "<angle>";
+inherits: false;
+initial-value: 0deg;
+}
+#info-panel::after,
+#nav::after {
+content: "";
+position: absolute;
+z-index: 10;
+inset: -1px;
+padding: 1px;
+border-radius: inherit;
+background: conic-gradient(
+from var(--border-angle),
+transparent 0deg,
+transparent 220deg,
+rgba(255,255,255,.10) 246deg,
+var(--accent) 270deg,
+rgba(255,255,255,.24) 288deg,
+transparent 315deg,
+transparent 360deg
+);
+-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+pointer-events: none;
+filter: drop-shadow(0 0 5px var(--accent-soft));
+animation: border-travel 8s linear infinite;
+}
+#nav::after {
+animation-duration: 10s;
+animation-direction: reverse;
+}
+.topbar::after {
+content: "";
+position: absolute;
+left: -18%;
+bottom: -1px;
+width: 18%;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--accent), rgba(255,255,255,.72), transparent);
+filter: drop-shadow(0 0 5px var(--accent));
+opacity: .58;
+animation: header-scan 9s var(--ease-out) infinite;
+}
+.tool-btn.active {
+animation: control-breathe 3.4s ease-in-out infinite;
+}
+@keyframes border-travel { to { --border-angle: 360deg; } }
+@keyframes header-scan {
+0%, 12% { transform: translateX(0); opacity: 0; }
+20% { opacity: .58; }
+72% { opacity: .58; }
+82%, 100% { transform: translateX(755%); opacity: 0; }
+}
+@keyframes control-breathe {
+0%, 100% { box-shadow: 0 0 16px var(--accent-soft), inset 0 0 0 rgba(255,255,255,0); }
+50% { box-shadow: 0 0 30px var(--accent-soft), inset 0 0 11px var(--accent-soft); }
+}
+#btn-anatomy {
+position: relative;
+margin-top: 5px;
+border-color: rgba(255,255,255,.26);
+background:
+radial-gradient(circle at 32% 22%, rgba(255,255,255,.15), transparent 48%),
+rgba(7,13,26,.62);
+}
+#btn-anatomy::before {
+content: "";
+position: absolute;
+inset: -5px;
+border: 1px solid transparent;
+border-radius: 7px;
+transition: border-color .3s ease, box-shadow .3s ease;
+}
+#btn-anatomy.active::before {
+border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+box-shadow: 0 0 28px var(--accent-soft), inset 0 0 18px var(--accent-soft);
+}
+#btn-anatomy.active {
+color: #fff;
+background:
+radial-gradient(circle at 34% 24%, rgba(255,255,255,.23), transparent 44%),
+color-mix(in srgb, var(--accent) 18%, rgba(5,10,22,.74));
+}
+.tool-btn:disabled {
+cursor: default;
+opacity: .32;
+transform: none;
+animation: none;
+}
+#anatomy-overlay {
+position: fixed;
+inset: 0;
+z-index: 7;
+visibility: hidden;
+opacity: 0;
+pointer-events: none;
+transition: opacity .42s ease, visibility .42s;
+}
+#anatomy-overlay.active {
+visibility: visible;
+opacity: 1;
+}
+#anatomy-connectors {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+overflow: visible;
+}
+.connector-underlay,
+.connector-line,
+.connector-energy {
+fill: none;
+vector-effect: non-scaling-stroke;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.connector-underlay {
+stroke: rgba(2,7,16,.88);
+stroke-width: 4.5;
+}
+.connector-line {
+stroke: color-mix(in srgb, var(--accent) 63%, rgba(230,244,255,.58));
+stroke-width: 1.05;
+opacity: .78;
+filter: drop-shadow(0 0 5px var(--accent));
+}
+.connector-energy {
+stroke: rgba(255,255,255,.92);
+stroke-width: 1.2;
+stroke-dasharray: 2 16;
+opacity: .82;
+filter: drop-shadow(0 0 6px var(--accent));
+animation: connector-flow 1.55s linear infinite;
+}
+.connector-orbit {
+fill: rgba(3,9,19,.92);
+stroke: var(--accent);
+stroke-width: 1.1;
+filter: drop-shadow(0 0 6px var(--accent));
+}
+.connector-core {
+fill: #fff;
+filter: drop-shadow(0 0 7px var(--accent));
+transform-box: fill-box;
+transform-origin: center;
+animation: connector-anchor 2.1s ease-in-out infinite;
+}
+@keyframes connector-flow { to { stroke-dashoffset: -36; } }
+@keyframes connector-anchor {
+0%, 100% { opacity: .55; transform: scale(.76); }
+48% { opacity: 1; transform: scale(1.34); }
+}
+#anatomy-callouts {
+position: absolute;
+inset: 0;
+}
+.anatomy-callout {
+--callout-delay: 0ms;
+position: absolute;
+top: var(--callout-y);
+width: clamp(154px, 15.2vw, 214px);
+min-height: 52px;
+display: flex;
+align-items: center;
+padding: 15px 18px 14px;
+border: 1px solid rgba(226,241,255,.20);
+border-radius: 16px 7px 16px 7px;
+color: rgba(242,248,255,.92);
+background:
+radial-gradient(circle at 13% 4%, rgba(255,255,255,.24), transparent 30%),
+linear-gradient(132deg, rgba(255,255,255,.115), rgba(255,255,255,.026) 48%, rgba(255,255,255,.07)),
+rgba(4,10,23,.48);
+box-shadow:
+0 22px 60px rgba(0,0,0,.42),
+inset 0 1px 0 rgba(255,255,255,.20),
+inset 0 -1px 0 rgba(255,255,255,.035),
+0 0 34px color-mix(in srgb, var(--accent) 14%, transparent);
+backdrop-filter: blur(25px) saturate(185%) contrast(108%);
+-webkit-backdrop-filter: blur(25px) saturate(185%) contrast(108%);
+overflow: hidden;
+pointer-events: auto;
+opacity: 0;
+transition:
+opacity .55s ease var(--callout-delay),
+transform .75s var(--ease-out) var(--callout-delay),
+border-color .35s ease,
+box-shadow .35s ease;
+}
+.anatomy-callout.is-left {
+left: clamp(18px, 2.2vw, 34px);
+transform: translate3d(-34px, -50%, 0) scale(.96);
+}
+.anatomy-callout.is-right {
+right: clamp(74px, 6.3vw, 92px);
+transform: translate3d(34px, -50%, 0) scale(.96);
+}
+#anatomy-overlay.active .anatomy-callout {
+opacity: 1;
+transform: translate3d(0, -50%, 0) scale(1);
+}
+.anatomy-callout:hover {
+border-color: color-mix(in srgb, var(--accent) 54%, rgba(255,255,255,.24));
+box-shadow:
+0 26px 68px rgba(0,0,0,.50),
+inset 0 1px 0 rgba(255,255,255,.25),
+0 0 42px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.anatomy-callout::before {
+content: "";
+position: absolute;
+inset: -100% -45%;
+background: linear-gradient(108deg, transparent 42%, rgba(255,255,255,.16) 50%, transparent 58%);
+transform: translateX(-42%) rotate(8deg);
+animation: glass-caustic 6.8s ease-in-out infinite;
+pointer-events: none;
+}
+.anatomy-callout::after {
+content: "";
+position: absolute;
+width: 88px;
+height: 88px;
+right: -42px;
+bottom: -48px;
+border-radius: 50%;
+background: var(--accent);
+opacity: .08;
+filter: blur(20px);
+pointer-events: none;
+}
+@keyframes glass-caustic {
+0%, 18% { transform: translateX(-46%) rotate(8deg); opacity: 0; }
+32% { opacity: .72; }
+64% { opacity: .32; }
+82%, 100% { transform: translateX(46%) rotate(8deg); opacity: 0; }
+}
+.callout-title {
+position: relative;
+z-index: 1;
+margin: 0;
+font-size: 10.5px;
+font-weight: 720;
+line-height: 1.28;
+letter-spacing: 1.3px;
+text-transform: uppercase;
+}
+.callout-scan {
+position: absolute;
+z-index: 1;
+left: 0;
+bottom: 0;
+width: 42%;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--accent), rgba(255,255,255,.84), transparent);
+box-shadow: 0 0 9px var(--accent);
+animation: callout-scan 3.2s ease-in-out infinite;
+}
+@keyframes callout-scan {
+0%, 100% { transform: translateX(-35%); opacity: .14; }
+48% { opacity: .78; }
+72% { transform: translateX(205%); opacity: .24; }
+}
+body.anatomy-active #info-panel,
+body.anatomy-active #nav,
+body.anatomy-active .specimen-ghost,
+body.anatomy-active #interaction-hint,
+body.anatomy-active .morph-state {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+body.anatomy-active #info-panel { transform: translateX(-36px); }
+body.anatomy-active #nav { transform: translate(-50%, 24px); }
+body.anatomy-active .vignette {
+background:
+radial-gradient(circle at 50% 47%, transparent 16%, rgba(1,3,8,.08) 55%, rgba(1,2,7,.70) 108%),
+linear-gradient(180deg, rgba(7,13,27,.34), transparent 18%, transparent 78%, rgba(0,0,0,.30));
+}
+body.anatomy-active .live-dot {
+animation-play-state: paused;
+opacity: .38;
+}
+body.anatomy-active #scene canvas { cursor: default; }
+body.anatomy-active #btn-anatomy .tool-tip { display: none; }
+@media (max-width: 1080px) and (min-width: 701px) {
+.anatomy-callout {
+width: clamp(128px, 18vw, 166px);
+min-height: 46px;
+padding: 12px 13px 11px;
+border-radius: 13px 5px 13px 5px;
+}
+.anatomy-callout.is-left { left: 14px; }
+.anatomy-callout.is-right { right: 74px; }
+.callout-title {
+font-size: 8.5px;
+line-height: 1.3;
+letter-spacing: .95px;
+}
+.connector-underlay { stroke-width: 3.6; }
+.connector-line { stroke-width: .9; }
+.connector-energy { stroke-width: 1; }
+}
+@media (max-width: 900px) {
+.topbar { min-height: 64px; padding: 0 18px; }
+.topbar-center { display: none; }
+.topbar { grid-template-columns: 1fr 1fr; }
+#info-panel { top: 82px; left: 18px; }
+.control-dock { top: 81px; right: 18px; }
+.specimen-ghost { display: none; }
+.morph-state { display: none; }
+#interaction-hint { display: none; }
+}
+@media (max-width: 700px) {
+#btn-anatomy,
+#anatomy-overlay { display: none !important; }
+}
+@media (max-width: 620px) {
+.topbar { min-height: 58px; padding: 0 14px; }
+.brand-edition, .topbar-meta span:last-child { display: none; }
+#info-panel { top: 72px; left: 14px; width: min(276px, calc(100vw - 74px)); }
+#info-panel.expanded { width: min(330px, calc(100vw - 28px)); }
+.info-head { padding: 16px 15px 14px 17px; }
+#info-title { font-size: 14px; }
+.control-dock { top: 72px; right: 14px; gap: 6px; }
+.tool-btn { width: 36px; height: 36px; }
+#nav { bottom: 14px; width: calc(100vw - 28px); min-height: 60px; padding: 6px; }
+.nav-btn { width: 45px; height: 45px; }
+#nav-cell-name { font-size: 9.5px; }
+.nav-dot { width: 18px; }
+.nav-dot.active { width: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.noise, .live-dot, .loader-orbit::after, #info-panel::after, #nav::after, .topbar::after, .tool-btn.active, .connector-energy, .connector-core, .anatomy-callout::before, .callout-scan { animation: none; }
+*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+<script type="importmap">
+{
+"imports": {
+"three": "../../pustaka/three-0.185.1/build/three.module.js",
+"three/addons/": "../../pustaka/three-0.185.1/jsm/"
+}
+}
+</script>
+</head>
+<body>
+<div class="loader" id="loader" aria-live="polite" aria-label="Preparing cellular models">
+<div class="loader-inner">
+<div class="loader-orbit" aria-hidden="true"></div>
+<div>
+<div class="loader-title">Cellular Choreography</div>
+<div class="loader-sub">Assembling a living point-field</div>
+</div>
+</div>
+</div>
+<main id="app">
+<div id="scene"></div>
+<div class="vignette"></div>
+<div class="transition-curtain"></div>
+<div class="noise"></div>
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="12" cy="12" r="3.5" />
+<ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(38 12 12)" />
+</svg>
+</div>
+<div class="brand-copy">
+<div class="brand-name">Cellular Choreography</div>
+<div class="brand-edition">Human Morphology Atlas · Vol. I</div>
+</div>
+</div>
+<div class="topbar-center">Living structures / particle study</div>
+<div class="topbar-meta"><span class="live-dot"></span><span id="simulation-status">Simulation live</span></div>
+</header>
+<aside id="info-panel">
+<header class="info-head">
+<div>
+<div class="info-kicker" id="info-tag">Human Cell • 01</div>
+<h1 id="info-title">Cone Photoreceptor</h1>
+<p id="info-subtitle">Secretory architecture in motion</p>
+</div>
+<button id="info-toggle" aria-label="Expand cell information" aria-expanded="false">
+<span>i</span>
+</button>
+</header>
+<div class="glass-rule"></div>
+<div id="info-body">
+<p id="info-copy"></p>
+<div class="info-grid">
+<div class="info-row"><span>Anatomy</span><strong id="info-anatomy"></strong></div>
+<div class="info-row"><span>Motion</span><strong id="info-motion"></strong></div>
+<div class="info-row"><span>Palette</span><strong id="info-palette"></strong></div>
+</div>
+</div>
+</aside>
+<div class="control-dock" aria-label="View controls">
+<button class="tool-btn active" id="btn-drift" aria-label="Toggle ambient rotation" aria-pressed="true">
+<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66"/><path d="M20 4v7h-7"/></svg>
+<span class="tool-tip">Ambient drift</span>
+</button>
+<button class="tool-btn" id="btn-pause" aria-label="Pause cellular motion" aria-pressed="false">
+<svg class="pause-icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+<span class="tool-tip">Pause motion</span>
+</button>
+<button class="tool-btn" id="btn-reset" aria-label="Reset camera view">
+<svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.7 14.8A8 8 0 1 0 6.3 6.3L4 10"/></svg>
+<span class="tool-tip">Reset view</span>
+</button>
+<button class="tool-btn" id="btn-anatomy" aria-label="Explore annotated anatomy" aria-pressed="false">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+<span class="tool-tip">Explore anatomy</span>
+</button>
+</div>
+<section id="anatomy-overlay" aria-hidden="true" aria-label="Annotated cell anatomy">
+<svg id="anatomy-connectors" aria-hidden="true"></svg>
+<div id="anatomy-callouts"></div>
+</section>
+<div class="specimen-ghost" aria-hidden="true">
+<div class="ghost-rule"></div>
+<div id="ghost-index">01</div>
+</div>
+<nav id="nav" aria-label="Cell morph navigation">
+<button class="nav-btn" id="btn-prev" aria-label="Previous cell">
+<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+</button>
+<div class="nav-center">
+<div class="nav-label">Selected specimen</div>
+<div id="nav-cell-name" aria-live="polite">Cone photoreceptor</div>
+<div class="nav-dots">
+<button class="nav-dot active" aria-label="Show cone photoreceptor" data-shape="0"></button>
+<button class="nav-dot" aria-label="Show melanocyte" data-shape="1"></button>
+<button class="nav-dot" aria-label="Show Purkinje neuron" data-shape="2"></button>
+</div>
+</div>
+<button class="nav-btn" id="btn-next" aria-label="Next cell">
+<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+</button>
+</nav>
+<div class="morph-state"><span class="state-signal"></span><span id="state-copy">Anatomical motion active</span></div>
+<div id="interaction-hint">Drag to orbit · scroll to zoom<br />← → to morph · space to pause</div>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+const CELL_INFO = [
+{
+tag: "Human Cell • 01",
+title: "Cone Photoreceptor",
+subtitle: "Layered visual transduction architecture",
+copy: "A human cone photoreceptor reconstructed as a vertically layered particle sculpture. Fourteen separated outer-segment discs connect through a nine-filament cilium to a mitochondrial inner segment, nucleus and synaptic pedicle.",
+anatomy: "Outer-segment discs, connecting cilium, six-strand microtubule helix, mitochondria, nucleus, synaptic pedicle and vesicles",
+motion: "Disc rims pulse sequentially, ciliary filaments twist, mitochondria flex and signals climb the internal transport scaffold",
+palette: "Ultraviolet discs, cyan cilium, amber mitochondria, rose nucleus and gold-aqua synaptic activity",
+accent: "rgba(92, 205, 255, 0.96)",
+accentSoft: "rgba(68, 158, 255, 0.16)"
+},
+{
+tag: "Human Cell • 02",
+title: "Melanocyte",
+subtitle: "Pigment transport through a living arbor",
+copy: "A graceful dendritic melanocyte with an asymmetric soma, eight curved primary processes and a newly layered tertiary arbor. Pigment packets travel outward through the branches instead of sitting as a static decorative layer.",
+anatomy: "Soma, nucleus, curved primary dendrites, secondary and tertiary processes, terminal clusters and melanosome streams",
+motion: "Branch levels sway at distinct frequencies, terminal tips pulse and pigment packets stream toward the periphery",
+palette: "Deep indigo and violet structure, fuchsia nuclear accents, copper pigment and crisp cyan activity",
+accent: "rgba(183, 88, 255, 0.96)",
+accentSoft: "rgba(159, 72, 255, 0.16)"
+},
+{
+tag: "Human Cell • 03",
+title: "Purkinje Neuron",
+subtitle: "A contained fan of branching signal paths",
+copy: "A spacious Purkinje neuron built around seven major boughs and deliberate negative space. The pear-shaped soma supports a primary trunk, a deepened fan arbor, paired tertiary twigs, dendritic spines, a separate axon and moving signal packets.",
+anatomy: "Pear-shaped soma, nucleus, apical trunk, seven-bough fan arbor, separated secondary and tertiary branches, spines, axon",
+motion: "The arbor undulates by branch level and depth, spines flicker locally and signal packets cascade through dendrites and axon",
+palette: "Electric cyan and blue arbor, indigo soma, magenta nucleus, warm gold spines and emerald axon",
+accent: "rgba(54, 213, 255, 0.96)",
+accentSoft: "rgba(45, 181, 255, 0.17)"
+}
+];
+const ANNOTATIONS = [
+[
+{ title: "Outer-segment discs", system: "Photon capture", copy: "Fourteen stacked membranes flex coherently while a gated activation wave climbs the rim-rich outer segment.", region: 0, hint: [1.2, 17.2, 0], side: "right", lane: 0 },
+{ title: "Connecting cilium", system: "Mechanical bridge", copy: "Nine coordinated filaments transfer motion and molecular cargo without breaking the central bundle.", region: 1, hint: [-0.5, 5.3, 0], side: "left", lane: 0 },
+{ title: "Mitochondrial field", system: "Energy network", copy: "Individual organelles bend as unified bodies while crista-like activation bands travel within them.", region: 3, hint: [3.2, 0.8, 1.2], side: "right", lane: 1 },
+{ title: "Nuclear body", system: "Genetic centre", copy: "A darker, directionally lit nucleus anchors the lower inner segment and stabilizes the cell silhouette.", region: 4, hint: [-1.1, -8.6, 0], side: "left", lane: 1 },
+{ title: "Transport scaffold", system: "Intracellular flow", copy: "Compact molecular packets travel continuously through the microtubule core between functional regions.", region: 8, hint: [0, -2.2, 0], side: "right", lane: 2 },
+{ title: "Ribbon synapse", system: "Vesicle release", copy: "Vesicles approach, pause, dock and discharge as brief localized gold-aqua events inside the pedicle.", region: 7, hint: [-1.2, -17.5, 1.0], side: "left", lane: 2 }
+],
+[
+{ title: "Tensile soma", system: "Cortical membrane", copy: "An asymmetric central body changes tension along independent axes while its cortex remains crisp.", region: 0, hint: [-2.8, 0.7, 0], side: "left", lane: 0 },
+{ title: "Melanocyte nucleus", system: "Cellular centre", copy: "The nucleus remains comparatively stable as broad deformations move outward into the processes.", region: 1, hint: [1.2, -0.4, 0], side: "right", lane: 0 },
+{ title: "Primary process", system: "Branch family", copy: "Proximal branches carry broad low-frequency movement that is inherited by every connected child.", region: 2, hint: [14.5, 4.6, 0], side: "right", lane: 1 },
+{ title: "Terminal arbor", system: "Delayed settling", copy: "Fine tertiary tips respond later, with selected endings anchored to preserve controlled negative space.", region: 3, hint: [-17.0, 12.8, 0], side: "left", lane: 1 },
+{ title: "Melanosome stream", system: "Pigment transport", copy: "Pigment packets move in clustered stop-and-go groups, pause at junctions and occasionally reverse.", region: 4, hint: [13.6, -6.8, 0], side: "right", lane: 2 },
+{ title: "Terminal reservoir", system: "Local accumulation", copy: "Selected distal tips retain pigment briefly, creating focused activity instead of uniform flashing.", region: 4, hint: [-16.2, -10.8, 0], side: "left", lane: 2 }
+],
+[
+{ title: "Pear-shaped soma", system: "Stable foundation", copy: "The soma and proximal arbor move minimally, giving the dendritic fan an architectural base.", region: 0, hint: [-2.1, -10.2, 0], side: "left", lane: 0 },
+{ title: "Apical trunk", system: "Primary conduction", copy: "A restrained trunk drives the seven major boughs with continuous parent-to-child deformation.", region: 2, hint: [0, 4.0, 0], side: "right", lane: 0 },
+{ title: "Seven-bough arbor", system: "Calcium wave", copy: "Broad calcium-like activity advances through one branch family at a time across the deepened fan.", region: 2, hint: [-14.5, 14.2, 0], side: "left", lane: 1 },
+{ title: "Dendritic spines", system: "Local response", copy: "Varied spine lengths and orientations brighten only as compact electrical packets pass nearby.", region: 3, hint: [14.8, 15.8, 0], side: "right", lane: 1 },
+{ title: "Axonal pathway", system: "Action potential", copy: "A strong signal begins near the soma, travels down the axon and leaves a brief refractory trail.", region: 4, hint: [9.5, -18.0, 0], side: "right", lane: 2 },
+{ title: "Signal packet", system: "Fast transmission", copy: "Compact electrical packets run independently of the slower structural and calcium-like waves.", region: 5, hint: [-10.0, 10.0, 0], side: "left", lane: 2 }
+]
+];
+const sceneHost = document.getElementById("scene");
+const infoPanel = document.getElementById("info-panel");
+const infoToggle = document.getElementById("info-toggle");
+const infoTag = document.getElementById("info-tag");
+const infoTitle = document.getElementById("info-title");
+const infoSubtitle = document.getElementById("info-subtitle");
+const infoCopy = document.getElementById("info-copy");
+const infoAnatomy = document.getElementById("info-anatomy");
+const infoMotion = document.getElementById("info-motion");
+const infoPalette = document.getElementById("info-palette");
+const btnPrev = document.getElementById("btn-prev");
+const btnNext = document.getElementById("btn-next");
+const btnDrift = document.getElementById("btn-drift");
+const btnPause = document.getElementById("btn-pause");
+const btnReset = document.getElementById("btn-reset");
+const btnAnatomy = document.getElementById("btn-anatomy");
+const anatomyOverlay = document.getElementById("anatomy-overlay");
+const anatomyConnectors = document.getElementById("anatomy-connectors");
+const anatomyCallouts = document.getElementById("anatomy-callouts");
+const simulationStatus = document.getElementById("simulation-status");
+const loader = document.getElementById("loader");
+const navCellName = document.getElementById("nav-cell-name");
+const ghostIndex = document.getElementById("ghost-index");
+const stateCopy = document.getElementById("state-copy");
+const navDots = [...document.querySelectorAll(".nav-dot")];
+let panelExpanded = false;
+function setPanelExpanded(expanded) {
+panelExpanded = expanded;
+infoPanel.classList.toggle("expanded", expanded);
+infoToggle.setAttribute("aria-expanded", String(expanded));
+infoToggle.setAttribute("aria-label", expanded ? "Collapse cell information" : "Expand cell information");
+infoToggle.querySelector("span").textContent = expanded ? "×" : "i";
+}
+infoToggle.addEventListener("click", () => setPanelExpanded(!panelExpanded));
+setPanelExpanded(false);
+function updateInfo(index) {
+const item = CELL_INFO[index];
+infoTag.textContent = item.tag;
+infoTitle.textContent = item.title;
+infoSubtitle.textContent = item.subtitle;
+infoCopy.textContent = item.copy;
+infoAnatomy.textContent = item.anatomy;
+infoMotion.textContent = item.motion;
+infoPalette.textContent = item.palette;
+document.documentElement.style.setProperty("--accent", item.accent);
+document.documentElement.style.setProperty("--accent-soft", item.accentSoft);
+navCellName.textContent = item.title;
+ghostIndex.textContent = String(index + 1).padStart(2, "0");
+navDots.forEach((dot, i) => {
+dot.classList.toggle("active", i === index);
+dot.setAttribute("aria-current", i === index ? "true" : "false");
+});
+}
+function mulberry32(seed) {
+return function random() {
+let t = seed += 0x6D2B79F5;
+t = Math.imul(t ^ (t >>> 15), t | 1);
+t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+}
+function randomDirection(rng) {
+const u = rng();
+const v = rng();
+const z = 1 - 2 * u;
+const r = Math.sqrt(Math.max(0, 1 - z * z));
+const a = v * Math.PI * 2;
+return [r * Math.cos(a), z, r * Math.sin(a)];
+}
+function normalize3(x, y, z) {
+const l = Math.hypot(x, y, z) || 1;
+return [x / l, y / l, z / l];
+}
+function cross3(ax, ay, az, bx, by, bz) {
+return [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
+}
+function bezierPoint(p0, p1, p2, p3, t) {
+const it = 1 - t;
+const a = it * it * it;
+const b = 3 * it * it * t;
+const c = 3 * it * t * t;
+const d = t * t * t;
+return [
+a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
+a * p0[2] + b * p1[2] + c * p2[2] + d * p3[2]
+];
+}
+function bezierTangent(p0, p1, p2, p3, t) {
+const it = 1 - t;
+return normalize3(
+3 * it * it * (p1[0] - p0[0]) + 6 * it * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]),
+3 * it * it * (p1[1] - p0[1]) + 6 * it * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]),
+3 * it * it * (p1[2] - p0[2]) + 6 * it * t * (p2[2] - p1[2]) + 3 * t * t * (p3[2] - p2[2])
+);
+}
+function makeShapeData(count) {
+return {
+position: new Float32Array(count * 3),
+meta: new Float32Array(count * 4),
+flow: new Float32Array(count * 3),
+normal: new Float32Array(count * 3),
+hierarchy: new Float32Array(count * 4),
+role: new Float32Array(count)
+};
+}
+function writePoint(data, index, p, region, t, phase, extra, flow, normal = flow) {
+const p3 = index * 3;
+const p4 = index * 4;
+data.position[p3] = p[0];
+data.position[p3 + 1] = p[1];
+data.position[p3 + 2] = p[2];
+data.meta[p4] = region;
+data.meta[p4 + 1] = t;
+data.meta[p4 + 2] = phase;
+data.meta[p4 + 3] = extra;
+data.flow[p3] = flow[0];
+data.flow[p3 + 1] = flow[1];
+data.flow[p3 + 2] = flow[2];
+data.normal[p3] = normal[0];
+data.normal[p3 + 1] = normal[1];
+data.normal[p3 + 2] = normal[2];
+}
+function normalizeShape(data, targetExtent = 23.4) {
+const p = data.position;
+let minX = Infinity, minY = Infinity, minZ = Infinity;
+let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+for (let i = 0; i < p.length; i += 3) {
+const x = p[i], y = p[i + 1], z = p[i + 2];
+minX = Math.min(minX, x); minY = Math.min(minY, y); minZ = Math.min(minZ, z);
+maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); maxZ = Math.max(maxZ, z);
+}
+const cx = (minX + maxX) * 0.5;
+const cy = (minY + maxY) * 0.5;
+const cz = (minZ + maxZ) * 0.5;
+const maxExtent = Math.max(
+Math.max(Math.abs(minX - cx), Math.abs(maxX - cx)),
+Math.max(Math.abs(minY - cy), Math.abs(maxY - cy)),
+Math.max(Math.abs(minZ - cz), Math.abs(maxZ - cz))
+);
+const scale = targetExtent / Math.max(maxExtent, 0.0001);
+for (let i = 0; i < p.length; i += 3) {
+p[i] = (p[i] - cx) * scale;
+p[i + 1] = (p[i + 1] - cy) * scale;
+p[i + 2] = (p[i + 2] - cz) * scale;
+}
+return data;
+}
+function buildConePhotoreceptor(count, seed) {
+const rng = mulberry32(seed);
+const data = makeShapeData(count);
+let i = 0;
+const outerEnd = Math.floor(count * 0.270);
+const discCount = 14;
+for (; i < outerEnd; i++) {
+const disc = Math.floor(rng() * discCount);
+const t = disc / (discCount - 1);
+const angle = rng() * Math.PI * 2;
+const edge = rng() < 0.76;
+const radial = edge ? 0.79 + 0.21 * rng() : 0.18 + 0.58 * Math.sqrt(rng());
+const radius = 4.55 - 2.05 * t;
+const y = 6.6 + t * 13.4;
+const ripple = 1.0 + 0.035 * Math.sin(angle * 3.0 + disc * 0.72);
+const p = [
+Math.cos(angle) * radius * radial * ripple,
+y + (rng() - 0.5) * 0.16 + 0.08 * Math.sin(angle * 2.0 + disc),
+Math.sin(angle) * radius * radial * 0.86 * ripple
+];
+const flow = normalize3(-Math.sin(angle), 0.06, Math.cos(angle));
+writePoint(data, i, p, 0, t, rng(), radial, flow, [0, 1, 0]);
+}
+const ciliumEnd = Math.floor(count * 0.340);
+for (; i < ciliumEnd; i++) {
+const filament = Math.floor(rng() * 9);
+const t = rng();
+const angle = filament / 9 * Math.PI * 2 + t * 0.72;
+const radius = 0.62 + 0.05 * Math.sin(t * Math.PI * 4 + filament);
+const p = [Math.cos(angle) * radius, 3.55 + t * 3.15, Math.sin(angle) * radius];
+writePoint(
+data, i, p, 1, t, rng(), filament / 8,
+normalize3(-Math.sin(angle) * 0.10, 1.0, Math.cos(angle) * 0.10),
+normalize3(Math.cos(angle), 0, Math.sin(angle))
+);
+}
+const innerEnd = Math.floor(count * 0.440);
+for (; i < innerEnd; i++) {
+const d = randomDirection(rng);
+const shell = 0.80 + 0.20 * rng();
+const top = (d[1] + 1) * 0.5;
+const taper = 1.0 - 0.16 * top;
+const p = [d[0] * 5.0 * taper * shell, d[1] * 5.7 * shell - 1.65, d[2] * 4.25 * taper * shell];
+writePoint(data, i, p, 2, top, rng(), 0, d);
+}
+const mitoEnd = Math.floor(count * 0.570);
+const mitoCenters = [[-2.8,0.2,1.8],[0.0,1.2,2.4],[2.7,0.2,1.5],[-3.0,-2.2,-1.4],[0.0,-1.6,-2.5],[2.9,-2.1,-1.2],[-1.4,2.4,-1.5],[1.6,2.2,-1.6]];
+const mitoAxes = [[.22,.95,.18],[-.18,.96,.12],[.28,.93,-.20],[.50,.82,.18],[-.35,.90,.20],[-.48,.84,-.16],[.62,.72,.18],[-.60,.74,-.20]].map(v=>normalize3(v[0],v[1],v[2]));
+for (; i < mitoEnd; i++) {
+const mi = Math.floor(rng() * mitoCenters.length);
+const t = rng();
+const theta = rng() * Math.PI * 2;
+const center = mitoCenters[mi];
+const axis = mitoAxes[mi];
+let up = Math.abs(axis[1]) > 0.90 ? [1,0,0] : [0,1,0];
+let side = cross3(axis[0],axis[1],axis[2],up[0],up[1],up[2]);
+side = normalize3(side[0],side[1],side[2]);
+let second = cross3(axis[0],axis[1],axis[2],side[0],side[1],side[2]);
+second = normalize3(second[0],second[1],second[2]);
+const longitudinal = (t - 0.5) * 3.55;
+const taper = Math.sqrt(Math.max(0,1-Math.pow((t-.5)*2,2)));
+const crista = rng() < 0.38;
+const radius = crista ? 0.28 + 0.10 * Math.sin(t * Math.PI * 7) : 0.56 * taper;
+const p = [
+center[0] + axis[0]*longitudinal + side[0]*Math.cos(theta)*radius + second[0]*Math.sin(theta)*radius,
+center[1] + axis[1]*longitudinal + side[1]*Math.cos(theta)*radius + second[1]*Math.sin(theta)*radius,
+center[2] + axis[2]*longitudinal + side[2]*Math.cos(theta)*radius + second[2]*Math.sin(theta)*radius
+];
+const organelleNormal = normalize3(
+p[0] - center[0] - axis[0] * longitudinal,
+p[1] - center[1] - axis[1] * longitudinal,
+p[2] - center[2] - axis[2] * longitudinal
+);
+writePoint(data,i,p,3,t,rng(),mi/7 + (crista ? .06 : 0),axis,organelleNormal);
+}
+const nucleusEnd = Math.floor(count * 0.680);
+for (; i < nucleusEnd; i++) {
+const d = randomDirection(rng);
+const shell = 0.72 + 0.28 * rng();
+const p = [d[0]*3.75*shell, d[1]*4.55*shell-8.15, d[2]*3.25*shell];
+writePoint(data,i,p,4,shell,rng(),0,d);
+}
+const stalkEnd = Math.floor(count * 0.730);
+for (; i < stalkEnd; i++) {
+const t = rng();
+const angle = rng()*Math.PI*2;
+const radius = THREE.MathUtils.lerp(0.78,0.48,t);
+const center = [0.35*Math.sin(t*Math.PI), -12.1-t*2.8, 0.25*Math.sin(t*Math.PI*1.4)];
+const p=[center[0]+Math.cos(angle)*radius,center[1],center[2]+Math.sin(angle)*radius];
+writePoint(data,i,p,5,t,rng(),0,normalize3(0.12,-1,0.08),normalize3(Math.cos(angle),0,Math.sin(angle)));
+}
+const pedicleEnd = Math.floor(count * 0.830);
+for (; i < pedicleEnd; i++) {
+const d=randomDirection(rng);
+const shell=.74+.26*rng();
+const p=[d[0]*4.65*shell,d[1]*2.65*shell-16.55,d[2]*3.75*shell];
+writePoint(data,i,p,6,(d[1]+1)*.5,rng(),0,d);
+}
+const vesicleEnd = Math.floor(count * 0.900);
+const vesicleCenters=[[-2.0,-16.1,1.2],[0.0,-17.1,1.6],[2.1,-16.0,1.0],[-1.6,-16.7,-1.4],[1.5,-16.8,-1.3],[0.2,-15.5,-1.7]];
+for (; i < vesicleEnd; i++) {
+const vi=Math.floor(rng()*vesicleCenters.length);
+const c=vesicleCenters[vi];
+const d=randomDirection(rng);
+const rad=.18+.44*Math.pow(rng(),.55);
+const p=[c[0]+d[0]*rad,c[1]+d[1]*rad,c[2]+d[2]*rad];
+writePoint(data,i,p,7,rad,rng(),vi/5,d);
+}
+const transportEnd = Math.floor(count * 0.960);
+for (; i < transportEnd; i++) {
+const t=rng();
+const y=-15.7+t*34.2;
+const envelope=0.16+0.22*Math.sin(t*Math.PI);
+const angle=rng()*Math.PI*2;
+const p=[Math.cos(angle)*envelope,y,Math.sin(angle)*envelope];
+writePoint(data,i,p,8,t,rng(),0,[0,1,0],normalize3(Math.cos(angle),0,Math.sin(angle)));
+}
+const calyxEnd = Math.floor(count * 0.985);
+for (; i < calyxEnd; i++) {
+const filament=Math.floor(rng()*12);
+const t=rng();
+const angle=filament/12*Math.PI*2;
+const radius=4.35-0.55*t;
+const p=[Math.cos(angle)*radius,3.1+t*4.9,Math.sin(angle)*radius*.86];
+writePoint(data,i,p,9,t,rng(),filament/11,[0,1,0],normalize3(Math.cos(angle),0,Math.sin(angle)));
+}
+for (; i < count; i++) {
+const strand = Math.floor(rng() * 6);
+const t = rng();
+const y = -14.8 + t * 33.0;
+const angle = strand / 6 * Math.PI * 2 + t * Math.PI * 9.0;
+const envelope = 0.22 + 0.10 * Math.sin(t * Math.PI);
+const p = [Math.cos(angle) * envelope, y, Math.sin(angle) * envelope];
+writePoint(
+data, i, p, 10, t, rng(), strand / 5,
+normalize3(-Math.sin(angle) * .16, 1, Math.cos(angle) * .16),
+normalize3(Math.cos(angle), 0, Math.sin(angle))
+);
+}
+return normalizeShape(data,22.8);
+}
+function approximateSegmentLength(segment) {
+let total = 0;
+let prev = segment.p0;
+for (let i = 1; i <= 22; i++) {
+const p = bezierPoint(segment.p0, segment.p1, segment.p2, segment.p3, i / 22);
+total += Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]);
+prev = p;
+}
+return total;
+}
+function prepareSegments(segments) {
+let total = 0;
+for (const segment of segments) {
+segment.length = approximateSegmentLength(segment);
+total += segment.length;
+segment.cumulative = total;
+}
+return total;
+}
+function chooseSegment(segments, totalLength, rng) {
+const value = rng() * totalLength;
+let low = 0;
+let high = segments.length - 1;
+while (low < high) {
+const mid = (low + high) >> 1;
+if (value <= segments[mid].cumulative) high = mid;
+else low = mid + 1;
+}
+return segments[low];
+}
+function sampleTubePoint(segment, t, theta, radiusScale = 1) {
+const center = bezierPoint(segment.p0, segment.p1, segment.p2, segment.p3, t);
+const tangent = bezierTangent(segment.p0, segment.p1, segment.p2, segment.p3, t);
+let up = [0, 1, 0];
+if (Math.abs(tangent[1]) > 0.92) up = [1, 0, 0];
+let a = cross3(tangent[0], tangent[1], tangent[2], up[0], up[1], up[2]);
+a = normalize3(a[0], a[1], a[2]);
+let b = cross3(tangent[0], tangent[1], tangent[2], a[0], a[1], a[2]);
+b = normalize3(b[0], b[1], b[2]);
+const radius = THREE.MathUtils.lerp(segment.r0, segment.r1, t) * radiusScale;
+return {
+point: [
+center[0] + a[0] * Math.cos(theta) * radius + b[0] * Math.sin(theta) * radius,
+center[1] + a[1] * Math.cos(theta) * radius + b[1] * Math.sin(theta) * radius,
+center[2] + a[2] * Math.cos(theta) * radius + b[2] * Math.sin(theta) * radius
+],
+tangent,
+normal: normalize3(
+a[0] * Math.cos(theta) + b[0] * Math.sin(theta),
+a[1] * Math.cos(theta) + b[1] * Math.sin(theta),
+a[2] * Math.cos(theta) + b[2] * Math.sin(theta)
+)
+};
+}
+function buildMelanocyte(count, seed) {
+const rng = mulberry32(seed);
+const data = makeShapeData(count);
+let i = 0;
+const somaEnd = Math.floor(count * 0.18);
+for (; i < somaEnd; i++) {
+const d = randomDirection(rng);
+const a = Math.atan2(d[2], d[0]);
+const ripple = 1 + 0.09 * Math.sin(3 * a) + 0.035 * Math.sin(7 * a + d[1] * 3);
+const p = [d[0] * 6.8 * ripple, d[1] * 6.2 * ripple, d[2] * 5.4 * ripple];
+writePoint(data, i, p, 0, (a / (Math.PI * 2) + 1) % 1, rng(), d[1], d);
+}
+const nucleusEnd = Math.floor(count * 0.27);
+for (; i < nucleusEnd; i++) {
+const d = randomDirection(rng);
+const r = 0.15 + 0.85 * Math.pow(rng(), 1 / 3);
+const p = [d[0] * 3.5 * r - 1.0, d[1] * 3.8 * r + 0.3, d[2] * 3.0 * r + 0.4];
+writePoint(data, i, p, 1, r, rng(), 0, d);
+}
+const directions = [
+[1, .15, .12], [-.92, .22, -.18], [.52, .82, .12], [-.46, .79, -.18],
+[.37, -.76, .25], [-.34, -.72, -.30], [.18, .48, .86], [-.22, .38, -.90]
+].map(v => normalize3(v[0], v[1], v[2]));
+const segments = [];
+const secondarySegments = [];
+let branchId = 0;
+for (let j = 0; j < directions.length; j++) {
+const dir = directions[j];
+let up = Math.abs(dir[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+let side = cross3(dir[0], dir[1], dir[2], up[0], up[1], up[2]);
+side = normalize3(side[0], side[1], side[2]);
+const sideSign = j % 2 ? -1 : 1;
+const bend = [side[0] * 2.5 * sideSign, side[1] * 2.5 * sideSign, side[2] * 2.5 * sideSign + 1.2 * Math.sin(j * 1.7)];
+const length = 18 + 2.5 * Math.sin(j * 1.3 + 0.3);
+const p0 = [dir[0] * 5, dir[1] * 5, dir[2] * 5];
+const p1 = [p0[0] + dir[0] * 5 + bend[0] * 0.35, p0[1] + dir[1] * 5 + bend[1] * 0.35, p0[2] + dir[2] * 5 + bend[2] * 0.35];
+const p2 = [p0[0] + dir[0] * 12 + bend[0], p0[1] + dir[1] * 12 + bend[1], p0[2] + dir[2] * 12 + bend[2]];
+const p3 = [dir[0] * length + bend[0] * 0.8, dir[1] * length + bend[1] * 0.8, dir[2] * length + bend[2] * 0.8];
+segments.push({ p0, p1, p2, p3, r0: 1.4, r1: 0.35, level: 0, branchId: branchId++ });
+for (let k = 0; k < 2; k++) {
+const startT = k === 0 ? 0.46 : 0.68;
+const q = bezierPoint(p0, p1, p2, p3, startT);
+const tangent = bezierTangent(p0, p1, p2, p3, startT);
+const sign = k === 0 ? 1 : -1;
+const sec = normalize3(
+tangent[0] * 0.35 + side[0] * sign * 0.85,
+tangent[1] * 0.35 + side[1] * sign * 0.85 + 0.25 * (j < 4 ? 1 : -1),
+tangent[2] * 0.35 + side[2] * sign * 0.85 + 0.2 * Math.sin(j + k)
+);
+const secLength = 7 + 2 * Math.cos(j * 1.2 + k);
+const end = [q[0] + sec[0] * secLength, q[1] + sec[1] * secLength, q[2] + sec[2] * secLength];
+const secondary = {
+p0: q,
+p1: [q[0] + tangent[0] * 1.8 + sec[0] * 1.5, q[1] + tangent[1] * 1.8 + sec[1] * 1.5, q[2] + tangent[2] * 1.8 + sec[2] * 1.5],
+p2: [q[0] + sec[0] * 4, q[1] + sec[1] * 4, q[2] + sec[2] * 4],
+p3: end,
+r0: 0.65,
+r1: 0.12,
+level: 1,
+branchId: branchId++
+};
+segments.push(secondary);
+secondarySegments.push(secondary);
+}
+}
+for (let j = 0; j < secondarySegments.length; j++) {
+const parent = secondarySegments[j];
+const t = 0.52 + (j % 3) * 0.09;
+const q = bezierPoint(parent.p0, parent.p1, parent.p2, parent.p3, t);
+const tangent = bezierTangent(parent.p0, parent.p1, parent.p2, parent.p3, t);
+let side = cross3(tangent[0], tangent[1], tangent[2], 0, 0, 1);
+side = normalize3(side[0], side[1], side[2]);
+const sign = j % 2 ? -1 : 1;
+const dir = normalize3(tangent[0] * .34 + side[0] * sign, tangent[1] * .34 + side[1] * sign, tangent[2] * .34 + side[2] * sign + (j % 3 - 1) * .32);
+const length = 4.4 + 1.3 * Math.sin(j * 1.7);
+const end = [q[0] + dir[0] * length, q[1] + dir[1] * length, q[2] + dir[2] * length];
+segments.push({
+p0: q,
+p1: [q[0] + tangent[0] * 1.1 + dir[0], q[1] + tangent[1] * 1.1 + dir[1], q[2] + tangent[2] * 1.1 + dir[2]],
+p2: [end[0] - dir[0] * 1.2, end[1] - dir[1] * 1.2, end[2] - dir[2] * 1.2],
+p3: end,
+r0: .24,
+r1: .045,
+level: 2,
+branchId: branchId++
+});
+}
+const totalLength = prepareSegments(segments);
+const branchEnd = Math.floor(count * 0.84);
+for (; i < branchEnd; i++) {
+const segment = chooseSegment(segments, totalLength, rng);
+const t = rng();
+const theta = rng() * Math.PI * 2;
+const sample = sampleTubePoint(segment, t, theta, 1);
+writePoint(data, i, sample.point, 2, t, rng(), segment.branchId + segment.level * 0.01, sample.tangent, sample.normal);
+}
+const tipsEnd = Math.floor(count * 0.93);
+const endpoints = segments.map(segment => ({ point: segment.p3, tangent: bezierTangent(segment.p0, segment.p1, segment.p2, segment.p3, 1), branchId: segment.branchId, level: segment.level }));
+for (; i < tipsEnd; i++) {
+const endpoint = endpoints[Math.floor(rng() * endpoints.length)];
+const d = randomDirection(rng);
+const radius = 0.18 + 0.75 * rng();
+const p = [endpoint.point[0] + d[0] * radius, endpoint.point[1] + d[1] * radius, endpoint.point[2] + d[2] * radius];
+writePoint(data, i, p, 3, 1, rng(), endpoint.branchId + endpoint.level * 0.01, endpoint.tangent, d);
+}
+for (; i < count; i++) {
+const segment = chooseSegment(segments, totalLength, rng);
+const t = rng();
+const theta = rng() * Math.PI * 2;
+const sample = sampleTubePoint(segment, t, theta, 0.20);
+writePoint(data, i, sample.point, 4, t, rng(), segment.branchId + segment.level * 0.01, sample.tangent, sample.normal);
+}
+return normalizeShape(data);
+}
+function buildPurkinjeNeuron(count, seed) {
+const rng = mulberry32(seed);
+const data = makeShapeData(count);
+let i = 0;
+const somaEnd = Math.floor(count * 0.090);
+for (; i < somaEnd; i++) {
+const d = randomDirection(rng);
+const top = (d[1] + 1) * 0.5;
+const shell = 0.76 + 0.24 * rng();
+const sx = 5.7 * (1.0 - 0.22 * top);
+const sy = 7.3 * (0.94 + 0.08 * (1.0 - top));
+const sz = 4.35 * (1.0 - 0.15 * top);
+const ripple = 1 + 0.038 * Math.sin(Math.atan2(d[2], d[0]) * 4.0 + d[1] * 1.8);
+const p = [d[0] * sx * shell * ripple, d[1] * sy * shell * ripple - 11.2, d[2] * sz * shell * ripple];
+writePoint(data, i, p, 0, top, rng(), 0, d);
+}
+const nucleusEnd = Math.floor(count * 0.140);
+for (; i < nucleusEnd; i++) {
+const d = randomDirection(rng);
+const shell = 0.70 + 0.30 * rng();
+const p = [d[0] * 2.9 * shell + 0.25, d[1] * 3.35 * shell - 11.3, d[2] * 2.55 * shell + 0.15];
+writePoint(data, i, p, 1, shell, rng(), 0, d);
+}
+const segments = [];
+let branchId = 0;
+const trunk = {
+p0: [0, -5.6, 0], p1: [-0.7, -0.7, 0.35], p2: [0.8, 4.6, -0.30], p3: [0, 9.0, 0],
+r0: 1.28, r1: 0.54, level: 0, branchId: branchId++
+};
+segments.push(trunk);
+const primaryEnds = [
+[-24.0, 16.0, -3.2],
+[-19.0, 28.8, 2.6],
+[-11.0, 38.2, -2.2],
+[0.6, 43.0, 1.7],
+[11.8, 38.0, -2.0],
+[19.2, 28.2, 3.0],
+[24.0, 15.5, -2.4]
+];
+const startTs = [0.14, 0.26, 0.40, 0.61, 0.42, 0.28, 0.16];
+const primarySegments = [];
+const secondarySegments = [];
+function makeBranch(parent, t, length, turn, rise, depth, level) {
+const q = bezierPoint(parent.p0, parent.p1, parent.p2, parent.p3, t);
+const tangent = bezierTangent(parent.p0, parent.p1, parent.p2, parent.p3, t);
+let perp = normalize3(-tangent[1], tangent[0], depth * 0.22);
+const dir = normalize3(
+tangent[0] * 0.54 + perp[0] * turn * 0.88,
+tangent[1] * 0.54 + perp[1] * turn * 0.88 + 0.30,
+tangent[2] * 0.38 + depth * 0.26
+);
+const end = [q[0] + dir[0] * length, q[1] + dir[1] * length + rise, q[2] + dir[2] * length + depth];
+return {
+p0: q,
+p1: [q[0] + tangent[0] * 1.4 + dir[0] * 0.8, q[1] + tangent[1] * 1.4 + dir[1] * 0.8, q[2] + tangent[2] * 1.4 + dir[2] * 0.8],
+p2: [end[0] - dir[0] * 1.7, end[1] - dir[1] * 1.7, end[2] - dir[2] * 1.7],
+p3: end,
+r0: level === 2 ? 0.43 : 0.22,
+r1: level === 2 ? 0.080 : 0.038,
+level,
+branchId: branchId++
+};
+}
+for (let j = 0; j < primaryEnds.length; j++) {
+const end = primaryEnds[j];
+const start = bezierPoint(trunk.p0, trunk.p1, trunk.p2, trunk.p3, startTs[j]);
+const primary = {
+p0: start,
+p1: [start[0] + end[0] * 0.11, start[1] + 6.3 + 0.55 * Math.cos(j), start[2] + end[2] * 0.18],
+p2: [end[0] * 0.57, end[1] * 0.73, end[2] * 0.70],
+p3: end,
+r0: 0.82, r1: 0.17, level: 1, branchId: branchId++
+};
+segments.push(primary);
+primarySegments.push(primary);
+const outwardTurn = end[0] < -0.5 ? 1.0 : end[0] > 0.5 ? -1.0 : (j % 2 ? -1.0 : 1.0);
+const outer = makeBranch(primary, 0.46, 7.8 + 0.4 * (j % 3), outwardTurn, 1.4, (j % 2 ? -1 : 1) * 0.9, 2);
+const inner = makeBranch(primary, 0.72, 6.2 + 0.35 * ((j + 1) % 3), -outwardTurn * 0.82, 1.0, (j % 2 ? 1 : -1) * 0.7, 2);
+segments.push(outer, inner);
+secondarySegments.push(outer, inner);
+}
+for (let j = 0; j < secondarySegments.length; j++) {
+const parent = secondarySegments[j];
+for (let k = 0; k < 2; k++) {
+const turn = (j + k) % 2 ? 1.0 : -1.0;
+const twig = makeBranch(parent, 0.45 + k * 0.28 + 0.04 * (j % 3), 3.5 + 0.42 * ((j + k) % 4), turn, 0.55 + k * .24, ((j + k) % 2 ? -1 : 1) * (0.55 + k * .24), 3);
+segments.push(twig);
+}
+}
+let totalWeight = 0;
+const levelWeights = [0.48, 1.00, 0.72, 0.48];
+for (const segment of segments) {
+segment.length = approximateSegmentLength(segment);
+segment.weight = segment.length * levelWeights[Math.min(segment.level, 3)];
+totalWeight += segment.weight;
+segment.weightCumulative = totalWeight;
+}
+const chooseWeighted = () => {
+const value = rng() * totalWeight;
+let low = 0, high = segments.length - 1;
+while (low < high) {
+const mid = (low + high) >> 1;
+if (value <= segments[mid].weightCumulative) high = mid;
+else low = mid + 1;
+}
+return segments[low];
+};
+const arborEnd = Math.floor(count * 0.690);
+for (; i < arborEnd; i++) {
+const segment = chooseWeighted();
+const t = rng();
+const theta = rng() * Math.PI * 2;
+const radiusScale = 0.34 + 0.24 * rng();
+const sample = sampleTubePoint(segment, t, theta, radiusScale);
+writePoint(data, i, sample.point, 2, t, rng(), segment.branchId + segment.level * 0.01, sample.tangent, sample.normal);
+}
+const spineDefs = [];
+const eligible = segments.filter(segment => segment.level >= 1);
+for (let s = 0; s < 320; s++) {
+const segment = eligible[Math.floor(rng() * eligible.length)];
+const t = 0.18 + rng() * 0.72;
+const center = bezierPoint(segment.p0, segment.p1, segment.p2, segment.p3, t);
+const tangent = bezierTangent(segment.p0, segment.p1, segment.p2, segment.p3, t);
+let up = Math.abs(tangent[2]) < 0.9 ? [0,0,1] : [0,1,0];
+let side = cross3(tangent[0], tangent[1], tangent[2], up[0], up[1], up[2]);
+side = normalize3(side[0], side[1], side[2]);
+const angle = rng() * Math.PI * 2;
+let second = cross3(tangent[0], tangent[1], tangent[2], side[0], side[1], side[2]);
+second = normalize3(second[0], second[1], second[2]);
+const dir = normalize3(side[0] * Math.cos(angle) + second[0] * Math.sin(angle), side[1] * Math.cos(angle) + second[1] * Math.sin(angle), side[2] * Math.cos(angle) + second[2] * Math.sin(angle));
+const length = 0.42 + 0.46 * rng();
+spineDefs.push({ base: center, tip: [center[0] + dir[0] * length, center[1] + dir[1] * length, center[2] + dir[2] * length], tangent: dir, branchId: segment.branchId, level: segment.level });
+}
+const spineEnd = Math.floor(count * 0.785);
+for (; i < spineEnd; i++) {
+const spine = spineDefs[Math.floor(rng() * spineDefs.length)];
+const t = rng();
+const d = randomDirection(rng);
+const p = [
+spine.base[0] + (spine.tip[0] - spine.base[0]) * t + d[0] * 0.025,
+spine.base[1] + (spine.tip[1] - spine.base[1]) * t + d[1] * 0.025,
+spine.base[2] + (spine.tip[2] - spine.base[2]) * t + d[2] * 0.025
+];
+writePoint(data, i, p, 3, t, rng(), spine.branchId + spine.level * 0.01, spine.tangent, d);
+}
+const axon = {
+p0: [0, -17.4, 0], p1: [2.4, -21.4, 1.2], p2: [9.0, -27.0, -1.2], p3: [18.8, -33.2, 0.2],
+r0: 0.78, r1: 0.12, level: 4, branchId: 999
+};
+const axonEnd = Math.floor(count * 0.875);
+for (; i < axonEnd; i++) {
+const t = rng();
+const theta = rng() * Math.PI * 2;
+const sample = sampleTubePoint(axon, t, theta, 0.42 + 0.20 * rng());
+writePoint(data, i, sample.point, 4, t, rng(), 999, sample.tangent, sample.normal);
+}
+const signalSegments = [...segments, axon];
+let signalWeight = 0;
+for (const segment of signalSegments) {
+segment.signalLength = approximateSegmentLength(segment);
+signalWeight += segment.signalLength;
+segment.signalCumulative = signalWeight;
+}
+for (; i < count; i++) {
+const value = rng() * signalWeight;
+let segment = signalSegments[0];
+for (let s = 0; s < signalSegments.length; s++) {
+if (value <= signalSegments[s].signalCumulative) { segment = signalSegments[s]; break; }
+}
+const t = rng();
+const center = bezierPoint(segment.p0, segment.p1, segment.p2, segment.p3, t);
+const tangent = bezierTangent(segment.p0, segment.p1, segment.p2, segment.p3, t);
+const d = randomDirection(rng);
+const p = [center[0] + d[0] * 0.075, center[1] + d[1] * 0.075, center[2] + d[2] * 0.075];
+writePoint(data, i, p, 5, t, rng(), segment.branchId + segment.level * 0.01, tangent, d);
+}
+return normalizeShape(data, 22.8);
+}
+function decodeBranch(extra) {
+const id = Math.floor(extra + 0.0001);
+return { id, level: Math.round((extra - id) * 100) };
+}
+function decorateShape(data, shape) {
+const count = data.role.length;
+for (let i = 0; i < count; i++) {
+const p4 = i * 4;
+const region = data.meta[p4];
+const t = data.meta[p4 + 1];
+const extra = data.meta[p4 + 3];
+let role = 3;
+let family = 0;
+let parent = -1;
+let level = 0;
+let stiffness = 0.82;
+if (shape === 0) {
+if (region > 3.5 && region < 4.5) role = 0;
+else if ((region > 1.5 && region < 4.5) || (region > 5.5 && region < 6.5)) role = 1;
+else if ((region > 0.5 && region < 1.5) || (region > 4.5 && region < 5.5) || region > 9.5) role = 2;
+else if (region < 0.5) role = 3;
+else if (region > 8.5 && region < 9.5) role = 4;
+else role = 5;
+if (region < 0.5) {
+family = Math.round(t * 13);
+level = 2;
+stiffness = 0.86;
+} else if (region > 2.5 && region < 3.5) {
+family = Math.min(7, Math.floor(extra * 7.1 + 0.12));
+level = 1;
+stiffness = 0.62;
+} else if (region > 6.5 && region < 7.5) {
+family = Math.round(extra * 5);
+level = 3;
+stiffness = 0.44;
+} else {
+family = Math.floor(extra * 12 + 0.1);
+level = region > 7.5 ? 3 : 1;
+}
+} else if (shape === 1) {
+if (region > 0.5 && region < 1.5) role = 0;
+else if (region < 0.5) role = 1;
+else if (region > 3.5) role = 5;
+else if (region > 2.5) role = 4;
+else {
+const branch = decodeBranch(extra);
+family = branch.id < 24 ? Math.floor(branch.id / 3) : Math.floor((branch.id - 24) / 2);
+level = branch.level;
+parent = level === 0 ? -1 : level === 1 ? family * 3 : family * 3 + 1 + ((branch.id - 24) & 1);
+role = level === 0 ? 2 : 3;
+stiffness = [0.88, 0.66, 0.43][Math.min(level, 2)];
+if ((family === 1 || family === 6) && level > 0) stiffness = Math.min(0.94, stiffness + 0.24);
+}
+if (region > 2.5) {
+const branch = decodeBranch(extra);
+family = branch.id < 24 ? Math.floor(branch.id / 3) : Math.floor((branch.id - 24) / 2);
+level = branch.level;
+parent = level === 0 ? -1 : level === 1 ? family * 3 : family * 3 + 1 + ((branch.id - 24) & 1);
+stiffness = (family === 1 || family === 6) ? 0.84 : 0.46;
+}
+} else {
+if (region > 0.5 && region < 1.5) role = 0;
+else if (region < 0.5) role = 1;
+else if (region > 4.5) role = 5;
+else if (region > 3.5) role = 2;
+else if (region > 2.5) role = 4;
+else {
+const branch = decodeBranch(extra);
+family = branch.id === 0 ? 3 : Math.floor((branch.id - 1) / 3);
+if (branch.id >= 22) family = Math.floor((branch.id - 22) / 4);
+level = branch.level;
+parent = level <= 1 ? 0 : level === 2 ? family * 3 + 1 : family * 3 + 2;
+role = level === 0 ? 2 : 3;
+stiffness = [0.95, 0.78, 0.59, 0.40][Math.min(level, 3)];
+}
+if (region > 2.5) {
+const branch = decodeBranch(extra);
+if (branch.id === 999) {
+family = 8;
+parent = -1;
+level = 0;
+stiffness = 0.94;
+} else {
+family = branch.id === 0 ? 3 : Math.floor((branch.id - 1) / 3);
+if (branch.id >= 22) family = Math.floor((branch.id - 22) / 4);
+level = branch.level;
+parent = level <= 1 ? 0 : level === 2 ? family * 3 + 1 : family * 3 + 2;
+stiffness = [0.95, 0.78, 0.59, 0.40][Math.min(level, 3)];
+}
+}
+}
+data.role[i] = role;
+data.hierarchy[p4] = family;
+data.hierarchy[p4 + 1] = parent;
+data.hierarchy[p4 + 2] = level;
+data.hierarchy[p4 + 3] = role + stiffness * 0.1;
+}
+return data;
+}
+function spreadBits10(value) {
+let x = value & 1023;
+x = (x | (x << 16)) & 0x030000ff;
+x = (x | (x << 8)) & 0x0300f00f;
+x = (x | (x << 4)) & 0x030c30c3;
+x = (x | (x << 2)) & 0x09249249;
+return x;
+}
+function mortonKey(x, y, z) {
+const qx = Math.max(0, Math.min(1023, Math.round((x + 24) * (1023 / 48))));
+const qy = Math.max(0, Math.min(1023, Math.round((y + 24) * (1023 / 48))));
+const qz = Math.max(0, Math.min(1023, Math.round((z + 24) * (1023 / 48))));
+return (spreadBits10(qx) | (spreadBits10(qy) << 1) | (spreadBits10(qz) << 2)) >>> 0;
+}
+function semanticSpatialSort(data) {
+const count = data.role.length;
+const order = new Array(count);
+const keys = new Uint32Array(count);
+for (let i = 0; i < count; i++) {
+const p3 = i * 3;
+order[i] = i;
+keys[i] = mortonKey(data.position[p3], data.position[p3 + 1], data.position[p3 + 2]);
+}
+order.sort((a, b) => data.role[a] - data.role[b] || keys[a] - keys[b] || a - b);
+const reorder = (source, stride) => {
+const target = new source.constructor(source.length);
+for (let i = 0; i < count; i++) {
+const from = order[i] * stride;
+const to = i * stride;
+for (let c = 0; c < stride; c++) target[to + c] = source[from + c];
+}
+return target;
+};
+data.position = reorder(data.position, 3);
+data.meta = reorder(data.meta, 4);
+data.flow = reorder(data.flow, 3);
+data.normal = reorder(data.normal, 3);
+data.hierarchy = reorder(data.hierarchy, 4);
+data.role = reorder(data.role, 1);
+return data;
+}
+const isMobile = matchMedia("(max-width: 700px)").matches;
+const isTablet = !isMobile && matchMedia("(max-width: 1100px)").matches;
+const PARTICLE_COUNT = isMobile ? 62000 : isTablet ? 86000 : 108000;
+const cone = semanticSpatialSort(decorateShape(buildConePhotoreceptor(PARTICLE_COUNT, 0xA11CE001), 0));
+const melanocyte = semanticSpatialSort(decorateShape(buildMelanocyte(PARTICLE_COUNT, 0xB10C0DE2), 1));
+const purkinje = semanticSpatialSort(decorateShape(buildPurkinjeNeuron(PARTICLE_COUNT, 0xC311F003), 2));
+const SHAPE_DATA = [cone, melanocyte, purkinje];
+function resolveAnnotationAnchors() {
+for (let shapeIndex = 0; shapeIndex < ANNOTATIONS.length; shapeIndex++) {
+const data = SHAPE_DATA[shapeIndex];
+for (const annotation of ANNOTATIONS[shapeIndex]) {
+let bestIndex = 0;
+let bestDistance = Infinity;
+for (let i = 0; i < data.role.length; i++) {
+const p3 = i * 3;
+const p4 = i * 4;
+if (Math.abs(data.meta[p4] - annotation.region) > 0.1) continue;
+const dx = data.position[p3] - annotation.hint[0];
+const dy = data.position[p3 + 1] - annotation.hint[1];
+const dz = data.position[p3 + 2] - annotation.hint[2];
+const distance = dx * dx + dy * dy + dz * dz;
+if (distance < bestDistance) {
+bestDistance = distance;
+bestIndex = p3;
+}
+}
+annotation.anchor = [
+data.position[bestIndex],
+data.position[bestIndex + 1],
+data.position[bestIndex + 2]
+];
+}
+}
+}
+resolveAnnotationAnchors();
+function measureShapeExtents(data) {
+let x = 0, y = 0;
+for (let i = 0; i < data.position.length; i += 3) {
+x = Math.max(x, Math.abs(data.position[i]));
+y = Math.max(y, Math.abs(data.position[i + 1]));
+}
+return { x: x + 2.8, y: y + 2.8 };
+}
+const SHAPE_EXTENTS = [cone, melanocyte, purkinje].map(measureShapeExtents);
+const geometry = new THREE.BufferGeometry();
+geometry.setAttribute("position", new THREE.BufferAttribute(cone.position, 3));
+geometry.setAttribute("aPosition1", new THREE.BufferAttribute(melanocyte.position, 3));
+geometry.setAttribute("aPosition2", new THREE.BufferAttribute(purkinje.position, 3));
+geometry.setAttribute("aMeta0", new THREE.BufferAttribute(cone.meta, 4));
+geometry.setAttribute("aMeta1", new THREE.BufferAttribute(melanocyte.meta, 4));
+geometry.setAttribute("aMeta2", new THREE.BufferAttribute(purkinje.meta, 4));
+geometry.setAttribute("aFlow0", new THREE.BufferAttribute(cone.flow, 3));
+geometry.setAttribute("aFlow1", new THREE.BufferAttribute(melanocyte.flow, 3));
+geometry.setAttribute("aFlow2", new THREE.BufferAttribute(purkinje.flow, 3));
+geometry.setAttribute("aNormal0", new THREE.BufferAttribute(cone.normal, 3));
+geometry.setAttribute("aNormal1", new THREE.BufferAttribute(melanocyte.normal, 3));
+geometry.setAttribute("aNormal2", new THREE.BufferAttribute(purkinje.normal, 3));
+geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 48);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 800);
+const renderer = new THREE.WebGLRenderer({
+antialias: false,
+powerPreference: "high-performance",
+alpha: false
+});
+const maxPixelRatio = isMobile ? 1.25 : isTablet ? 1.45 : 1.65;
+renderer.setPixelRatio(Math.min(devicePixelRatio, maxPixelRatio));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x01030a, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.27;
+sceneHost.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.047;
+controls.enablePan = false;
+controls.enableZoom = true;
+controls.zoomToCursor = false;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.24;
+controls.target.set(0, 0, 0);
+controls.mouseButtons = {
+LEFT: THREE.MOUSE.ROTATE,
+MIDDLE: THREE.MOUSE.DOLLY,
+RIGHT: THREE.MOUSE.ROTATE
+};
+controls.touches = {
+ONE: THREE.TOUCH.ROTATE,
+TWO: THREE.TOUCH.DOLLY_ROTATE
+};
+const BASE_LAYER = 0;
+const BLOOM_LAYER = 1;
+const bloomComposer = new EffectComposer(renderer);
+bloomComposer.renderToScreen = false;
+bloomComposer.setPixelRatio(Math.min(1, renderer.getPixelRatio() * 0.68));
+bloomComposer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+new THREE.Vector2(innerWidth, innerHeight),
+1.32,
+0.58,
+0.045
+);
+bloomComposer.addPass(bloomPass);
+const finalComposer = new EffectComposer(renderer);
+finalComposer.setPixelRatio(renderer.getPixelRatio());
+finalComposer.addPass(new RenderPass(scene, camera));
+const bloomCompositePass = new ShaderPass(
+new THREE.ShaderMaterial({
+uniforms: {
+baseTexture: { value: null },
+bloomTexture: { value: bloomComposer.renderTarget2.texture }
+},
+vertexShader: `
+varying vec2 vUv;
+void main() {
+vUv = uv;
+gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`,
+fragmentShader: `
+uniform sampler2D baseTexture;
+uniform sampler2D bloomTexture;
+varying vec2 vUv;
+void main() {
+vec4 base = texture2D(baseTexture, vUv);
+vec3 bloom = texture2D(bloomTexture, vUv).rgb;
+gl_FragColor = vec4(base.rgb + bloom * 1.12, base.a);
+}
+`,
+depthWrite: false,
+depthTest: false
+}),
+'baseTexture'
+);
+bloomCompositePass.needsSwap = true;
+finalComposer.addPass(bloomCompositePass);
+const sharedUniforms = {
+uTime: { value: 0 },
+uMorphProgress: { value: 0 },
+uCurrentShape: { value: 0 },
+uTargetShape: { value: 0 },
+uPixelRatio: { value: renderer.getPixelRatio() },
+uInteraction: { value: new THREE.Vector2() }
+};
+const vertexShader = `
+uniform float uTime;
+uniform float uMorphProgress;
+uniform int uCurrentShape;
+uniform int uTargetShape;
+uniform float uPixelRatio;
+uniform float uPointScale;
+uniform vec2 uInteraction;
+attribute vec3 aPosition1;
+attribute vec3 aPosition2;
+attribute vec4 aMeta0;
+attribute vec4 aMeta1;
+attribute vec4 aMeta2;
+attribute vec3 aFlow0;
+attribute vec3 aFlow1;
+attribute vec3 aFlow2;
+attribute vec3 aNormal0;
+attribute vec3 aNormal1;
+attribute vec3 aNormal2;
+varying vec3 vColor;
+varying vec3 vNormalVS;
+varying vec2 vTangentVS;
+varying float vAlpha;
+varying float vEnergy;
+varying float vDepth;
+varying float vPointSize;
+varying float vClass;
+varying float vRefractory;
+#define PI 3.14159265359
+#define TAU 6.28318530718
+float smoother(float t) {
+return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+float saturate(float value) {
+return clamp(value, 0.0, 1.0);
+}
+float hash11(float value) {
+return fract(sin(value * 127.1 + 31.7) * 43758.5453123);
+}
+float pulseBand(float value, float center, float width) {
+float d = abs(fract(value - center + 0.5) - 0.5);
+return 1.0 - smoothstep(width * 0.42, width, d);
+}
+float eventWindow(float timeValue, float period, float start, float finish) {
+float cycle = mod(timeValue, period);
+return smoothstep(start, start + 0.35, cycle) * (1.0 - smoothstep(finish - 0.45, finish, cycle));
+}
+mat3 rotateY(float a) {
+float s = sin(a);
+float c = cos(a);
+return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+}
+mat3 rotateZ(float a) {
+float s = sin(a);
+float c = cos(a);
+return mat3(c, -s, 0.0, s, c, 0.0, 0.0, 0.0, 1.0);
+}
+float hash31(vec3 p) {
+return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453123);
+}
+float noise3D(vec3 p) {
+vec3 i = floor(p);
+vec3 f = fract(p);
+vec3 u = f * f * (3.0 - 2.0 * f);
+return mix(
+mix(
+mix(hash31(i + vec3(0,0,0)), hash31(i + vec3(1,0,0)), u.x),
+mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), u.x),
+u.y
+),
+mix(
+mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), u.x),
+mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), u.x),
+u.y
+),
+u.z
+);
+}
+vec3 safeSide(vec3 tangent) {
+vec3 up = abs(tangent.z) < 0.92 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+return normalize(cross(tangent, up) + vec3(0.0001));
+}
+void deriveShapeMetadata(int shape, vec4 meta, out vec4 hierarchy, out float role) {
+float region = meta.x;
+float extra = meta.w;
+float family = 0.0;
+float parent = -1.0;
+float level = 0.0;
+float stiffness = 0.82;
+role = 3.0;
+if (shape == 0) {
+if (region > 3.5 && region < 4.5) role = 0.0;
+else if ((region > 1.5 && region < 4.5) || (region > 5.5 && region < 6.5)) role = 1.0;
+else if ((region > 0.5 && region < 1.5) || (region > 4.5 && region < 5.5) || region > 9.5) role = 2.0;
+else if (region < 0.5) role = 3.0;
+else if (region > 8.5 && region < 9.5) role = 4.0;
+else role = 5.0;
+if (region < 0.5) {
+family = floor(meta.y * 13.0 + 0.5);
+level = 2.0;
+stiffness = 0.86;
+} else if (region > 2.5 && region < 3.5) {
+family = min(7.0, floor(extra * 7.1 + 0.12));
+level = 1.0;
+stiffness = 0.62;
+} else if (region > 6.5 && region < 7.5) {
+family = floor(extra * 5.0 + 0.5);
+level = 3.0;
+stiffness = 0.44;
+} else {
+family = floor(extra * 12.0 + 0.1);
+level = region > 7.5 ? 3.0 : 1.0;
+}
+} else if (shape == 1) {
+float branchId = floor(extra + 0.0001);
+level = floor(fract(extra) * 100.0 + 0.5);
+family = branchId < 24.0 ? floor(branchId / 3.0) : floor((branchId - 24.0) / 2.0);
+parent = level < 0.5 ? -1.0 : level < 1.5 ? family * 3.0 : family * 3.0 + 1.0 + mod(branchId - 24.0, 2.0);
+stiffness = level < 0.5 ? 0.88 : level < 1.5 ? 0.66 : 0.43;
+if ((abs(family - 1.0) < 0.1 || abs(family - 6.0) < 0.1) && level > 0.5) {
+stiffness = min(0.94, stiffness + 0.24);
+}
+if (region > 0.5 && region < 1.5) role = 0.0;
+else if (region < 0.5) role = 1.0;
+else if (region > 3.5) role = 5.0;
+else if (region > 2.5) role = 4.0;
+else role = level < 0.5 ? 2.0 : 3.0;
+} else {
+float branchId = floor(extra + 0.0001);
+level = floor(fract(extra) * 100.0 + 0.5);
+if (branchId > 998.0) {
+family = 8.0;
+parent = -1.0;
+level = 0.0;
+stiffness = 0.94;
+} else {
+family = branchId < 0.5 ? 3.0 : floor((branchId - 1.0) / 3.0);
+if (branchId >= 22.0) family = floor((branchId - 22.0) / 4.0);
+parent = level <= 1.0 ? 0.0 : level < 2.5 ? family * 3.0 + 1.0 : family * 3.0 + 2.0;
+stiffness = level < 0.5 ? 0.95 : level < 1.5 ? 0.78 : level < 2.5 ? 0.59 : 0.40;
+}
+if (region > 0.5 && region < 1.5) role = 0.0;
+else if (region < 0.5) role = 1.0;
+else if (region > 4.5) role = 5.0;
+else if (region > 3.5) role = 2.0;
+else if (region > 2.5) role = 4.0;
+else role = level < 0.5 ? 2.0 : 3.0;
+}
+hierarchy = vec4(family, parent, level, stiffness);
+}
+void getShapeData(
+int shape,
+out vec3 p,
+out vec4 meta,
+out vec3 flow,
+out vec3 normal,
+out vec4 hierarchy,
+out float role
+) {
+if (shape == 0) {
+p = position;
+meta = aMeta0;
+flow = aFlow0;
+normal = aNormal0;
+} else if (shape == 1) {
+p = aPosition1;
+meta = aMeta1;
+flow = aFlow1;
+normal = aNormal1;
+} else {
+p = aPosition2;
+meta = aMeta2;
+flow = aFlow2;
+normal = aNormal2;
+}
+deriveShapeMetadata(shape, meta, hierarchy, role);
+}
+float inertialWave(float phase) {
+return (
+sin(phase) +
+0.38 * sin(phase - 0.58) +
+0.15 * sin(phase - 1.32) -
+0.055 * sin(phase - 2.18)
+) / 1.49;
+}
+vec3 branchDeformation(vec3 p, vec4 meta, vec3 flow, vec4 hierarchy, float character) {
+vec3 side = safeSide(flow);
+vec3 second = normalize(cross(flow, side) + vec3(0.0001));
+float family = hierarchy.x;
+float level = hierarchy.z;
+float stiffness = hierarchy.w;
+float reach = smoother(meta.y);
+float familyPhase = hash11(family + character * 13.7) * TAU;
+float opposition = mod(family, 2.0) < 1.0 ? -1.0 : 1.0;
+float parentT = level < 1.5 ? 0.18 : (mod(hierarchy.y, 3.0) < 1.5 ? 0.46 : 0.69);
+float parentPhase = uTime * (0.31 + character * 0.032) + familyPhase - parentT * 1.24;
+float childPhase = parentPhase - level * 0.47 - reach * (1.30 + level * 0.24);
+float inherited = inertialWave(parentPhase) * opposition;
+float travelling = inertialWave(childPhase);
+float flex = (1.0 - stiffness) * (0.48 + 0.24 * level) + 0.035;
+float delayed = inertialWave(childPhase - 0.54 - level * 0.09);
+float continuity = mix(mix(inherited, travelling, reach), delayed, reach * (0.10 + level * 0.035));
+float broad = inherited * (0.13 + 0.09 * level);
+p += side * (broad + continuity * flex * 2.68);
+p += second * (
+inertialWave(childPhase * 0.77 - 0.78) * flex * 0.94 * reach +
+opposition * inherited * 0.072
+);
+p += flow * inertialWave(childPhase - 1.08) * flex * 0.10 * reach;
+return p;
+}
+vec3 animateCone(vec3 p, vec4 meta, vec3 flow, vec4 hierarchy) {
+float region = meta.x;
+if (region < 0.5) {
+float disc = hierarchy.x;
+float stackT = disc / 13.0;
+float wavePhase = uTime * 0.72 - stackT * TAU * 1.34;
+float flex = inertialWave(wavePhase + disc * 0.055);
+float activation = eventWindow(uTime + 0.4, 12.8, 1.2, 6.0);
+float radius = length(p.xz);
+float rim = smoothstep(0.76, 0.94, meta.w);
+p.xz *= 1.0 + flex * (0.030 + rim * 0.021) + activation * inertialWave(wavePhase * 1.55) * 0.022;
+p.y += flex * radius * radius * 0.0082;
+float torsion = inertialWave(uTime * 0.36 - stackT * 2.8) * (stackT - 0.5) * 0.135;
+mat2 discTurn = mat2(cos(torsion), -sin(torsion), sin(torsion), cos(torsion));
+p.xz = discTurn * p.xz;
+} else if (region < 1.5) {
+float reach = smoother(meta.y);
+float bundlePhase = uTime * 0.47 - meta.y * 1.65;
+float bundleBend = inertialWave(bundlePhase) * reach;
+p.x += bundleBend * 0.42;
+p.z += inertialWave(bundlePhase - 0.82) * reach * 0.29;
+float filamentTwist = inertialWave(uTime * 0.62 - meta.y * 3.8 + hierarchy.x * 0.13) * 0.11;
+mat2 twistMatrix = mat2(cos(filamentTwist), -sin(filamentTwist), sin(filamentTwist), cos(filamentTwist));
+p.xz = twistMatrix * p.xz;
+} else if (region < 2.5) {
+float tension = inertialWave(uTime * 0.31 - p.y * 0.045);
+p.x *= 1.0 + tension * 0.012;
+p.z *= 1.0 - tension * 0.010;
+} else if (region < 3.5) {
+vec3 side = safeSide(flow);
+vec3 second = normalize(cross(flow, side) + vec3(0.0001));
+float organellePhase = hash11(hierarchy.x + 4.1) * TAU;
+float bendPhase = uTime * 0.56 + organellePhase - meta.y * 2.35;
+p += side * inertialWave(bendPhase) * sin(meta.y * PI) * 0.25;
+p += second * inertialWave(bendPhase - 0.72) * sin(meta.y * PI) * 0.115;
+} else if (region < 4.5) {
+p += flow * inertialWave(uTime * 0.27 - 0.8) * 0.035;
+} else if (region < 5.5) {
+float bend = inertialWave(uTime * 0.42 - meta.y * 1.4);
+p.x += bend * smoother(meta.y) * 0.15;
+p.z += inertialWave(uTime * 0.35 - meta.y * 1.2 - 0.8) * smoother(meta.y) * 0.08;
+} else if (region < 6.5) {
+vec3 radial = normalize(p - vec3(0.0, -18.2, 0.0) + vec3(0.001));
+p += radial * inertialWave(uTime * 0.36) * 0.055;
+} else if (region < 7.5) {
+float group = hierarchy.x;
+float cycle = mod(uTime + group * 1.83, 14.6);
+float approach = smoother(smoothstep(3.1, 5.6, cycle));
+float undock = smoother(smoothstep(7.4, 8.5, cycle));
+float dock = approach * (1.0 - undock);
+vec3 dockPoint = vec3(p.x * 0.34, -19.0 + 0.16 * group, p.z * 0.30);
+p = mix(p, dockPoint, dock * 0.72);
+p.y -= smoother(smoothstep(7.8, 9.0, cycle)) * (1.0 - smoothstep(9.0, 9.7, cycle)) * 0.72;
+} else if (region < 8.5) {
+float group = floor(meta.z * 7.0);
+float travel = fract(meta.y + uTime * 0.052 + group * 0.137);
+p.y = mix(-19.4, 20.7, travel);
+float helix = travel * TAU * 7.0 + group * 0.82;
+p.xz = vec2(cos(helix), sin(helix)) * (0.15 + 0.035 * mod(group, 3.0));
+} else if (region < 9.5) {
+float familyBend = inertialWave(uTime * 0.43 - meta.y * 1.55);
+p.xz *= 1.0 + familyBend * 0.020 * smoother(meta.y);
+} else {
+float helixTurn = inertialWave(uTime * 0.49 - meta.y * 2.6) * 0.075;
+mat2 helixMatrix = mat2(cos(helixTurn), -sin(helixTurn), sin(helixTurn), cos(helixTurn));
+p.xz = helixMatrix * p.xz;
+}
+float axisT = saturate((p.y + 23.0) / 46.0);
+float axisPhase = uTime * 0.24 - axisT * 1.52;
+float axisFlex = sin(axisT * PI) * 0.46;
+p.x += inertialWave(axisPhase) * axisFlex;
+p.z += inertialWave(axisPhase - 0.88) * axisFlex * 0.48;
+p = rotateY(sin(uTime * 0.075) * 0.046) * p;
+return p;
+}
+vec3 animateMelanocyte(vec3 p, vec4 meta, vec3 flow, vec4 hierarchy) {
+float region = meta.x;
+if (region < 0.5) {
+float tensionA = inertialWave(uTime * 0.29);
+float tensionB = inertialWave(uTime * 0.23 - 1.15);
+p.x *= 1.0 + tensionA * 0.027;
+p.y *= 1.0 - tensionA * 0.015 + tensionB * 0.011;
+p.z *= 1.0 + tensionB * 0.022;
+} else if (region < 1.5) {
+p += flow * inertialWave(uTime * 0.25 - 0.7) * 0.035;
+} else {
+p = branchDeformation(p, meta, flow, hierarchy, 1.0);
+if (region > 2.5 && region < 3.5) {
+float settle = inertialWave(uTime * 0.38 + hash11(hierarchy.x) * TAU - 1.1);
+p += safeSide(flow) * settle * (1.0 - hierarchy.w) * 0.27;
+}
+if (region > 3.5) {
+float group = floor(meta.z * 8.0);
+float direction = group > 5.5 ? -1.0 : 1.0;
+float raw = fract(uTime * (0.055 + 0.006 * mod(group, 3.0)) + group * 0.137);
+float stopGo = raw - sin(raw * TAU) * 0.115;
+float junctionPause = smoothstep(0.075, 0.17, abs(fract(meta.y * 3.0) - 0.5));
+p += flow * (stopGo - 0.5) * direction * (0.50 + 0.42 * meta.y) * junctionPause;
+p += safeSide(flow) * inertialWave(uTime * 0.72 + group) * 0.045;
+}
+}
+p.y += inertialWave(uTime * 0.16) * 0.075;
+p = rotateY(sin(uTime * 0.064 + 0.7) * 0.064) * p;
+p = rotateZ(inertialWave(uTime * 0.075) * 0.025) * p;
+return p;
+}
+vec3 animatePurkinje(vec3 p, vec4 meta, vec3 flow, vec4 hierarchy) {
+float region = meta.x;
+if (region < 0.5) {
+vec3 radial = normalize(p - vec3(0.0, -8.0, 0.0) + vec3(0.001));
+p += radial * inertialWave(uTime * 0.28) * 0.045;
+} else if (region < 1.5) {
+p += flow * inertialWave(uTime * 0.22 - 0.9) * 0.025;
+} else if (region < 3.5) {
+p = branchDeformation(p, meta, flow, hierarchy, 2.0);
+float depthCurve = sin((p.y + 9.0) * 0.075 + hierarchy.x * 0.62) * smoother(meta.y);
+p.z += depthCurve * (0.060 + 0.052 * hierarchy.z);
+if (region > 2.5) {
+float localSpine = eventWindow(uTime + hierarchy.x * 0.61, 15.7, 2.2, 5.5);
+p += flow * localSpine * smoother(meta.y) * 0.055;
+}
+} else if (region < 4.5) {
+float axonBend = inertialWave(uTime * 0.31 - meta.y * 1.7);
+p += safeSide(flow) * axonBend * smoother(meta.y) * 0.22;
+} else {
+p = branchDeformation(p, meta, flow, hierarchy, 2.0);
+float packet = fract(uTime * 0.17 + hash11(hierarchy.x + meta.z * 3.0));
+p += flow * (packet - 0.5) * 0.18;
+}
+p.y += inertialWave(uTime * 0.145 - 0.4) * 0.055;
+p = rotateY(sin(uTime * 0.055 + 1.2) * 0.052) * p;
+return p;
+}
+vec3 animateShape(int shape, vec3 p, vec4 meta, vec3 flow, vec4 hierarchy) {
+if (shape == 0) return animateCone(p, meta, flow, hierarchy);
+if (shape == 1) return animateMelanocyte(p, meta, flow, hierarchy);
+return animatePurkinje(p, meta, flow, hierarchy);
+}
+vec3 coneColor(vec4 meta, vec3 p) {
+float r = meta.x;
+if (r < 0.5) return mix(vec3(0.12, 0.020, 0.54), vec3(0.16, 0.55, 1.08), 0.25 + 0.70 * meta.y);
+if (r < 1.5) return mix(vec3(0.00, 0.42, 0.58), vec3(0.00, 0.94, 1.00), 0.28 + 0.62 * meta.y);
+if (r < 2.5) return mix(vec3(0.24, 0.040, 0.52), vec3(0.62, 0.12, 0.88), 0.30 + 0.48 * meta.y);
+if (r < 3.5) return mix(vec3(0.82, 0.16, 0.012), vec3(1.08, 0.68, 0.045), meta.y);
+if (r < 4.5) return mix(vec3(0.58, 0.025, 0.35), vec3(1.00, 0.09, 0.58), meta.y);
+if (r < 5.5) return mix(vec3(0.02, 0.30, 0.48), vec3(0.00, 0.72, 0.82), meta.y);
+if (r < 6.5) return mix(vec3(0.32, 0.045, 0.58), vec3(0.76, 0.16, 0.92), meta.y);
+if (r < 7.5) return mix(vec3(0.82, 0.20, 0.015), vec3(1.00, 0.72, 0.06), meta.z);
+if (r < 8.5) return mix(vec3(0.00, 0.62, 0.82), vec3(0.24, 0.98, 1.00), meta.z);
+if (r < 9.5) return mix(vec3(0.08, 0.30, 0.66), vec3(0.12, 0.72, 1.00), meta.y);
+if (r < 10.5) return mix(vec3(0.02, 0.68, 0.86), vec3(1.00, 0.60, 0.06), smoothstep(.72, 1.0, sin((meta.y - uTime * .16) * TAU * 7.0) * .5 + .5));
+return vec3(0.0);
+}
+vec3 melanocyteColor(vec4 meta, vec3 p) {
+float r = meta.x;
+if (r < 0.5) return mix(vec3(0.18, 0.028, 0.48), vec3(0.62, 0.075, 0.94), 0.25 + 0.55 * meta.y);
+if (r < 1.5) return mix(vec3(0.62, 0.025, 0.34), vec3(1.02, 0.09, 0.56), meta.y);
+if (r < 2.5) {
+vec3 base = mix(vec3(0.38, 0.040, 0.82), vec3(0.90, 0.12, 0.84), meta.y);
+return mix(base, vec3(0.28, 0.36, 0.96), 0.18 * sin(meta.w * 0.9));
+}
+if (r < 3.5) return mix(vec3(0.08, 0.74, 0.98), vec3(0.08, 1.04, 1.10), meta.z);
+return mix(vec3(0.92, 0.30, 0.018), vec3(1.10, 0.78, 0.075), 0.25 + 0.65 * meta.z);
+}
+vec3 purkinjeColor(vec4 meta, vec3 p) {
+float r = meta.x;
+if (r < 0.5) return mix(vec3(0.15, 0.038, 0.50), vec3(0.48, 0.14, 0.90), 0.24 + 0.56 * meta.y);
+if (r < 1.5) return mix(vec3(0.60, 0.025, 0.46), vec3(1.02, 0.095, 0.68), meta.y);
+if (r < 2.5) {
+float level = fract(meta.w) * 100.0;
+vec3 primary = mix(vec3(0.00, 0.54, 0.88), vec3(0.02, 1.00, 1.08), meta.y);
+vec3 secondary = mix(vec3(0.11, 0.25, 0.90), vec3(0.12, 0.76, 1.08), meta.y);
+vec3 tertiary = mix(vec3(0.42, 0.11, 0.84), vec3(0.72, 0.36, 1.08), meta.y);
+if (level < 1.5) return primary;
+if (level < 2.5) return secondary;
+return tertiary;
+}
+if (r < 3.5) return mix(vec3(0.88, 0.22, 0.01), vec3(1.00, 0.70, 0.055), meta.z);
+if (r < 4.5) return mix(vec3(0.00, 0.48, 0.40), vec3(0.08, 0.92, 0.68), meta.y);
+return mix(vec3(0.00, 0.62, 0.82), vec3(1.00, 0.54, 0.035), smoothstep(0.70, 1.0, sin((meta.y - uTime * 0.11) * TAU * 5.0) * 0.5 + 0.5));
+}
+vec3 shapeColor(int shape, vec4 meta, vec3 p) {
+if (shape == 0) return coneColor(meta, p);
+if (shape == 1) return melanocyteColor(meta, p);
+return purkinjeColor(meta, p);
+}
+float shapeAlpha(int shape, vec4 meta) {
+float r = meta.x;
+if (shape == 0) {
+if (r < 0.5) return 0.52;
+if (r < 1.5) return 0.60;
+if (r < 2.5) return 0.31;
+if (r < 3.5) return 0.51;
+if (r < 4.5) return 0.46;
+if (r < 5.5) return 0.43;
+if (r < 6.5) return 0.43;
+if (r < 7.5) return 0.62;
+if (r < 8.5) return 0.70;
+if (r < 9.5) return 0.50;
+if (r < 10.5) return 0.60;
+return 0.0;
+}
+if (shape == 1) {
+if (r < 0.5) return 0.38;
+if (r < 1.5) return 0.44;
+if (r < 2.5) return 0.50;
+if (r < 3.5) return 0.66;
+return 0.72;
+}
+if (r < 0.5) return 0.36;
+if (r < 1.5) return 0.44;
+if (r < 2.5) return 0.52;
+if (r < 3.5) return 0.72;
+if (r < 4.5) return 0.58;
+return 0.50;
+}
+float shapeClass(int shape, vec4 meta) {
+float r = meta.x;
+if (shape == 0) {
+if ((r > 0.5 && r < 1.5) || (r > 4.5 && r < 5.5) || r > 8.5) return 1.0;
+if (r > 6.5 && r < 8.5) return 2.0;
+if (r > 2.5 && r < 3.5) return 3.0;
+return 0.0;
+}
+if (shape == 1) {
+if (r > 3.5) return 2.0;
+if (r > 1.5) return 1.0;
+if (r > 0.5) return 3.0;
+return 0.0;
+}
+if (r > 4.5) return 2.0;
+if (r > 1.5) return 1.0;
+if (r > 0.5) return 3.0;
+return 0.0;
+}
+float shapeEnergy(int shape, vec4 meta, vec4 hierarchy) {
+float r = meta.x;
+if (shape == 0) {
+if (r < 0.5) {
+float eventGate = eventWindow(uTime + 0.4, 12.8, 1.2, 6.0);
+float wave = pulseBand(meta.y, fract((uTime - 1.0) * 0.082), 0.115);
+float rim = smoothstep(0.78, 0.96, meta.w);
+return 0.04 + rim * 0.18 + eventGate * wave * rim * 0.64;
+}
+if (r > 0.5 && r < 1.5) {
+float ciliumWave = pulseBand(meta.y, fract(uTime * 0.070), 0.13);
+return 0.145 + ciliumWave * 0.18;
+}
+if (r > 1.5 && r < 2.5) return 0.09;
+if (r > 2.5 && r < 3.5) {
+float cycle = eventWindow(uTime + hierarchy.x * 0.73, 10.6, 1.4, 5.2);
+float band = pulseBand(meta.y, fract(uTime * 0.11 + hierarchy.x * 0.17), 0.12);
+return 0.105 + cycle * band * 0.62;
+}
+if (r > 3.5 && r < 4.5) return 0.085;
+if (r > 4.5 && r < 5.5) {
+float stalkWave = pulseBand(meta.y, fract(uTime * 0.060 + 0.28), 0.14);
+return 0.13 + stalkWave * 0.14;
+}
+if (r > 5.5 && r < 6.5) return 0.12;
+if (r > 6.5 && r < 7.5) {
+float cycle = mod(uTime + hierarchy.x * 1.83, 14.6);
+float dock = smoothstep(5.15, 5.8, cycle) * (1.0 - smoothstep(7.35, 8.45, cycle));
+float release = smoothstep(7.8, 8.2, cycle) * (1.0 - smoothstep(9.0, 9.55, cycle));
+return dock * 1.08 + release * 0.86;
+}
+if (r > 7.5 && r < 8.5) {
+float group = floor(meta.z * 7.0);
+float packet = pulseBand(meta.y, fract(uTime * 0.052 + group * 0.137), 0.075);
+return packet * 1.08;
+}
+if (r > 9.5) {
+float packet = pulseBand(meta.y, fract(uTime * 0.066 + hierarchy.x * 0.09), 0.065);
+return 0.11 + packet * 0.86;
+}
+if (r > 8.5) return 0.12;
+return 0.04;
+}
+if (shape == 1) {
+if (r > 3.5) {
+float epoch = floor(uTime / 17.0);
+float selected = mod(epoch * 3.0 + 1.0, 8.0);
+float familyMask = 1.0 - smoothstep(0.10, 0.58, abs(hierarchy.x - selected));
+float eventGate = eventWindow(uTime, 17.0, 2.1, 9.1);
+float group = floor(meta.z * 8.0);
+float direction = group > 5.5 ? -1.0 : 1.0;
+float raw = fract(uTime * (0.055 + 0.006 * mod(group, 3.0)) + group * 0.137);
+float stopGo = raw - sin(raw * TAU) * 0.115;
+float packet = pulseBand(meta.y, direction > 0.0 ? stopGo : 1.0 - stopGo, 0.085);
+float tipStore = smoothstep(0.84, 1.0, meta.y) * (0.45 + 0.55 * step(5.5, group));
+return 0.04 + eventGate * familyMask * max(packet * 1.16, tipStore * 0.78);
+}
+if (r > 2.5) {
+float selected = mod(floor(uTime / 17.0) * 3.0 + 1.0, 8.0);
+float familyMask = 1.0 - smoothstep(0.12, 0.60, abs(hierarchy.x - selected));
+return 0.165 + eventWindow(uTime, 17.0, 2.1, 9.1) * familyMask * 0.54;
+}
+if (r > 1.5) {
+float cortical = hierarchy.z < 0.5 ? 0.21 : hierarchy.z < 1.5 ? 0.19 : 0.16;
+return cortical;
+}
+if (r < 0.5) return 0.16;
+return 0.18;
+}
+if (r > 4.5) {
+if (hierarchy.x > 7.5) {
+float cycle = mod(uTime, 16.8);
+float eventGate = eventWindow(uTime, 16.8, 1.25, 5.6);
+float position = saturate((cycle - 1.25) * 0.225);
+return 0.04 + eventGate * pulseBand(meta.y, position, 0.055) * 1.20;
+}
+float epoch = floor(uTime / 19.0);
+float selected = mod(epoch * 2.0 + 2.0, 7.0);
+float familyMask = 1.0 - smoothstep(0.10, 0.55, abs(hierarchy.x - selected));
+float eventGate = eventWindow(uTime, 19.0, 3.0, 9.0);
+float packetPosition = fract((uTime - 3.0) * 0.23 + hash11(hierarchy.x) * 0.08);
+return 0.04 + eventGate * familyMask * pulseBand(meta.y, packetPosition, 0.064) * 1.18;
+}
+if (r > 3.5) {
+float cycle = mod(uTime, 16.8);
+float eventGate = eventWindow(uTime, 16.8, 1.25, 5.6);
+float position = saturate((cycle - 1.25) * 0.225);
+return 0.18 + eventGate * pulseBand(meta.y, position, 0.12) * 0.48;
+}
+if (r > 2.5) {
+float selected = mod(floor(uTime / 19.0) * 2.0 + 2.0, 7.0);
+float familyMask = 1.0 - smoothstep(0.10, 0.55, abs(hierarchy.x - selected));
+float passing = pulseBand(meta.y, fract((uTime - 3.0) * 0.23), 0.11);
+return 0.16 + eventWindow(uTime, 19.0, 3.0, 9.0) * familyMask * passing * 0.82;
+}
+if (r > 1.5) {
+float selected = mod(floor(uTime / 19.0) * 2.0 + 2.0, 7.0);
+float familyMask = 1.0 - smoothstep(0.10, 0.60, abs(hierarchy.x - selected));
+float calciumPosition = fract((uTime - 3.0) * 0.075);
+float structuralGlow = hierarchy.z < 1.5 ? 0.19 : hierarchy.z < 2.5 ? 0.185 : 0.15;
+return structuralGlow + eventWindow(uTime, 19.0, 3.0, 9.0) * familyMask * pulseBand(meta.y, calciumPosition, 0.22) * 0.48;
+}
+if (r < 0.5) return 0.13;
+return 0.12;
+}
+float shapeRefractory(int shape, vec4 meta, vec4 hierarchy) {
+if (shape != 2 || meta.x < 4.5) return 0.0;
+if (hierarchy.x > 7.5) {
+float cycle = mod(uTime, 16.8);
+float eventGate = eventWindow(uTime, 16.8, 1.25, 5.6);
+float position = saturate((cycle - 1.25) * 0.225);
+float behind = fract(position - meta.y);
+return eventGate * smoothstep(0.045, 0.075, behind) * (1.0 - smoothstep(0.075, 0.24, behind));
+}
+return 0.0;
+}
+float shapeSize(int shape, vec4 meta) {
+float r = meta.x;
+if (shape == 0) {
+if (r < 0.5) return 1.90;
+if (r < 1.5) return 1.75;
+if (r < 2.5) return 1.85;
+if (r < 3.5) return 2.05;
+if (r < 4.5) return 1.95;
+if (r < 5.5) return 1.70;
+if (r < 6.5) return 1.95;
+if (r < 7.5) return 2.30;
+if (r < 8.5) return 2.15;
+if (r < 9.5) return 1.65;
+if (r < 10.5) return 1.78;
+return 0.5;
+}
+if (shape == 1) {
+if (r < 1.5) return 2.05;
+if (r < 2.5) return 2.20;
+if (r < 3.5) return 2.45;
+return 2.20;
+}
+if (r < 1.5) return 1.95;
+if (r < 2.5) return 1.85;
+if (r < 3.5) return 2.15;
+if (r < 4.5) return 1.75;
+return 1.85;
+}
+vec3 cubicPath(vec3 a, vec3 b, vec3 c, vec3 d, float t) {
+float it = 1.0 - t;
+return it * it * it * a +
+3.0 * it * it * t * b +
+3.0 * it * t * t * c +
+t * t * t * d;
+}
+vec3 fluidField(vec3 p, float seed) {
+vec3 broad = vec3(
+sin(p.y * 0.092 + seed),
+sin(p.z * 0.078 + seed * 1.37),
+sin(p.x * 0.086 - seed * 0.73)
+);
+vec3 axis = normalize(vec3(0.28 + 0.12 * sin(seed), 1.0, 0.18 + 0.10 * cos(seed)));
+vec3 vortex = cross(axis, normalize(p + vec3(0.001)));
+return normalize(broad * 0.58 + vortex * 0.92 + vec3(0.001));
+}
+void main() {
+vec3 pA;
+vec3 pB;
+vec4 metaA;
+vec4 metaB;
+vec3 flowA;
+vec3 flowB;
+vec3 normalA;
+vec3 normalB;
+vec4 hierarchyA;
+vec4 hierarchyB;
+float roleA;
+float roleB;
+getShapeData(uCurrentShape, pA, metaA, flowA, normalA, hierarchyA, roleA);
+getShapeData(uTargetShape, pB, metaB, flowB, normalB, hierarchyB, roleB);
+flowA = normalize(flowA + vec3(0.0001));
+flowB = normalize(flowB + vec3(0.0001));
+normalA = normalize(normalA + vec3(0.0001));
+normalB = normalize(normalB + vec3(0.0001));
+pA = animateShape(uCurrentShape, pA, metaA, flowA, hierarchyA);
+pB = animateShape(uTargetShape, pB, metaB, flowB, hierarchyB);
+float morph = saturate(uMorphProgress);
+float familySeed = hash11(hierarchyA.x * 3.17 + hierarchyB.x * 7.31 + roleA * 11.0);
+float releaseStart = 0.018 + roleA * 0.012 + familySeed * 0.024;
+float captureEnd = 0.59 + roleB * 0.061 + familySeed * 0.018;
+float flight = smoother(saturate((morph - releaseStart) / max(0.2, captureEnd - releaseStart)));
+float transition = sin(morph * PI);
+float classA = shapeClass(uCurrentShape, metaA);
+float classB = shapeClass(uTargetShape, metaB);
+float sourceFibre = step(0.5, classA) * (1.0 - step(1.5, classA));
+float targetFibre = step(0.5, classB) * (1.0 - step(1.5, classB));
+vec3 releaseDirection = normalize(mix(normalA, flowA, sourceFibre) + vec3(0.0001));
+vec3 captureDirection = normalize(mix(normalB, flowB, targetFibre) + vec3(0.0001));
+vec3 middle = mix(pA, pB, 0.5);
+vec3 fieldA = fluidField(middle * 0.42, familySeed * TAU);
+vec3 fieldB = fluidField(middle.zxy * 0.36, familySeed * TAU + 1.73).yzx;
+float semanticCoherence = 1.0 - min(abs(roleA - roleB) / 5.0, 1.0);
+vec3 controlA = pA + releaseDirection * (1.15 + roleA * 0.10) + fieldA * (1.8 + semanticCoherence * 0.8);
+vec3 controlB = pB - captureDirection * (1.05 + (5.0 - roleB) * 0.08) + fieldB * (1.6 + semanticCoherence * 0.7);
+vec3 p = cubicPath(pA, controlA, controlB, pB, flight);
+p += (fieldA * sin(flight * PI) + fieldB * sin(flight * TAU) * 0.38) * transition * 1.62;
+float microTime = uTime * 0.31;
+vec3 particleRandom = vec3(
+hash31(pA * 0.37 + vec3(1.3, 0.0, 0.0)),
+hash31(pA * 0.41 + vec3(0.0, 7.1, 0.0)),
+hash31(pA * 0.43 + vec3(0.0, 0.0, 13.7))
+);
+vec3 micro = vec3(
+sin(microTime + particleRandom.x * TAU),
+sin(microTime * 0.83 + particleRandom.y * TAU),
+sin(microTime * 0.71 + particleRandom.z * TAU)
+);
+p += micro * (0.009 + 0.008 * step(1.5, mix(classA, classB, flight)));
+float verticalLever = saturate((p.y + 24.0) / 48.0) - 0.5;
+p.x += uInteraction.x * verticalLever * 0.085;
+p.z -= uInteraction.y * verticalLever * 0.060;
+vec3 colorA = shapeColor(uCurrentShape, metaA, pA);
+vec3 colorB = shapeColor(uTargetShape, metaB, pB);
+vColor = mix(colorA, colorB, flight);
+vAlpha = mix(shapeAlpha(uCurrentShape, metaA), shapeAlpha(uTargetShape, metaB), flight) * (1.0 - transition * 0.12);
+float energyA = shapeEnergy(uCurrentShape, metaA, hierarchyA);
+float energyB = shapeEnergy(uTargetShape, metaB, hierarchyB);
+float glowTransfer = smoother(saturate((flight - 0.16) / 0.70));
+float morphGlowEnvelope = 1.0 - transition * 0.24;
+vEnergy = morph < 0.0001
+? energyA
+: mix(energyA, energyB, glowTransfer) * morphGlowEnvelope;
+vClass = mix(classA, classB, step(0.54, flight));
+vRefractory = mix(
+shapeRefractory(uCurrentShape, metaA, hierarchyA),
+shapeRefractory(uTargetShape, metaB, hierarchyB),
+flight
+);
+float sizeA = shapeSize(uCurrentShape, metaA);
+float sizeB = shapeSize(uTargetShape, metaB);
+vPointSize = mix(sizeA, sizeB, flight) * (0.96 + particleRandom.z * 0.08);
+vPointSize *= 1.0 + vEnergy * 0.08;
+vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+vec3 orientationNormal = normalize(mix(normalA, normalB, flight) + vec3(0.0001));
+vec3 orientationFlow = normalize(mix(flowA, flowB, flight) + vec3(0.0001));
+vNormalVS = normalize(normalMatrix * orientationNormal);
+vec2 tangentProjected = (modelViewMatrix * vec4(orientationFlow, 0.0)).xy;
+vTangentVS = length(tangentProjected) > 0.0001 ? normalize(tangentProjected) : vec2(1.0, 0.0);
+gl_Position = projectionMatrix * mvPosition;
+vDepth = -mvPosition.z;
+gl_PointSize = clamp(vPointSize * uPointScale * uPixelRatio * (58.0 / max(vDepth, 1.0)), 0.72, 7.0 * uPixelRatio);
+}
+`;
+const baseFragmentShader = `
+varying vec3 vColor;
+varying vec3 vNormalVS;
+varying vec2 vTangentVS;
+varying float vAlpha;
+varying float vEnergy;
+varying float vDepth;
+varying float vPointSize;
+varying float vClass;
+varying float vRefractory;
+void main() {
+vec2 uv = gl_PointCoord - vec2(0.5);
+vec2 tangent = normalize(vTangentVS + vec2(0.0001, 0.0));
+vec2 perpendicular = vec2(-tangent.y, tangent.x);
+vec2 aligned = vec2(dot(uv, tangent), dot(uv, perpendicular));
+float alphaShape = 0.0;
+float core = 0.0;
+float edgeResponse = 0.0;
+if (vClass < 0.5) {
+float d = length(uv);
+if (d > 0.5) discard;
+alphaShape = smoothstep(0.50, 0.16, d);
+core = smoothstep(0.20, 0.0, d);
+edgeResponse = smoothstep(0.50, 0.31, d) - smoothstep(0.31, 0.18, d);
+} else if (vClass < 1.5) {
+float d = length(vec2(aligned.x, aligned.y * 2.15));
+if (d > 0.5) discard;
+alphaShape = smoothstep(0.50, 0.12, d);
+core = smoothstep(0.18, 0.0, d);
+edgeResponse = smoothstep(0.48, 0.27, d) - smoothstep(0.27, 0.13, d);
+} else if (vClass < 2.5) {
+float d = length(uv);
+float tail = smoothstep(0.50, 0.08, length(vec2((aligned.x + 0.12) * 0.82, aligned.y * 2.35)));
+float head = smoothstep(0.31, 0.0, d);
+alphaShape = max(head, tail * 0.46);
+core = smoothstep(0.13, 0.0, d);
+if (alphaShape < 0.015) discard;
+} else {
+float d = length(vec2(aligned.x * 0.82, aligned.y * 1.35));
+if (d > 0.5) discard;
+alphaShape = smoothstep(0.50, 0.10, d);
+core = smoothstep(0.22, 0.0, d);
+edgeResponse = smoothstep(0.50, 0.30, d) - smoothstep(0.30, 0.13, d);
+}
+vec3 n = normalize(vNormalVS + vec3(0.0001));
+vec3 keyLight = normalize(vec3(-0.42, 0.64, 0.88));
+vec3 backLight = normalize(vec3(0.55, -0.18, -0.82));
+float directional = max(dot(n, keyLight), 0.0);
+float transmission = max(dot(-n, backLight), 0.0);
+float fresnel = pow(1.0 - abs(n.z), 2.35);
+float depthFade = smoothstep(172.0, 40.0, vDepth);
+float luma = dot(vColor, vec3(0.2126, 0.7152, 0.0722));
+vec3 saturated = mix(vec3(luma), vColor, 1.36);
+float organelleShade = vClass > 2.5 ? 0.84 : 1.0;
+float lighting = (0.78 + directional * 0.31 + transmission * 0.14 + fresnel * 0.18) * organelleShade;
+vec3 color = saturated * lighting;
+color += saturated * edgeResponse * (0.11 + fresnel * 0.16);
+color *= 1.0 + core * 0.20 + min(vEnergy, 0.78) * 0.22;
+color *= 1.0 - vRefractory * 0.48;
+float alpha = alphaShape * vAlpha * depthFade * (0.90 + core * 0.10);
+alpha *= 1.0 - vRefractory * 0.54;
+gl_FragColor = vec4(color, alpha);
+}
+`;
+const glowFragmentShader = `
+varying vec3 vColor;
+varying vec3 vNormalVS;
+varying vec2 vTangentVS;
+varying float vAlpha;
+varying float vEnergy;
+varying float vDepth;
+varying float vPointSize;
+varying float vClass;
+varying float vRefractory;
+void main() {
+if (vEnergy < 0.105) discard;
+vec2 uv = gl_PointCoord - vec2(0.5);
+vec2 tangent = normalize(vTangentVS + vec2(0.0001, 0.0));
+vec2 perpendicular = vec2(-tangent.y, tangent.x);
+vec2 aligned = vec2(dot(uv, tangent), dot(uv, perpendicular));
+float d = vClass > 1.5 && vClass < 2.5
+? length(vec2((aligned.x + 0.07) * 0.78, aligned.y * 1.62))
+: length(uv);
+if (d > 0.5) discard;
+float halo = smoothstep(0.50, 0.045, d);
+float core = smoothstep(0.17, 0.0, d);
+float depthFade = smoothstep(172.0, 40.0, vDepth);
+float energy = clamp(vEnergy, 0.0, 1.18);
+float shapedEnergy = energy / (0.48 + energy) * 1.18;
+float luma = dot(vColor, vec3(0.2126, 0.7152, 0.0722));
+vec3 saturated = mix(vec3(luma), vColor, 1.42);
+vec3 color = saturated * (1.10 + core * 0.58) * shapedEnergy;
+float classFactor = vClass < 0.5 ? 0.72 : vClass < 1.5 ? 0.56 : vClass < 2.5 ? 1.0 : 0.76;
+float alpha = halo * depthFade * shapedEnergy * (0.095 + core * 0.34) * classFactor;
+alpha *= 1.0 - vRefractory * 0.62;
+gl_FragColor = vec4(color, alpha);
+}
+`;
+const baseUniforms = { ...sharedUniforms, uPointScale: { value: 0.90 } };
+const glowUniforms = { ...sharedUniforms, uPointScale: { value: 1.78 } };
+const baseMaterial = new THREE.ShaderMaterial({
+uniforms: baseUniforms,
+vertexShader,
+fragmentShader: baseFragmentShader,
+transparent: true,
+depthWrite: false,
+depthTest: true,
+blending: THREE.NormalBlending
+});
+const glowMaterial = new THREE.ShaderMaterial({
+uniforms: glowUniforms,
+vertexShader,
+fragmentShader: glowFragmentShader,
+transparent: true,
+depthWrite: false,
+depthTest: true,
+blending: THREE.AdditiveBlending
+});
+const baseParticles = new THREE.Points(geometry, baseMaterial);
+const glowParticles = new THREE.Points(geometry, glowMaterial);
+baseParticles.frustumCulled = false;
+glowParticles.frustumCulled = false;
+baseParticles.renderOrder = 0;
+glowParticles.renderOrder = 1;
+baseParticles.layers.set(BASE_LAYER);
+glowParticles.layers.set(BLOOM_LAYER);
+glowParticles.scale.setScalar(1.0);
+const cellGroup = new THREE.Group();
+cellGroup.add(baseParticles, glowParticles);
+scene.add(cellGroup);
+const fieldRng = mulberry32(0xF13D2026);
+const fieldPositions = new Float32Array((isMobile ? 420 : isTablet ? 620 : 900) * 3);
+for (let i = 0; i < fieldPositions.length; i += 3) {
+const direction = randomDirection(fieldRng);
+const radius = 54 + Math.pow(fieldRng(), .72) * 104;
+fieldPositions[i] = direction[0] * radius;
+fieldPositions[i + 1] = direction[1] * radius;
+fieldPositions[i + 2] = direction[2] * radius;
+}
+const fieldGeometry = new THREE.BufferGeometry();
+fieldGeometry.setAttribute("position", new THREE.BufferAttribute(fieldPositions, 3));
+const fieldMaterial = new THREE.PointsMaterial({
+color: 0x8fc9ff,
+size: isMobile ? .11 : .085,
+transparent: true,
+opacity: .24,
+depthWrite: false,
+sizeAttenuation: true
+});
+const field = new THREE.Points(fieldGeometry, fieldMaterial);
+field.layers.set(BASE_LAYER);
+scene.add(field);
+const pointerTarget = new THREE.Vector2();
+const pointerCurrent = new THREE.Vector2();
+const pointerVelocity = new THREE.Vector2();
+const pointerSpring = new THREE.Vector2();
+let lastPointerMoveTime = performance.now();
+let stageScaleCurrent = 1;
+let stageScaleTarget = 1;
+window.addEventListener("pointermove", event => {
+if (anatomyActive) return;
+pointerTarget.x = (event.clientX / innerWidth - .5) * 2;
+pointerTarget.y = (event.clientY / innerHeight - .5) * 2;
+lastPointerMoveTime = performance.now();
+}, { passive: true });
+window.addEventListener("pointerleave", () => pointerTarget.set(0, 0));
+let currentShape = 0;
+let targetShape = 0;
+let morphProgress = 0;
+let transitioning = false;
+const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let motionPaused = prefersReducedMotion;
+let driftEnabled = !prefersReducedMotion;
+let simulationTime = 0;
+let firstFrame = true;
+let lastFrameTime = performance.now();
+let renderDirty = true;
+let anatomyActive = false;
+let annotationPauseBefore = false;
+let annotationItems = [];
+let annotationLayoutDirty = true;
+const annotationProjection = new THREE.Vector3();
+const SVG_NS = "http://www.w3.org/2000/svg";
+function createSvgElement(name, className) {
+const element = document.createElementNS(SVG_NS, name);
+if (className) element.setAttribute("class", className);
+return element;
+}
+function measureAnatomyCards() {
+for (const item of annotationItems) {
+const rect = item.card.getBoundingClientRect();
+item.endX = item.definition.side === "left" ? rect.right : rect.left;
+item.endY = rect.top + rect.height * 0.5;
+}
+annotationLayoutDirty = true;
+}
+function buildAnatomyOverlay() {
+anatomyCallouts.replaceChildren();
+anatomyConnectors.replaceChildren();
+annotationItems = [];
+annotationLayoutDirty = true;
+const definitions = ANNOTATIONS[currentShape];
+definitions.forEach((definition, index) => {
+const card = document.createElement("article");
+card.className = `anatomy-callout is-${definition.side}`;
+card.style.setProperty("--callout-y", `${22 + definition.lane * 28}%`);
+card.style.setProperty("--callout-delay", `${80 + index * 72}ms`);
+card.innerHTML = `
+<h2 class="callout-title">${definition.title}</h2>
+<span class="callout-scan" aria-hidden="true"></span>
+`;
+anatomyCallouts.appendChild(card);
+const group = createSvgElement("g", "connector-group");
+const underlay = createSvgElement("path", "connector-underlay");
+const line = createSvgElement("path", "connector-line");
+const energy = createSvgElement("path", "connector-energy");
+const orbit = createSvgElement("circle", "connector-orbit");
+const core = createSvgElement("circle", "connector-core");
+orbit.setAttribute("r", "5.4");
+core.setAttribute("r", "1.65");
+energy.style.animationDelay = `${-index * 0.23}s`;
+core.style.animationDelay = `${-index * 0.19}s`;
+group.append(underlay, line, energy, orbit, core);
+anatomyConnectors.appendChild(group);
+annotationItems.push({
+definition,
+card,
+paths: [underlay, line, energy],
+orbit,
+core,
+endX: 0,
+endY: 0
+});
+});
+requestAnimationFrame(measureAnatomyCards);
+}
+function updateAnatomyConnectors() {
+if (!anatomyActive || !annotationLayoutDirty) return;
+cellGroup.updateMatrixWorld(true);
+camera.updateMatrixWorld(true);
+const width = innerWidth;
+const height = innerHeight;
+for (let index = 0; index < annotationItems.length; index++) {
+const item = annotationItems[index];
+const anchor = item.definition.anchor;
+annotationProjection
+.set(anchor[0], anchor[1], anchor[2])
+.applyMatrix4(cellGroup.matrixWorld)
+.project(camera);
+const startX = (annotationProjection.x * 0.5 + 0.5) * width;
+const startY = (-annotationProjection.y * 0.5 + 0.5) * height;
+const endX = item.endX;
+const endY = item.endY;
+const spanX = endX - startX;
+const spanY = endY - startY;
+const control1X = startX + spanX * 0.36;
+const control1Y = startY + spanY * 0.08;
+const control2X = endX - spanX * 0.15;
+const control2Y = endY - spanY * 0.23;
+const path = `M ${startX.toFixed(2)} ${startY.toFixed(2)} C ${control1X.toFixed(2)} ${control1Y.toFixed(2)}, ${control2X.toFixed(2)} ${control2Y.toFixed(2)}, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
+for (const pathElement of item.paths) pathElement.setAttribute("d", path);
+item.orbit.setAttribute("cx", startX.toFixed(2));
+item.orbit.setAttribute("cy", startY.toFixed(2));
+item.core.setAttribute("cx", startX.toFixed(2));
+item.core.setAttribute("cy", startY.toFixed(2));
+}
+annotationLayoutDirty = false;
+}
+function setAnatomyActive(active) {
+if (active && (innerWidth <= 700 || transitioning)) return;
+if (active === anatomyActive) return;
+anatomyActive = active;
+if (active) {
+annotationPauseBefore = motionPaused;
+motionPaused = true;
+pointerTarget.set(0, 0);
+pointerCurrent.set(0, 0);
+pointerVelocity.set(0, 0);
+setPanelExpanded(false);
+buildAnatomyOverlay();
+setCameraForViewport();
+controls.enabled = false;
+document.body.classList.add("anatomy-active");
+anatomyOverlay.classList.add("active");
+anatomyOverlay.setAttribute("aria-hidden", "false");
+btnAnatomy.classList.add("active");
+btnAnatomy.setAttribute("aria-pressed", "true");
+btnAnatomy.setAttribute("aria-label", "Close annotated anatomy");
+btnAnatomy.querySelector(".tool-tip").textContent = "Close anatomy";
+btnPause.disabled = true;
+btnDrift.disabled = true;
+btnReset.disabled = true;
+btnPrev.disabled = true;
+btnNext.disabled = true;
+navDots.forEach(dot => { dot.disabled = true; });
+} else {
+motionPaused = annotationPauseBefore;
+controls.enabled = true;
+setCameraForViewport();
+document.body.classList.remove("anatomy-active");
+anatomyOverlay.classList.remove("active");
+anatomyOverlay.setAttribute("aria-hidden", "true");
+btnAnatomy.classList.remove("active");
+btnAnatomy.setAttribute("aria-pressed", "false");
+btnAnatomy.setAttribute("aria-label", "Explore annotated anatomy");
+btnAnatomy.querySelector(".tool-tip").textContent = "Explore anatomy";
+btnPause.disabled = false;
+btnDrift.disabled = false;
+btnReset.disabled = false;
+btnPrev.disabled = transitioning;
+btnNext.disabled = transitioning;
+navDots.forEach(dot => { dot.disabled = transitioning; });
+}
+renderDirty = true;
+annotationLayoutDirty = true;
+syncMotionControls();
+}
+btnAnatomy.addEventListener("click", () => setAnatomyActive(!anatomyActive));
+function morphTo(index) {
+if (anatomyActive || transitioning || index === currentShape) return;
+targetShape = (index + CELL_INFO.length) % CELL_INFO.length;
+morphProgress = 0;
+transitioning = true;
+renderDirty = true;
+setCameraForViewport(targetShape);
+document.body.classList.add("is-morphing");
+stateCopy.textContent = `Reconfiguring into ${CELL_INFO[targetShape].title}`;
+btnPrev.disabled = true;
+btnNext.disabled = true;
+navDots.forEach(dot => { dot.disabled = true; });
+}
+function triggerMorph(direction) {
+morphTo((currentShape + direction + CELL_INFO.length) % CELL_INFO.length);
+}
+btnPrev.addEventListener("click", () => triggerMorph(-1));
+btnNext.addEventListener("click", () => triggerMorph(1));
+navDots.forEach(dot => dot.addEventListener("click", () => morphTo(Number(dot.dataset.shape))));
+function syncMotionControls() {
+controls.autoRotate = driftEnabled && !motionPaused && !anatomyActive;
+btnDrift.classList.toggle("active", driftEnabled);
+btnDrift.setAttribute("aria-pressed", String(driftEnabled));
+btnPause.classList.toggle("active", motionPaused);
+btnPause.setAttribute("aria-pressed", String(motionPaused));
+btnPause.setAttribute("aria-label", motionPaused ? "Resume cellular motion" : "Pause cellular motion");
+btnPause.querySelector("svg").innerHTML = motionPaused
+? '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>'
+: '<path d="M9 5v14M15 5v14"/>';
+btnPause.querySelector(".tool-tip").textContent = anatomyActive ? "Paused by anatomy" : motionPaused ? "Resume motion" : "Pause motion";
+simulationStatus.textContent = anatomyActive ? "Specimen paused · anatomy view" : motionPaused ? "Simulation paused" : "Simulation live";
+if (!transitioning) stateCopy.textContent = anatomyActive ? "Annotated anatomy active" : motionPaused ? "Cellular motion suspended" : "Anatomical motion active";
+}
+btnDrift.addEventListener("click", () => {
+if (anatomyActive) return;
+driftEnabled = !driftEnabled;
+syncMotionControls();
+});
+btnPause.addEventListener("click", () => {
+if (anatomyActive) return;
+motionPaused = !motionPaused;
+syncMotionControls();
+});
+btnReset.addEventListener("click", () => {
+pointerTarget.set(0, 0);
+pointerCurrent.set(0, 0);
+pointerVelocity.set(0, 0);
+cellGroup.rotation.set(0, 0, 0);
+controls.target.set(0, 0, 0);
+setCameraForViewport();
+renderDirty = true;
+});
+window.addEventListener("keydown", event => {
+if (event.key === "Escape" && anatomyActive) {
+setAnatomyActive(false);
+return;
+}
+if (!anatomyActive && event.key === "ArrowLeft") triggerMorph(-1);
+if (!anatomyActive && event.key === "ArrowRight") triggerMorph(1);
+if (event.code === "Space" && !event.target.closest("button, input, textarea, select")) {
+event.preventDefault();
+if (anatomyActive) return;
+motionPaused = !motionPaused;
+syncMotionControls();
+}
+if (event.key.toLowerCase() === "r" && !event.target.closest("input, textarea, select")) btnReset.click();
+});
+function setCameraForViewport(shapeIndex = currentShape) {
+const aspect = innerWidth / innerHeight;
+camera.aspect = aspect;
+camera.updateProjectionMatrix();
+const extent = SHAPE_EXTENTS[shapeIndex] || SHAPE_EXTENTS[0];
+const portraitCompression = aspect < 0.65
+? (shapeIndex === 1 ? 0.38 : shapeIndex === 2 ? 0.58 : 1)
+: 1;
+stageScaleTarget = portraitCompression;
+if (!transitioning) stageScaleCurrent = portraitCompression;
+cellGroup.scale.x = stageScaleCurrent;
+const vFov = THREE.MathUtils.degToRad(camera.fov);
+const hFov = 2.0 * Math.atan(Math.tan(vFov * 0.5) * aspect);
+const distanceY = extent.y / Math.tan(vFov * 0.5);
+const distanceX = extent.x * portraitCompression / Math.tan(hFov * 0.5);
+const padding = aspect < 0.65 ? 1.38 : aspect < 1.0 ? 1.23 : 1.16;
+const annotationPadding = anatomyActive
+? (innerWidth <= 900 ? (shapeIndex === 0 ? 1.12 : 1.22) : 1.10)
+: 1;
+const distance = Math.max(distanceX, distanceY) * padding * annotationPadding;
+const targetY = aspect < 0.65 ? 2.4 : 0;
+controls.target.set(0, targetY, 0);
+camera.position.set(0, targetY, distance * 0.985);
+controls.minDistance = distance * 0.72;
+controls.maxDistance = distance * 2.1;
+controls.update();
+renderDirty = true;
+}
+function resize() {
+if (innerWidth <= 700 && anatomyActive) setAnatomyActive(false);
+const pixelRatio = Math.min(devicePixelRatio, maxPixelRatio);
+renderer.setPixelRatio(pixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+bloomComposer.setPixelRatio(Math.min(1, pixelRatio * 0.68));
+bloomComposer.setSize(innerWidth, innerHeight);
+finalComposer.setPixelRatio(pixelRatio);
+finalComposer.setSize(innerWidth, innerHeight);
+sharedUniforms.uPixelRatio.value = renderer.getPixelRatio();
+setCameraForViewport();
+if (anatomyActive) requestAnimationFrame(measureAnatomyCards);
+renderDirty = true;
+}
+window.addEventListener("resize", resize);
+document.addEventListener("visibilitychange", () => {
+lastFrameTime = performance.now();
+renderDirty = true;
+});
+resize();
+updateInfo(0);
+syncMotionControls();
+function animate(frameTime = performance.now()) {
+requestAnimationFrame(animate);
+const delta = Math.min(Math.max((frameTime - lastFrameTime) / 1000, 0), 0.05);
+lastFrameTime = frameTime;
+if (!motionPaused) simulationTime += delta;
+if (frameTime - lastPointerMoveTime > 150) {
+pointerTarget.multiplyScalar(Math.exp(-delta * 1.05));
+}
+pointerSpring.copy(pointerTarget).sub(pointerCurrent).multiplyScalar(18.0 * delta);
+pointerVelocity.add(pointerSpring).multiplyScalar(Math.exp(-5.15 * delta));
+pointerCurrent.addScaledVector(pointerVelocity, delta);
+stageScaleCurrent = THREE.MathUtils.lerp(stageScaleCurrent, stageScaleTarget, 1 - Math.pow(.001, delta));
+cellGroup.scale.x = stageScaleCurrent;
+cellGroup.rotation.x = -pointerCurrent.y * .066;
+cellGroup.rotation.y = pointerCurrent.x * .092;
+if (!motionPaused) {
+field.rotation.y += delta * .008;
+field.rotation.x = Math.sin(simulationTime * .045) * .035;
+}
+const controlsChanged = anatomyActive ? false : controls.update();
+updateAnatomyConnectors();
+if (transitioning && !motionPaused) {
+morphProgress += delta * 0.35;
+if (morphProgress >= 1) {
+morphProgress = 0;
+currentShape = targetShape;
+transitioning = false;
+document.body.classList.remove("is-morphing");
+btnPrev.disabled = false;
+btnNext.disabled = false;
+navDots.forEach(dot => { dot.disabled = false; });
+updateInfo(currentShape);
+stateCopy.textContent = motionPaused ? "Cellular motion suspended" : "Anatomical motion active";
+}
+}
+sharedUniforms.uTime.value = simulationTime;
+sharedUniforms.uMorphProgress.value = morphProgress;
+sharedUniforms.uCurrentShape.value = currentShape;
+sharedUniforms.uTargetShape.value = targetShape;
+sharedUniforms.uInteraction.value.copy(pointerCurrent);
+const pointerMoving =
+pointerVelocity.lengthSq() > 0.0000005 ||
+pointerTarget.distanceToSquared(pointerCurrent) > 0.0000005;
+const scaleMoving = Math.abs(stageScaleCurrent - stageScaleTarget) > 0.0001;
+const shouldRender =
+!document.hidden &&
+(!motionPaused || controlsChanged || pointerMoving || scaleMoving || renderDirty);
+if (shouldRender) {
+camera.layers.set(BLOOM_LAYER);
+bloomComposer.render();
+camera.layers.enableAll();
+finalComposer.render();
+renderDirty = false;
+}
+if (firstFrame) {
+firstFrame = false;
+requestAnimationFrame(() => loader.classList.add("is-ready"));
+}
+}
+animate();
+</script>
+<script src="../../misi/data.js"></script>
+<script src="../../misi/misi.js" data-game="kota-sel"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kolam Larut · Edu Game Labs</title>
+<link rel="icon" href="../../gambar/ikon.svg">
+<meta name="theme-color" content="#efe6dc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../pustaka/three-0.186.1/build/three.module.js",
+    "three/addons/": "../../pustaka/three-0.186.1/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="A bath tub. Tap the water to drop the bath bomb, drag through the water to stir it."></canvas>
+<div id="ui"></div>
+<div id="loader"><span>Fizz</span></div>
+<script type="module" src="src/main.js"></script>
+<script src="../../misi/data.js"></script>
+<script src="../../misi/misi.js" data-game="kolam-larut"></script>
+</body>
+</html>
