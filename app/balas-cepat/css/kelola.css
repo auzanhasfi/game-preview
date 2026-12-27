@@ -1,0 +1,19 @@
+#kelola{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.kh{padding:20px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.kh h2{margin:0;font-size:23px;font-weight:600}
+.cari{margin:0 16px 10px;height:46px;border-radius:8px;border:1px solid var(--garis);background:var(--tombol);padding:0 14px;font-size:16px}
+.daftar{flex:1;overflow-y:auto;padding:0 16px 88px}
+.daftar h3{font-size:14px;font-weight:600;color:var(--utama);margin:16px 0 2px}
+.item{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--garis)}
+.item div{flex:1}.item b{font-weight:600;display:block}
+.item span{color:var(--redup);font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .isi{color:var(--perlu)}
+.tambah{position:absolute;right:16px;bottom:20px;height:52px;padding:0 20px 0 16px;border-radius:12px;background:var(--utama);color:var(--diutama);display:flex;align-items:center;gap:8px;font-weight:600}
+form{flex:1;overflow-y:auto;padding:0 16px 20px;display:flex;flex-direction:column;gap:12px}
+label{font-size:14px;color:var(--redup);display:grid;gap:5px}
+form input,form textarea,form select{font-size:16px;color:var(--ink);background:var(--tombol);border:1px solid var(--garis);border-radius:8px;padding:11px 12px;width:100%}
+textarea{min-height:122px;resize:vertical;line-height:1.45}
+.aksi{display:flex;gap:10px}
+.aksi button{height:48px;border-radius:8px;flex:1;background:var(--tombol2)}
+.aksi .ya{background:var(--utama);color:var(--diutama);font-weight:600;flex:2}
+.ket{font-size:14px;color:var(--redup);margin:0}

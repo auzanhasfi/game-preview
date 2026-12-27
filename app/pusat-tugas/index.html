@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E5BFF">
+<title>Pusat Tugas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E5BFF'/%3E%3Cpath d='M9 16.5l5 5L23.5 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="backdrop"><div class="gridbg"></div><div class="orb a"></div><div class="orb b"></div></div>
+
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="brand-mark" data-ic="check"></div>
+      <div><b>Pusat Tugas</b><small>Pusat komando tugas</small></div>
+    </div>
+    <div class="nav-label">Menu</div>
+    <nav class="nav" id="nav">
+      <button data-view="semua" class="on"><span data-ic="grid"></span>Semua tugas<span class="badge num" data-count="semua"></span></button>
+      <button data-view="hariini"><span data-ic="sun"></span>Hari ini<span class="badge num" data-count="hariini"></span></button>
+      <button data-view="pin"><span data-ic="pin"></span>Disematkan<span class="badge num" data-count="pin"></span></button>
+      <button data-view="selesai"><span data-ic="done"></span>Selesai<span class="badge num" data-count="selesai"></span></button>
+      <button data-view="catatan"><span data-ic="note"></span>Catatan<span class="badge num" data-count="catatan"></span></button>
+      <button data-view="atur"><span data-ic="sliders"></span>Kustomisasi</button>
+    </nav>
+    <div class="nav-label">Prioritas</div>
+    <div class="prios" id="prios"></div>
+    <div class="focus" id="focus">
+      <b>Timer fokus</b>
+      <div class="time num" id="time">25:00</div>
+      <div class="fbtns">
+        <button id="f-play">Mulai</button><button id="f-reset">Reset</button>
+      </div>
+      <div class="fpre" id="f-pre"><button data-m="15">15</button><button data-m="25" class="on">25</button><button data-m="50">50</button></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="top">
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu" data-ic="menu"></button>
+      <label class="search"><span data-ic="search"></span><input id="q" placeholder="Cari tugas…" autocomplete="off"><span class="kbd">/</span></label>
+      <div class="live"><i></i><span id="clock"></span></div>
+      <button class="icon-btn" id="dark" aria-label="Mode gelap" data-ic="moon"></button>
+    </div>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div class="drawer" id="drawer"></div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Form bayar bersama. Warna diatur tiap halaman lewat --ck (aksen), --ck-ink (teks tombol), --ck-r (lengkung). */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--ck);outline-offset:3px}
+[hidden]{display:none!important}
+.byr-kotak{width:min(460px,100%);margin-inline:auto;padding:clamp(20px,5vw,30px);border-radius:var(--ck-r,18px);background:#fff;color:#18203a;font-size:15px;line-height:1.5;text-align:left}
+.byr-kotak h3{font-size:22px;line-height:1.2;margin-bottom:6px;color:#18203a}
+.byr-harga{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;padding:14px 0;border-block:1px solid #d9deea}
+.byr-harga span{flex:1}.byr-harga b{font-size:24px;white-space:nowrap}
+.byr-harga small{display:block;color:#5b6479;font-size:13px}
+.byr-kotak label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
+.byr-kotak input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;font:inherit;font-size:16px;font-weight:400;color:#18203a;background:#fff;border:1.5px solid #b9c1d3;border-radius:10px}
+.byr-kotak input:focus{outline:3px solid color-mix(in srgb,var(--ck) 35%,#fff);border-color:var(--ck)}
+.byr-metode{font-size:14px;font-weight:600;margin-bottom:14px}
+.byr-metode button,.byr-daftar button[data-m]{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:6px;padding:8px 12px;border:1.5px solid #b9c1d3;border-radius:10px;background:#fff;color:#18203a;text-align:left}
+.byr-metode i,.byr-daftar i{flex:none;width:70px;height:40px;padding:5px 7px;border:1px solid #e1e5ee;border-radius:7px;background:#fff}
+.byr-metode i img,.byr-daftar i img{width:100%;height:100%;object-fit:contain}
+.byr-metode span,.byr-daftar span{flex:1}
+.byr-metode b,.byr-daftar b{display:block;font-size:15px}
+.byr-metode small,.byr-daftar small{display:block;font-size:13px;font-weight:400;color:#5b6479}
+.byr-metode em,.byr-daftar em{font-style:normal;font-size:13px;font-weight:600}
+.byr-daftar button.on{border-color:var(--ck);box-shadow:inset 0 0 0 1px var(--ck)}
+.byr-kirim{display:block;width:100%;min-height:54px;margin:4px 0 12px;padding:14px;border:0;border-radius:12px;background:var(--ck);color:var(--ck-ink,#fff);font-size:17px;font-weight:700;text-align:center;text-decoration:none}
+.byr-kirim:disabled{opacity:.6;cursor:wait}
+.byr-salah{color:#b3261e;font-weight:600}
+.byr-salah:not(:empty){margin-bottom:10px}
+.byr-aman{font-size:13px;color:#5b6479;text-align:center}
+.byr-aman button{padding:8px 0;border:0;background:none;text-decoration:underline}
+#byrKanvas{display:block;width:min(280px,100%);margin:0 auto 16px;image-rendering:pixelated}
+.byr-va{margin-bottom:16px;padding:16px;border:1.5px dashed #8b95ab;border-radius:12px;text-align:center}
+.byr-va small{display:block}.byr-va b{display:block;margin:6px 0 10px;font-size:clamp(17px,5vw,24px);white-space:nowrap}
+.byr-va button{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#18203a;color:#fff;font-weight:600}
+.byr-lembar{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(14,20,42,.65)}
+.byr-daftar{width:min(420px,100%);max-height:86vh;overflow:auto;padding:0 18px 18px;border-radius:16px;background:#fff;color:#18203a}
+.byr-atas{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;background:#fff;font-size:17px}
+.byr-atas button{width:44px;height:44px;border:0;background:none;font-size:26px}
+.byr-daftar h4{margin:16px 0 2px;font-size:14px;color:#5b6479}
+.bilah{position:fixed;inset:auto 0 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;color:#18203a;box-shadow:0 -8px 30px rgba(14,20,42,.18);transform:translateY(110%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;font-size:14px;line-height:1.3}
+.bilah.tampil{transform:none;visibility:visible}
+.bilah b{display:block;font-size:17px}
+.bilah button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:var(--ck-r,12px);background:var(--ck);color:var(--ck-ink,#fff);font-weight:700}
+@media(min-width:900px){.bilah{left:auto;right:24px;bottom:24px;border-radius:16px;padding:12px 12px 12px 20px;gap:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

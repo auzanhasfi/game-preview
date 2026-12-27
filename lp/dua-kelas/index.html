@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kelas A dan Kelas B, topiknya sama</title>
+<meta name="description" content="Dua kelas, satu topik perkalian. Yang satu nunggu bel, yang satu nggak mau bangun. Lihat apa bedanya.">
+<meta property="og:title" content="Kelas A dan Kelas B, topiknya sama">
+<meta property="og:description" content="Dua kelas, satu topik perkalian. Yang satu nunggu bel, yang satu nggak mau bangun. Lihat apa bedanya.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800;900&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../aset4/checkout.css">
+<link rel="stylesheet" href="gaya.css">
+
+</head>
+<body data-angle="dua-kelas">
+<main>
+<section data-awal class="awal">
+  <h1>Topiknya sama. Kelasnya beda.</h1>
+</section>
+
+<section class="jam" aria-label="Perbandingan dua kelas dari menit ke menit">
+  <div class="dua kepala"><b class="a">Kelas A</b><b class="b">Kelas B</b></div>
+  <div class="dua gambar">
+    <figure class="a"><img src="../aset4/foto/kelas-a.jpg" width="900" height="607" alt="Ilustrasi Kelas A: murid mengantuk di depan papan tulis perkalian 7"></figure>
+    <figure class="b"><img src="../aset4/foto/kelas-b.jpg" width="900" height="607" alt="Ilustrasi Kelas B: murid bersemangat di depan game perkalian"></figure>
+  </div>
+  <div class="baris"><time>10.00</time><p class="a">“Buka halaman 42, kerjakan nomor 1 sampai 20.”</p><p class="b">“Hari ini kita balapan. Bensinnya perkalian.”</p></div>
+  <div class="baris"><time>10.10</time><p class="a">Tiga anak mengerjakan. Sisanya meminjam penghapus.</p><p class="b">Satu kelas menghitung 7 × 8. Yang salah langsung minta giliran lagi.</p></div>
+  <div class="baris"><time>10.25</time><p class="a">“Bu, masih lama?”</p><p class="b">“Bu, tadi skorku berapa?”</p></div>
+  <div class="baris bunyi"><time>10.35<small>bel</small></time><p class="a">Kursi kosong dalam lima detik.</p><p class="b">“Satu ronde lagi, Bu!”</p></div>
+</section>
+
+<section class="soal">
+  <div class="dua">
+    <div class="a kertas"><h2>7 × 8 di kertas</h2>
+      <ol><li>7 × 8 =</li><li>9 × 6 =</li><li>8 × 7 =</li><li>6 × 9 =</li><li>7 × 7 =</li><li>8 × 9 =</li></ol></div>
+    <div class="b layar"><h2>7 × 8 di game</h2>
+      <video data-src="../aset4/klip/turbo.mp4" poster="../aset4/klip/turbo.jpg" muted loop playsinline></video></div>
+  </div>
+  <p class="simpul">Materinya tidak diganti. Muridnya juga tidak ditukar. Yang berubah hanya bentuk latihannya.</p>
+</section>
+
+<section class="guru">
+  <div class="isi">
+    <h2>Guru Kelas B jago coding? Nggak.</h2>
+    <p>Dia membuka Bengkel Game, memilih game balapan, menulis “perkalian 7, kelas 3”, lalu menekan Salin. Prompt itu ditempel ke AI, dan AI yang menuliskan gamenya.</p>
+    <div class="alur" role="img" aria-label="Pilih game, salin prompt, tempel ke ChatGPT, Claude, atau Gemini, game jadi">
+      <span>Pilih game</span><i></i><span>Salin prompt</span><i></i><span>Tempel ke AI</span><i></i><span class="jadi">Main di kelas</span>
+    </div>
+    <p class="ai"><img src="../aset/logo/chatgpt.svg" alt="">ChatGPT <img src="../aset/logo/claude.svg" alt="">Claude <img src="../aset/logo/gemini.svg" alt="">Gemini, versi gratisnya juga bisa.</p>
+  </div>
+</section>
+
+<section class="pindah">
+  <h2>Geser materimu dari A ke B</h2>
+  <p>Pilih satu materi yang minggu ini bikin kelas menguap.</p>
+  <div class="tab" id="tab" role="group" aria-label="Pilih materi"></div>
+  <div class="dua hasil" aria-live="polite">
+    <div class="a"><h3>Biasanya</h3><p id="hA"></p></div>
+    <div class="b"><h3>Jadi game</h3><p id="hB"></p></div>
+  </div>
+  <button type="button" class="tombol" data-beli>Jadi Kelas B</button>
+</section>
+
+<section class="beli" id="bayar">
+  <div class="kiri"><h2>Kelas A gratis. Kelas B sekali bayar.</h2>
+    <p class="angka">Rp 99.000</p>
+    <p>Bukan langganan. Satu akses berisi:</p>
+    <ul><li><b>Galeri Prompt</b> 100+ prompt siap salin, tanpa batas</li><li><b>Bengkel Game</b> 5 prompt baru dari idemu setiap hari</li><li><b>Marketing Kit</b> kalau nanti gamenya mau kamu jual</li><li><b>Panduan AI dan grup WhatsApp</b> tempat bertanya</li></ul>
+  </div>
+  <div class="byr-kotak"><h3>Ambil aksesnya</h3><p>Bagian ini tempat tombol beli atau form pesanan milikmu.</p><div class="byr-harga"><span>Total bayar<small>Harga contoh, sekali bayar</small></span><b>Rp 99.000</b></div><button type="button" class="byr-kirim" data-contoh>Ambil aksesnya</button><p class="byr-aman">Halaman contoh. Tidak ada pembayaran di sini.</p></div>
+</section>
+
+<section class="tanya">
+  <h2>Yang biasanya masih mengganjal</h2>
+  <dl>
+    <div><dt>Kelasku cuma punya satu proyektor.</dt><dd>Bisa. Tampilkan gamenya di depan, lalu murid menjawab bergiliran atau per kelompok.</dd></div>
+    <div><dt>Topikku bukan matematika.</dt><dd>Bisa. Kamu menulis sendiri topik, kelas, dan bahasanya sebelum prompt disalin.</dd></div>
+    <div><dt>Kalau hasil AI-nya salah?</dt><dd>Mainkan dulu sampai selesai dan cek kunci jawabannya. Kalau ada yang keliru, sebutkan bagian mana dan minta AI memperbaikinya.</dd></div>
+    <div><dt>Gamenya boleh kupakai seterusnya?</dt><dd>Boleh. Game yang kamu buat milikmu, dipakai di kelas atau dijual.</dd></div>
+  </dl>
+</section>
+</main>
+<footer>Kelas A dan Kelas B adalah ilustrasi, bukan hasil penelitian. <a href="#bayar">Tanya lewat WhatsApp</a></footer>
+
+<div class="bilah"><span>Topik sama, kelas beda<b>Rp 99.000</b></span><button type="button" data-beli>Jadi Kelas B</button></div>
+
+<script src="../aset4/contoh.js"></script>
+<script src="../aset4/umum.js"></script>
+<script src="halaman.js"></script>
+
+</body>
+</html>

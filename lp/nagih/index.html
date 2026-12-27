@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Niatnya cuma bikin satu game</title>
+<meta name="description" content="Pilih gaya game, materi, dan kelas. Idemu langsung jadi. Awas, biasanya nggak berhenti di satu.">
+<meta property="og:title" content="Niatnya cuma bikin satu game">
+<meta property="og:description" content="Pilih gaya game, materi, dan kelas. Idemu langsung jadi. Awas, biasanya nggak berhenti di satu.">
+<meta name="theme-color" content="#d9708f">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../aset4/checkout.css">
+<link rel="stylesheet" href="gaya.css">
+
+</head>
+<body data-angle="nagih">
+<main>
+<section class="atas" data-awal>
+  <div class="kata"><h1>Niatnya cuma bikin satu game.</h1>
+  <p>Lalu kepikiran versi pecahannya. Lalu versi IPA. Lalu sadar sudah jam sebelas malam.</p></div>
+  <div class="dinding" id="dinding" aria-hidden="true"></div>
+</section>
+
+<section class="mesin" id="mesin">
+  <h2>Coba, idemu apa?</h2>
+  <p>Putar tiga pilihan ini. Kalimat di bawahnya adalah ide yang kamu tulis di Bengkel Game.</p>
+  <div class="roda" id="roda"></div>
+  <div class="ide"><p id="ide" aria-live="polite"></p><button type="button" id="acak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c6 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3.3-1 4.3-2.5M14 9c1-1.3 2.2-2 4-2h3m-3-3 3 3-3 3"/></svg>Acak</button></div>
+  <p class="hitung"><b id="jumlah"></b> ide berbeda dari tiga roda ini saja. Kamu sudah melihat <b id="lihat">1</b>.</p>
+  <button type="button" class="tombol" data-beli>Jadikan game</button>
+</section>
+
+<section class="rak">
+  <h2>Pilih yang bikin tanganmu gatal</h2>
+  <div class="saring" id="saring" role="group" aria-label="Saring contoh"></div>
+  <div class="petak" id="petak"></div>
+</section>
+
+<section class="minggu">
+  <h2>Begini biasanya ceritanya</h2>
+  <ol>
+    <li><b>Senin</b><p>Salin satu prompt perkalian. Tempel. Jadi. “Oh, begini doang?”</p><i style="--n:1"></i></li>
+    <li><b>Selasa</b><p>Kelas sebelah minta dibuatkan juga, tapi versi pecahan.</p><i style="--n:2"></i></li>
+    <li><b>Rabu</b><p>Ganti topik ke daur air. Cuma mengubah satu kalimat.</p><i style="--n:3"></i></li>
+    <li><b>Kamis</b><p>Coba gaya balapan. Tambah skor. Tambah level.</p><i style="--n:5"></i></li>
+    <li><b>Jumat</b><p>Murid mulai mengirim ide sendiri.</p><i style="--n:7"></i></li>
+  </ol>
+  <p class="kecil">Cerita contoh. Jumlah gamemu tergantung kamu tidur jam berapa.</p>
+</section>
+
+<section class="beli" id="bayar">
+  <div><h2>Satu akses. Bikin sesukamu.</h2>
+  <div class="isi4"><p><b>100+</b>prompt siap salin, tanpa batas</p><p><b>5</b>prompt baru dari idemu, tiap hari</p><p><b>6</b>template video untuk promosi</p><p><b>1×</b>bayar, tanpa bulanan</p></div>
+  <p>Tidak perlu coding. Tempel prompt ke ChatGPT, Claude, atau Gemini, termasuk versi gratisnya. Hasilnya milikmu: dipakai di kelas, dibagikan, atau dijual.</p>
+  <p>Hasil pertama kadang perlu sedikit perbaikan. Tulis saja maumu dengan bahasa biasa, dan cek kunci jawabannya sebelum dipakai murid.</p></div>
+  <div class="byr-kotak"><h3>Ambil aksesnya</h3><p>Bagian ini tempat tombol beli atau form pesanan milikmu.</p><div class="byr-harga"><span>Total bayar<small>Harga contoh, sekali bayar</small></span><b>Rp 99.000</b></div><button type="button" class="byr-kirim" data-contoh>Ambil aksesnya</button><p class="byr-aman">Halaman contoh. Tidak ada pembayaran di sini.</p></div>
+</section>
+</main>
+<dialog id="kotak"><button type="button" id="tutup" aria-label="Tutup">×</button><video id="kv" muted loop playsinline></video><div><h3 id="kj"></h3><p id="ki"></p><h4>Bisa diganti jadi</h4><ul id="kg"></ul><button type="button" class="tombol" id="kb">Ambil prompt-nya</button></div></dialog>
+<footer>Semua klip adalah rekaman game dan app yang dibuat dari prompt. <a href="#bayar">Tanya lewat WhatsApp</a></footer>
+
+<div class="bilah"><span>100+ prompt siap salin<b>Rp 99.000</b></span><button type="button" data-beli>Buka semua prompt</button></div>
+
+<script src="../aset4/contoh.js"></script>
+<script src="../aset4/umum.js"></script>
+<script src="halaman.js"></script>
+
+</body>
+</html>

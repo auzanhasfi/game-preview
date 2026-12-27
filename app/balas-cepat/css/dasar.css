@@ -1,0 +1,35 @@
+:root{color-scheme:light dark;
+--hal:light-dark(#dfe3e2,#0c0f0f);--ink:light-dark(#16201f,#e8edec);--redup:light-dark(#52605e,#9caaa7);
+--kb:light-dark(#e6eae9,#1b2020);--tombol:light-dark(#fff,#333b3a);--tombol2:light-dark(#cbd3d1,#262d2c);
+--garis:light-dark(#cfd6d4,#35403e);--utama:light-dark(#0a6b58,#7fd6c0);--diutama:light-dark(#fff,#04241d);
+--perlu:light-dark(#8f4a00,#f3b56c);--layar:light-dark(#f7f9f8,#111515);--chat:light-dark(#edf1ef,#0f1313);--saya:light-dark(#cdeee2,#134237)}
+*{box-sizing:border-box;min-width:0}
+html.app,html.app body{height:100%;overflow:hidden}
+body{margin:0;background:var(--hal);color:var(--ink);font:16px/1.45 Roboto,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--utama);outline-offset:2px}
+svg.ik{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+header{max-width:860px;margin:auto;padding:28px 16px 20px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:600}
+header p{margin:0;color:var(--redup)}
+#tab{display:none;gap:8px;margin-top:14px}
+#tab button{flex:1;height:44px;border-radius:8px;background:var(--tombol2)}
+#tab .on{background:var(--utama);color:var(--diutama)}
+main{display:flex;justify-content:center;gap:40px;padding:0 0 40px}
+.hp{width:393px;height:800px;background:var(--layar);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--garis);position:relative}
+.atas{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--garis)}
+.foto{width:36px;height:36px;border-radius:50%;background:var(--tombol2);display:grid;place-items:center;font-style:normal}
+#chat{flex:1;overflow-y:auto;background:var(--chat);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+#chat p{margin:0;max-width:82%;padding:8px 12px;border-radius:12px;background:var(--tombol);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;align-self:flex-start}
+#chat p.saya{align-self:flex-end;background:var(--saya)}
+.tulis{display:flex;gap:8px;align-items:flex-end;padding:8px;background:var(--chat)}
+#draf{flex:1;min-height:44px;max-height:112px;overflow-y:auto;border-radius:22px;padding:10px 16px;background:var(--tombol);white-space:pre-wrap;overflow-wrap:anywhere}
+#draf:empty::before{content:"Pesan";color:var(--redup)}
+#draf:not(:empty)::after{content:"";border-left:2px solid var(--utama);margin-left:1px;animation:k 1s steps(2) infinite}
+@keyframes k{50%{opacity:0}}
+#kirim{width:44px;height:44px;border-radius:50%;background:var(--utama);color:var(--diutama);display:grid;place-items:center;flex:none}
+.nav{height:14px;background:var(--kb)}
+@media(max-width:860px){#tab{display:flex}main{padding-bottom:0}main[data-l=chat] #hpKelola,main[data-l=kelola] #hpChat{display:none}}
+@media(max-width:440px){.hp{width:100%;border-radius:0;border-inline:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

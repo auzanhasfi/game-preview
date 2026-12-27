@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengembaraan Benda Hidup</title>
+<meta name="description" content="Game Sains Benda Hidup: lari, lompat dan jawab soalan di kampung, kebun dan rimba.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroPrev" width="600" height="400" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">Sains · Benda Hidup · Tahun 1 hingga 3</span>
+        <h1 id="ttl">Pengembaraan <span>Benda Hidup</span></h1>
+        <p>Lari, lompat dan jawab soalan di kampung, kebun dan rimba. Mana satu benda hidup?</p>
+      </div>
+    </div>
+    <div class="pilih" role="group" aria-label="Pilih watak"></div>
+    <div class="levels" role="group" aria-label="Pilih tahap">
+      <button type="button" class="lv" data-d="mudah"><b>Penjelajah Cilik</b><small>Tahun 1 · benda hidup, air, makanan, udara</small><span class="best" id="b-mudah"></span></button>
+      <button type="button" class="lv" data-d="sedang"><b>Penjelajah Hebat</b><small>Tahun 2 · soalan campuran</small><span class="best" id="b-sedang"></span></button>
+      <button type="button" class="lv" data-d="sulit"><b>Saintis Muda</b><small>Tahun 3 ke atas · herbivor, spirakel, pembiakan</small><span class="best" id="b-sulit"></span></button>
+    </div>
+    <div class="menu-foot">
+      <p class="note">4 bab, 8 soalan. Kumpul apa yang benda hidup perlukan!</p>
+      <a class="btn" href="?demo=1">Tengok demo ▸</a>
+    </div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud" aria-live="off">
+        <span id="hCh">Bab 1/4</span>
+        <span class="hearts" id="hH" aria-label="Nyawa"></span>
+        <span id="hI">Item 0</span>
+        <span id="hS">Markah 0</span>
+      </div>
+      <div class="eq" id="eq" aria-label="Ciri benda hidup">
+        <span data-k="0">air</span><em>+</em><span data-k="1">makanan</span><em>+</em><span data-k="2">udara</span><em>→</em><span data-k="3">membesar</span><em>+</em><span data-k="4">membiak</span>
+      </div>
+      <div id="qbar" role="status" aria-live="polite"><p id="qText" class="goal">Jom cari benda hidup!</p><div id="qOpts"></div></div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="960" height="540" role="img" aria-label="Arena pengembaraan benda hidup"></canvas>
+        <div class="say" id="say" hidden><b id="sayN">Oren</b><p id="sayT"></p><span class="next">ketuk untuk terus ▸</span></div>
+        <div class="ccard" id="ccard" hidden role="dialog" aria-labelledby="cTitle">
+          <span class="tag" id="cTag">Bab 1 daripada 4</span>
+          <h2 id="cTitle">Kampung Hidup</h2>
+          <p id="cFact"></p>
+          <p class="goal" id="cGoal"></p>
+          <button type="button" class="primary" id="cGo">Mula jelajah ▸</button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="pad" id="pad">
+        <button type="button" id="bL" aria-label="Kiri">◀</button>
+        <button type="button" id="bR" aria-label="Kanan">▶</button>
+        <button type="button" id="bJ" class="jump" aria-label="Lompat">LOMPAT</button>
+      </div>
+      <div class="tools">
+        <span class="muted">Papan kekunci: <kbd>←</kbd> <kbd>→</kbd> jalan, <kbd>Space</kbd> lompat, <kbd>Enter</kbd> terus</span>
+        <span><button type="button" id="bSnd">Bunyi: hidup</button> <button type="button" id="bQuit">Keluar</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="eh">
+    <span class="tag" id="eTag">Selesai</span>
+    <h2 id="eh">Pengembaraan selesai!</h2>
+    <div class="stars" id="eStars" aria-label="Bintang"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Markah</span></div>
+      <div><b id="eOk">0</b><span>Betul kali pertama</span></div>
+      <div><b id="eItems">0</b><span>Item dikumpul</span></div>
+    </div>
+    <div class="recap">
+      <b>Ciri benda hidup:</b>
+      <span>1. Benda hidup perlukan air dan makanan.</span>
+      <span>2. Benda hidup bernafas dan perlukan udara.</span>
+      <span>3. Benda hidup bergerak dan membesar.</span>
+      <span>4. Benda hidup membiak: bertelur, beranak atau melalui biji benih.</span>
+    </div>
+    <p class="muted" id="eBest"></p>
+    <div class="row">
+      <button type="button" class="primary" id="bAgain">Main lagi</button>
+      <button type="button" id="bRetry" hidden>Cuba lagi bab ini</button>
+      <button type="button" id="bMenu">Tukar tahap</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/game.js"></script>
+</body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bel sudah bunyi, nggak ada yang bangun</title>
+<meta name="description" content="Coba dulu 20 detik game perkaliannya, lalu bikin game kelasmu sendiri. Salin prompt, tempel ke AI, tanpa coding.">
+<meta property="og:title" content="Bel sudah bunyi, nggak ada yang bangun">
+<meta property="og:description" content="Coba dulu 20 detik game perkaliannya, lalu bikin game kelasmu sendiri. Salin prompt, tempel ke AI, tanpa coding.">
+<meta name="theme-color" content="#2f5590">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../aset4/checkout.css">
+<link rel="stylesheet" href="gaya.css">
+
+</head>
+<body data-angle="bel">
+<main>
+<section class="atas" data-awal>
+  <div class="kata">
+    <h1>Bel sudah bunyi. Nggak ada yang bangun.</h1>
+    <p>Penasaran kenapa? Main dulu 20 detik. Pilih jawaban yang benar sebelum gerbangnya sampai.</p>
+  </div>
+  <div class="main" id="main">
+    <div class="papan"><span>Skor <b id="skor">0</b></span><span class="soal" id="soal">7 × 8</span><span><b id="detik">20</b> dtk</span></div>
+    <canvas id="arena" aria-label="Arena game balapan perkalian"></canvas>
+    <div class="jawab" id="jawab"><button type="button">54</button><button type="button">56</button><button type="button">63</button></div>
+    <div class="tirai" id="tirai">
+      <svg class="bel" id="bel" viewBox="0 0 120 130" aria-hidden="true"><path d="M60 6v14" stroke="#1f2a5c" stroke-width="8" stroke-linecap="round"/><path d="M60 16c-24 0-34 18-34 42 0 24-7 32-14 40h96c-7-8-14-16-14-40 0-24-10-42-34-42z" fill="#f6cb6b"/><path d="M60 16c24 0 34 18 34 42 0 24 7 32 14 40H74c4-26 4-62-14-82z" fill="#e0a640"/><circle cx="60" cy="110" r="12" fill="#1f2a5c"/></svg>
+      <h2 id="tJudul">Siap?</h2><p id="tIsi">Perkalian kelas 3 sampai 5. Pilih jawaban di tiga tombol bawah.</p>
+      <button type="button" class="besar" id="mulai">Mulai main</button>
+      <button type="button" class="polos" id="lanjut" data-beli hidden>Bikin game kelasku</button>
+    </div>
+  </div>
+</section>
+
+<section class="rasa">
+  <img src="../aset4/foto/ronde.jpg" width="900" height="942" alt="Ilustrasi murid berseru: Satu ronde lagi, Bu!">
+  <div>
+    <h2>Barusan kamu latihan perkalian.</h2>
+    <p>Kalau tadi sempat ingin menekan “satu ronde lagi”, begitulah kira-kira rasanya jadi murid di kelas yang latihannya berbentuk game.</p>
+    <p>Soalnya tetap 7 × 8. Yang berubah: ada gerbang yang harus dilewati, ada skor yang ingin dikalahkan, dan ada alasan untuk mencoba lagi.</p>
+    <p class="tebal">Guru yang bikin game seperti ini tidak harus bisa coding.</p>
+  </div>
+</section>
+
+<section class="cara">
+  <h2>Dari buku paket ke game, tiga gerakan</h2>
+  <ol>
+    <li><svg viewBox="0 0 48 48"><rect x="6" y="8" width="14" height="14" rx="3"/><rect x="28" y="8" width="14" height="14" rx="3"/><rect x="6" y="28" width="14" height="14" rx="3"/><path d="m30 32 5 5 9-10"/></svg><h3>Pilih gamenya</h3><p>Buka Galeri Prompt. Ada 100+ prompt, dan kamu bisa lihat hasil jadinya dulu. Punya ide sendiri? Tulis di Bengkel Game.</p></li>
+    <li><svg viewBox="0 0 48 48"><rect x="8" y="14" width="22" height="28" rx="3"/><path d="M18 14V9a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3h-7"/></svg><h3>Ganti topik, lalu salin</h3><p>Pecahan, fotosintesis, kosakata. Tulis kelas dan topikmu, lalu tekan Salin.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M42 6 4 21l15 6 6 15z"/><path d="M42 6 19 27"/></svg><h3>Tempel ke AI</h3><p>ChatGPT, Claude, atau Gemini menuliskan gamenya. Ada yang kurang pas? Minta diubah dengan bahasa biasa.</p></li>
+  </ol>
+</section>
+
+<section class="contoh">
+  <h2>Yang ini dibuat dari prompt</h2>
+  <div class="deret">
+    <figure><video data-src="../aset4/klip/turbo.mp4" poster="../aset4/klip/turbo.jpg" muted loop playsinline></video><figcaption><b>Turbo Clawd</b>Jawab perkalian, mobilnya ngebut</figcaption></figure>
+    <figure><video data-src="../aset4/klip/rectify.mp4" poster="../aset4/klip/rectify.jpg" muted loop playsinline></video><figcaption><b>Rectify</b>Jawab benar untuk menyerang benteng</figcaption></figure>
+    <figure><video data-src="../aset4/klip/lari-clawd.mp4" poster="../aset4/klip/lari-clawd.jpg" muted loop playsinline></video><figcaption><b>Lari Clawd</b>Pilih jalur jawaban sambil berlari</figcaption></figure>
+  </div>
+</section>
+
+<section class="beli" id="bayar">
+  <div class="ajak"><h2>Besok, biar bel yang menunggu.</h2>
+    <p>Sekali bayar Rp 99.000. Tanpa biaya bulanan.</p>
+    <ul><li>Salin prompt galeri tanpa batas</li><li>5 prompt baru buatanmu setiap hari</li><li>Bisa dipakai dengan AI versi gratis</li><li>Game buatanmu jadi milikmu</li></ul></div>
+  <div class="byr-kotak"><h3>Ambil aksesnya</h3><p>Bagian ini tempat tombol beli atau form pesanan milikmu.</p><div class="byr-harga"><span>Total bayar<small>Harga contoh, sekali bayar</small></span><b>Rp 99.000</b></div><button type="button" class="byr-kirim" data-contoh>Ambil aksesnya</button><p class="byr-aman">Halaman contoh. Tidak ada pembayaran di sini.</p></div>
+</section>
+
+<section class="tanya">
+  <h2>Sebelum mulai</h2>
+  <details><summary>Saya benar-benar tidak bisa coding</summary><p>Tidak apa-apa. Kamu menyalin prompt dan menempelkannya ke AI. Kodenya ditulis oleh AI.</p></details>
+  <details><summary>Langsung jadi sekali tempel?</summary><p>Sering kali bentuknya langsung jadi, lalu perlu beberapa kali minta perbaikan kecil. Coba mainkan sendiri dan cek kunci jawabannya sebelum dibagikan ke murid.</p></details>
+  <details><summary>Murid mainnya lewat apa?</summary><p>Lewat browser di HP, laptop, atau proyektor kelas. Setelah gamenya diunggah, kamu tinggal membagikan link-nya.</p></details>
+  <details><summary>Setelah bayar, masuknya bagaimana?</summary><p>Masuk dengan akun Google yang emailnya kamu tulis di formulir. Tombol aksesnya muncul begitu pembayaran terbaca.</p></details>
+</section>
+</main>
+<footer>Game di atas dibuat khusus untuk halaman ini. Adegan kelas adalah ilustrasi. <a href="#bayar">Tanya lewat WhatsApp</a></footer>
+
+<div class="bilah"><span>Muridmu juga minta lagi?<b>Rp 99.000</b></span><button type="button" data-beli>Bikin game kelasku</button></div>
+
+<script src="../aset4/contoh.js"></script>
+<script src="../aset4/umum.js"></script>
+<script src="halaman.js"></script>
+
+</body>
+</html>
