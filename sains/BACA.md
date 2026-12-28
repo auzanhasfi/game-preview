@@ -1,6 +1,6 @@
 # Makmal Sains 3D
 
-Enam belas topik Sains interaktif (Bahasa Melayu), statik, tanpa proses bina. three.js r170 di `_kit/`.
+46 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
 
 - `_kit/kit.js` : pentas 3D, kamera yang muat di semua skrin, sentuhan, bunyi sintesis, soalan, bintang, kemajuan.
 - `<topik>/game.js` : dunia 3D, mod `teroka` (tanpa menang atau kalah) dan `tahap` (pelajaran + satu soalan).
@@ -33,5 +33,44 @@ Ujian: `__buku.auto()` menyelesaikan langkah semasa melalui peraturan sebenar; `
 | Cas Elektrik | F2 7.1 | kaca | Electric Charge |
 | Elektromagnet | F2 7.3 | buku (biru tua) | Moving Charges and Magnetism |
 | Penjana Elektrik | F3 6.1, 6.2 | carta | Induction Motor |
+
+## 30 topik tambahan (satu bagi setiap demo yang belum ada)
+
+`_kit/alat.js` : papan graf, tulisan 3D, gear, spring, tokoh, kereta, zarah, skrin kanvas. `_kit/robot.js` : robot timah.
+
+| Topik | DSKP | Susun atur | Idea asal daripada demo |
+|---|---|---|---|
+| Bagaimana Kapal Terbang Terbang | Fizik T5 1.2, 2.6 | buku | How Planes Fly |
+| Enjin Jet | Fizik T4 2.6, 4.4 | carta | How a Turbojet Works |
+| Di Dalam Pesawat Penumpang | Fizik T5 2.2, 2.4, 2.6 | carta | How an Airliner Works |
+| Bagaimana Kereta Bergerak | Sains T4M 4.5, 11.2 | kaca | How Cars Move |
+| Dua Jantung Kereta | Fizik T5 3.4, 4.1 | kaca | Two Hearts |
+| Kereta Lumba | Fizik T5 2.6 | kaca | F1 2026 |
+| Tiga Hukum Newton | Fizik T4 2.4, 2.5, 2.6 | kaca | Newton's Laws of Motion |
+| Robot Lari Dari Kilang | Sains T5 10.1, T2M 8.2 | kaca | Off the Line |
+| Bagaimana Robot Bekerja | RBT T6 6.5 | kaca | How Robots Work |
+| Kapal Nuklear ke Marikh | Sains T4M 12.2 | carta | A Nuclear Ship to Mars |
+| Keajaiban Putaran | Sains T2M 8.2 | buku | Rotational Motion |
+| Naga Pemadam Api | Sains T4M 1.3 | kaca | Firefighting Dragon |
+| Perarakan Mainan Kunci | Sains T3M 7.2, 7.3 | lembar | Wind-Up Parade |
+| Kecerunan dan Luas | Matematik Tambahan T5 2.1, 3.3 | kaca | Calculus: Slopes and Areas |
+| Matriks Meregang Getah | Matematik T5 2.2, 5.2 | kaca | Eigenvalues and Eigenvectors |
+| Roda Ferris dan Sinus | Matematik T5 6.1, 6.2 | halaman | Trigonometric Functions |
+| Apabila Kita Bertanya AI | Sains T6 13.1 | halaman | What Happens When You Ask an AI |
+| Bagaimana Komputer Berfikir | Asas Sains Komputer T2 1.1, 2.1 | kaca | How Computers Work |
+| Melihat ke Dalam Badan | Sains T3M 8.3, 8.4; T2M 10.3 | halaman | Medical Imaging |
+| Kod DNA | Sains T4M 5.2, 5.3; Biologi T4 4.5 | atlas | DNA and the Genetic Code |
+| Dinosaur ke Burung | Sains T2M 1.2 | buku | Dinosaurs to Birds |
+| Nafas Tenang | Sains T4M 7.3 | kaca | Deep Breathing |
+| Lubang Hitam | Fizik T4 3.1; Sains T2M 11.1 | kaca | The Science of Black Holes |
+| Jangan Bersin, Gajah! | Sains T6 3.1 | buku | Hold It In, Achoo! |
+| Koyak Tiket | Matematik T6 8.2, T2M 13.1, 13.2 | kaca | Trick or Tear |
+| Jejak Penari | Sains T4M 11.1, 11.2 | kaca | Worldline Dancer |
+| Trem di Laut | Fizik T4 5.1; Sains T2M 8.2 | kaca | The Sea Line |
+| Ladang Kilat | Sains T2M 7.1, 10.1 | kaca | Lightning Farm |
+| Sihir Tiga Jirim | Sains T5 8.1, 8.2 | kaca | Spell VFX Pack |
+| Tingkap Kaca Warna | Matematik T2 11.2, 11.3, 11.4, 11.6 | kaca | Stained Glass |
+
+Kod DSKP diambil daripada ringkasan standard yang ada, belum disemak baris demi baris dengan PDF rasmi. Bahagian yang melebihi DSKP ditanda "Pengayaan" di skrin.
 
 Ilham topik: iamtechartist.com/demos. Semua kod, model, teks dan bunyi di sini dibuat sendiri; tiada fail, teks atau lagu dari laman itu digunakan.

@@ -64,7 +64,7 @@ void main(){vec2 px=1./res,q=v*res/dpr;vec2 g=(vec2(n2(q/19.+seed*7.),n2(q/19.+3
 
 /* ---------- enjin ---------- */
 export function buku(def){
- document.body.classList.add('tema-'+def.tema);if(def.gelap)document.body.classList.add('gelap');Object.entries(def.warna||{}).forEach(([a,b])=>document.documentElement.style.setProperty('--'+a,b));
+ document.body.classList.add('tema-'+def.tema);if(def.gelap)document.body.classList.add('gelap');if(def.labelKertas)document.body.classList.add('lbk');Object.entries(def.warna||{}).forEach(([a,b])=>document.documentElement.style.setProperty('--'+a,b));
  const app=el('div','hal');app.innerHTML=`<header class="kepala"><a class="balik" href="../" aria-label="Kembali ke Makmal Sains">‹ Makmal Sains</a><b class="nm">${def.tajuk}</b><button class="bunyi" type="button"></button></header>
  <nav class="daftar" aria-label="Pelajaran"></nav>
  <section class="panel" aria-live="polite"><p class="atasan"></p><h1></h1><div class="teks"></div><div class="tugas"></div><div class="semak"></div><div class="kendali"></div><p class="kecil"></p></section>
@@ -74,14 +74,14 @@ export function buku(def){
  const bebas=$('.bebas'),panel=$('.panel'),svg=$('.gr'),lbs=$('.lbs');
  const bB=$('.bunyi'),ikB=()=>{bB.textContent=senyap?'Bunyi mati':'Bunyi hidup';bB.setAttribute('aria-pressed',!senyap)};ikB();bB.onclick=()=>{senyap=!senyap;try{localStorage.setItem('sains-senyap',senyap?'1':'0')}catch(e){}ikB();bunyi.klik()};
  let R;try{R=new T.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){$('h1').textContent='Pelayar ini belum menyokong 3D';$('.teks').innerHTML='<p>Cuba buka dengan Chrome, Edge atau Safari versi terkini.</p>';return}
- R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);R.autoClear=true;document.body.prepend(R.domElement);const cv=R.domElement;cv.className='pentas';
+ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);R.autoClear=true;document.body.prepend(R.domElement);const cv=R.domElement;cv.className='pentas'+(def.piksel?' piksel':'');
  const S=new T.Scene(),C=new T.PerspectiveCamera(28,1,1,120);C.layers.enable(1);
  S.add(new T.HemisphereLight('#ffffff',def.cahaya?.tanah||'#b9a98c',def.cahaya?.kuat??1.7));
  const mt=new T.DirectionalLight(def.cahaya?.warna||'#fff3dc',def.cahaya?.terus??2.1);mt.position.set(-6,10,9);mt.castShadow=true;mt.shadow.mapSize.set(1024,1024);Object.assign(mt.shadow.camera,{left:-8,right:8,top:8,bottom:-8,far:40});mt.shadow.normalBias=.05;S.add(mt,mt.target);S.traverse(o=>{if(o.isLight)o.layers.enable(1)});
  const rt=(o={})=>{const r=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,...o});r.depthTexture=new T.DepthTexture(4,4);return r};
  const rC=rt({samples:4}),rN=rt();rN.texture.minFilter=rN.texture.magFilter=T.NearestFilter;
  const mN=new T.MeshNormalMaterial({side:T.DoubleSide});
- const U={tC:{value:rC.texture},tE:{value:rC.depthTexture},tN:{value:rN.texture},tD:{value:rN.depthTexture},res:{value:new T.Vector2()},seed:{value:0},tebal:{value:def.tebal||1.7},near:{value:1},far:{value:120},arsir:{value:def.arsir??.42},dpr:{value:1},ink:{value:new T.Color(def.dakwat||'#2b2a28')},Lv:{value:V(0,1,0)},bx:{value:new T.Vector4()}};
+ const U={tC:{value:rC.texture},tE:{value:rC.depthTexture},tN:{value:rN.texture},tD:{value:rN.depthTexture},res:{value:new T.Vector2()},seed:{value:0},tebal:{value:(def.tebal||1.7)*(def.piksel||1)},near:{value:1},far:{value:120},arsir:{value:def.arsir??.42},dpr:{value:1},ink:{value:new T.Color(def.dakwat||'#2b2a28')},Lv:{value:V(0,1,0)},bx:{value:new T.Vector4()}};
  const qS=new T.Scene(),qC=new T.OrthographicCamera(-1,1,1,-1,0,1);qS.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:FS,depthTest:false,depthWrite:false,blending:T.NoBlending})));
  const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -137,7 +137,7 @@ export function buku(def){
  /* buka langkah */
  const kotakL=new Map();
  function buka(p,l){const tukar=p!==iP||!P;iP=p;iL=l;P=def.pelajaran[p];L=P.langkah[l];if(tukar){kotakL.forEach(q=>q.g.visible=false);if(!kotakL.has(p)){const g=new T.Group();S.add(g);k.sentuhan=[];const o=P.bina(g,k)||{};o.sentuhan=k.sentuhan;kotakL.set(p,{g,o})}const q=kotakL.get(p);q.g.visible=true;a=q.o;baru=true;oy=op=0;const g=P.geser;k.kasar=k.v=P.awal??0;tuju=null}
-  document.body.dataset.pelajaran=p;a.langkah?.(l,k);if(L.awal!==undefined)luncur(L.awal);bk={...{w:8,h:8,p:[0,0,0],sudut:12,putar:0},...P.kamera,...L.kamera};
+  document.body.dataset.pelajaran=p;if(def.pandang)document.body.style.setProperty('--pandang',def.pandang[p%def.pandang.length]);a.langkah?.(l,k);if(L.awal!==undefined)luncur(L.awal);bk={...{w:8,h:8,p:[0,0,0],sudut:12,putar:0},...P.kamera,...L.kamera};
   $('.atasan').innerHTML=L.atas||P.nama;$('h1').textContent=L.tajuk;$('.teks').innerHTML=(L.teks||[]).map(t=>`<p>${t}</p>`).join('')+(L.ajak?`<p class="ajak">${L.ajak}</p>`:'');$('.kecil').textContent=L.nota||P.nota||'';$('.semak').innerHTML='';
   peluncur();label(L.tampal?[]:L.label||[]);tugas();tampal();semak();daftar();titik();panel.scrollTop=0;panel.classList.remove('masuk');void panel.offsetWidth;panel.classList.add('masuk');document.title=L.tajuk+' | '+def.tajuk;
   const akhir=l===P.langkah.length-1,habis=akhir&&p===def.pelajaran.length-1;$('.bk').disabled=!p&&!l;$('.bk').textContent=l||!p?'‹ Kembali':'‹ Pelajaran '+p;$('.nx').textContent=habis?'Selesai ›':akhir?`Pelajaran ${p+2} ›`:'Seterusnya ›';ukur()}
@@ -150,7 +150,7 @@ export function buku(def){
  function kamera(dt){const A=C.aspect=W/H,tn=2*Math.tan(C.fov*Math.PI/360),d=Math.max(bk.h*H/rb.height,bk.w*H/rb.width)/tn/zum;const n={d,s:bk.sudut,q:bk.putar,x:bk.p[0],y:bk.p[1],z:bk.p[2]};if(!cs||baru){cs=n;baru=false}const l=1-Math.exp(-dt*(diam?30:4.5));for(const i in n)cs[i]+=(n[i]-cs[i])*l;oy+=(ty-oy)*(1-Math.exp(-dt*9));op+=(tp-op)*(1-Math.exp(-dt*9));const e=jepit(cs.s+op,-4,88)*Math.PI/180,q=(cs.q+oy)*Math.PI/180;C.position.set(cs.x+Math.sin(q)*Math.cos(e)*cs.d,cs.y+Math.sin(e)*cs.d,cs.z+Math.cos(q)*Math.cos(e)*cs.d);C.lookAt(cs.x,cs.y,cs.z);C.near=Math.max(.5,cs.d-22);C.far=cs.d+45;U.near.value=C.near;U.far.value=C.far;
   C.setViewOffset(W,H,W/2-(rb.left+rb.width/2),H/2-(rb.top+rb.height/2),W,H);C.updateMatrixWorld()}
  function ukur(){const r=bebas.getBoundingClientRect();rb={left:r.left,top:r.top,width:Math.max(60,r.width),height:Math.max(60,r.height)};if(def.tema!=='kaca')U.bx.value.set(rb.left<30?-99:rb.left,rb.top<70&&innerWidth>820?rb.top-30:rb.top-10,r.right>innerWidth-30?innerWidth+99:r.right,r.bottom)}
- function saiz(){W=innerWidth;H=innerHeight;const D=Math.min(devicePixelRatio||1,2,Math.sqrt(2.1e6/(W*H)));R.setPixelRatio(D);R.setSize(W,H,false);const w=cv.width,h=cv.height;for(const r of[rC,rN])r.setSize(w,h);U.res.value.set(w,h);U.dpr.value=D;ukur();baru=true}
+ function saiz(){W=innerWidth;H=innerHeight;const D=def.piksel?1/def.piksel:Math.min(devicePixelRatio||1,2,Math.sqrt(2.1e6/(W*H)));R.setPixelRatio(D);R.setSize(W,H,false);const w=cv.width,h=cv.height;for(const r of[rC,rN])r.setSize(w,h);U.res.value.set(w,h);U.dpr.value=D;ukur();baru=true}
  addEventListener('resize',saiz);new ResizeObserver(ukur).observe(bebas);
 
  /* sentuhan pada gambar */
@@ -173,6 +173,6 @@ export function buku(def){
  /* ujian: menyelesaikan langkah semasa melalui peraturan sebenar */
  const tidur=ms=>new Promise(r=>setTimeout(r,ms));
  window.__buku={k,def,buka,get a(){return a},get ok(){return !semua.includes(kunci(iP,iL))||!!siap[kunci(iP,iL)]},get di(){return[iP,iL]},
-  async auto(){for(const t of tg){if(t.ok)continue;for(const u of[].concat(t.uji)){if(typeof u==='number'){atur(u);await tidur(t.tunggu||500)}else{u(a,k);await tidur(t.tunggu||700)}}for(let i=0;i<20&&!t.ok;i++)await tidur(120)}
+  async auto(){for(const t of tg){if(t.ok)continue;for(const u of[].concat(t.uji)){if(typeof u==='number'){atur(u,true);await tidur(t.tunggu||500)}else{u(a,k);await tidur(t.tunggu||700)}}for(let i=0;i<20&&!t.ok;i++)await tidur(120)}
    if(L.tampal)for(const c of cc)k.letak($(`.kep [data-n="${c.n}"]`),c);if(L.soal)L.soal.forEach((s,i)=>$(`fieldset[data-i="${i}"] [data-j="${s.b}"]`).click());await tidur(60);return this.ok}};
  return k}

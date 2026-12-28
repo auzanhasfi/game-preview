@@ -84,3 +84,10 @@ body.gelap .lb{text-shadow:none;background:#1d2050;border:1px solid var(--garis)
 @media (max-height:520px) and (orientation:landscape){body.tema-carta .panel{display:flex}body.tema-carta .daftar,body.tema-atlas .daftar{flex-direction:row;position:relative;right:auto;top:auto;justify-self:start}body .kendali{order:-1}body .panel,body.tema-kaca .panel{padding-bottom:22px;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}}
 @media (max-width:820px) and (orientation:portrait){body.tema-carta .daftar{position:relative;right:auto;top:auto;padding:5px 18px}body.tema-atlas .bunyi{margin-right:0}body.tema-atlas .kaki{padding-right:18px}}
 @media (max-height:520px) and (orientation:landscape){body.tema-atlas .bunyi{margin-right:0}body.tema-atlas .kaki{padding-right:0}}
+
+.pentas.piksel{image-rendering:pixelated}
+.tema-kaca .pil2 [aria-pressed=true],body.gelap .pil2 [aria-pressed=true]{color:#1d1d26;background:#f6f1e6}
+.tema-kaca .aksi button,body.gelap .aksi button{color:#1d1d26;border-color:transparent}
+.aksi{flex-wrap:wrap}
+.lbk .lb{background:#fbf5e6;padding:3px 9px;border-radius:7px;text-shadow:none;box-shadow:0 1px 0 rgba(60,45,20,.25)}
+.lbk .gr path{stroke:#d9603a}.lbk .gr circle{stroke:#d9603a}

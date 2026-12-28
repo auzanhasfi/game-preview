@@ -1,22 +1,55 @@
 const T=[
-['pokok-minum', 'Bagaimana Pokok Minum', 'Xilem, fotosintesis, stoma dan buih oksigen', 'Tahun 4, Tingkatan 3', 4],
-['kemandirian-haiwan', 'Haiwan Bertahan Hidup', 'Sisik, penyamaran, gurun dan telur', 'Tahun 5', 4],
-['rangka-otot', 'Rangka dan Otot', 'Tulang, sendi dan pasangan otot', 'Tahun 5', 3],
-['sistem-saraf', 'Saraf', 'Neuron, refleks dan masa tindak balas', 'Tahun 6, Tingkatan 3', 4],
-['daya-gerakan', 'Daya dan Gerakan', 'Landaian, neraca spring, tindak balas', 'Tahun 6, Tingkatan 2', 3],
-['cas-elektrik', 'Cas Elektrik', 'Lebah, labah-labah, kilat dan belut', 'Tingkatan 2', 5],
-['elektromagnet', 'Elektromagnet', 'Kompas, gegelung dan kren', 'Tingkatan 2', 4],
-['penjana-elektrik', 'Penjana Elektrik', 'Engkol, turbin dan transformer', 'Tingkatan 3', 4],
-['cermin-cahaya','Taman Cahaya','Pantulan, bayang-bayang dan pembiasan','Tahun 4',5],
-['nafas','Tarik Nafas','Organ pernafasan dan pertukaran gas','Tahun 4',4],
-['gema-kelawar','Gema Kelawar','Bunyi bergerak dan dipantulkan','Tahun 4',3],
-['rantai-tenaga','Rantai Tenaga','Sumber dan perubahan bentuk tenaga','Tahun 4',5],
-['litar-lampu','Litar Lampu','Litar bersiri dan litar selari','Tahun 5',5],
-['edar-darah','Penghantar Oksigen','Sistem peredaran darah manusia','Tahun 5',3],
-['brek-geseran','Brek Untuk Kancil','Geseran, jarak brek dan laju','Tahun 6',5],
-['hayat-bintang','Hayat Bintang','Kelahiran, warna dan pengakhiran bintang','Tingkatan 2',4]];
+['kapal-terbang','Bagaimana Kapal Terbang Terbang','Empat daya, sayap, pegun dan membelok','Tingkatan 5',3,'Fizik'],
+['enjin-jet','Enjin Jet','Pemampat, api, turbin dan tujahan','Tingkatan 4',3,'Fizik'],
+['pesawat-penumpang','Di Dalam Pesawat Penumpang','Imbas sinar-X, tekanan kabin dan kepak','Tingkatan 5',3,'Fizik'],
+['kereta-bergerak','Bagaimana Kereta Bergerak','Petrol, hibrid, elektrik dan gear','Tingkatan 4',3,'Sains'],
+['dua-jantung','Dua Jantung Kereta','Enjin empat lejang dan motor elektrik','Tingkatan 5',3,'Fizik'],
+['kereta-lumba','Kereta Lumba','Terowong angin, lantai laju dan brek','Tingkatan 5',3,'Fizik'],
+['tiga-hukum','Tiga Hukum Newton','Alas meja, troli, belon dan buaian Newton','Tingkatan 4',3,'Fizik'],
+['kilang-robot','Robot Lari Dari Kilang','Tuas, takal dan satah condong','Tahun 5, Tingkatan 2',3,'Sains'],
+['robot-lengan','Bagaimana Robot Bekerja','Sendi, penderia dan turutan arahan','Tahun 6',3,'RBT'],
+['kapal-nuklear','Kapal Nuklear ke Marikh','Pembelahan, rod kawalan dan pendorong ion','Tingkatan 4',3,'Sains'],
+['putaran','Keajaiban Putaran','Sepana, jongkang-jongket dan penari','Tingkatan 2',3,'Sains'],
+['naga-pemadam','Naga Pemadam Api','Segi tiga api, alat pemadam dan pancutan','Tingkatan 4',3,'Sains'],
+['mainan-kunci','Perarakan Mainan Kunci','Spring, gear dan perubahan tenaga','Tingkatan 3',3,'Sains'],
+['kecerunan-luas','Kecerunan dan Luas','Tangen lengkung dan luas di bawahnya','Tingkatan 5',3,'Matematik'],
+['matriks-regang','Matriks Meregang Getah','Lembaran getah, imej dan arah tetap','Tingkatan 5',3,'Matematik'],
+['roda-ferris','Roda Ferris dan Sinus','Graf sinus dari roda yang berpusing','Tingkatan 5',3,'Matematik'],
+['tanya-ai','Apabila Kita Bertanya AI','Token, tekaan dan mengapa AI tersilap','Tahun 6',3,'Sains'],
+['komputer-fikir','Bagaimana Komputer Berfikir','Perduaan, get logik dan arahan','Tingkatan 2',3,'Komputer'],
+['lihat-dalam','Melihat ke Dalam Badan','Sinar-X, ultrabunyi dan imbasan CT','Tingkatan 3',3,'Sains'],
+['kod-dna','Kod DNA','Pasangan bes, kodon dan mutasi','Tingkatan 4',3,'Sains'],
+['dinosaur-burung','Dinosaur ke Burung','Baca fosil, bandingkan dan kelaskan','Tingkatan 2',3,'Sains'],
+['nafas-tenang','Nafas Tenang','Kitar nafas dan minda yang sihat','Tingkatan 4',3,'Sains'],
+['lubang-hitam','Lubang Hitam','Graviti, halaju lepas dan cahaya membengkok','Tingkatan 4',3,'Fizik'],
+['bersin-gajah','Jangan Bersin, Gajah!','Titisan bersin, kuman dan tangan bersih','Tahun 6',3,'Sains'],
+['koyak-tiket','Koyak Tiket','Kebolehjadian dari mustahil hingga pasti','Tahun 6, Tingkatan 2',3,'Matematik'],
+['jejak-penari','Jejak Penari','Gerakan yang menjadi graf','Tingkatan 4',3,'Sains'],
+['laut-gelombang','Trem di Laut','Gelombang, laju dan keapungan','Tingkatan 4',3,'Fizik'],
+['ladang-kilat','Ladang Kilat','Konduktor kilat, jarak petir dan keselamatan','Tingkatan 2',3,'Sains'],
+['sihir-jirim','Sihir Tiga Jirim','Ais, air dan wap mengikut suhu','Tahun 5',3,'Sains'],
+['kaca-warna','Tingkap Kaca Warna','Translasi, pantulan, putaran dan simetri','Tingkatan 2',3,'Matematik'],
+['pokok-minum', 'Bagaimana Pokok Minum', 'Xilem, fotosintesis, stoma dan buih oksigen', 'Tahun 4, Tingkatan 3', 4,'Sains'],
+['kemandirian-haiwan', 'Haiwan Bertahan Hidup', 'Sisik, penyamaran, gurun dan telur', 'Tahun 5', 4,'Sains'],
+['rangka-otot', 'Rangka dan Otot', 'Tulang, sendi dan pasangan otot', 'Tahun 5', 3,'Sains'],
+['sistem-saraf', 'Saraf', 'Neuron, refleks dan masa tindak balas', 'Tahun 6, Tingkatan 3', 4,'Sains'],
+['daya-gerakan', 'Daya dan Gerakan', 'Landaian, neraca spring, tindak balas', 'Tahun 6, Tingkatan 2', 3,'Sains'],
+['cas-elektrik', 'Cas Elektrik', 'Lebah, labah-labah, kilat dan belut', 'Tingkatan 2', 5,'Sains'],
+['elektromagnet', 'Elektromagnet', 'Kompas, gegelung dan kren', 'Tingkatan 2', 4,'Sains'],
+['penjana-elektrik', 'Penjana Elektrik', 'Engkol, turbin dan transformer', 'Tingkatan 3', 4,'Sains'],
+['cermin-cahaya','Taman Cahaya','Pantulan, bayang-bayang dan pembiasan','Tahun 4',5,'Sains'],
+['nafas','Tarik Nafas','Organ pernafasan dan pertukaran gas','Tahun 4',4,'Sains'],
+['gema-kelawar','Gema Kelawar','Bunyi bergerak dan dipantulkan','Tahun 4',3,'Sains'],
+['rantai-tenaga','Rantai Tenaga','Sumber dan perubahan bentuk tenaga','Tahun 4',5,'Sains'],
+['litar-lampu','Litar Lampu','Litar bersiri dan litar selari','Tahun 5',5,'Sains'],
+['edar-darah','Penghantar Oksigen','Sistem peredaran darah manusia','Tahun 5',3,'Sains'],
+['brek-geseran','Brek Untuk Kancil','Geseran, jarak brek dan laju','Tahun 6',5,'Sains'],
+['hayat-bintang','Hayat Bintang','Kelahiran, warna dan pengakhiran bintang','Tingkatan 2',4,'Sains']];
 let s={};try{s=JSON.parse(localStorage.getItem('sains-3d')||'{}')}catch(e){}
-const th=['Semua',...[...new Set(T.flatMap(t=>t[3].split(', ')))].sort((a,b)=>(a[1]==='i')-(b[1]==='i')||a.localeCompare(b))],tp=document.querySelector('.tapis'),gr=document.getElementById('grid');
-function lukis(p){tp.innerHTML=th.map(t=>`<button aria-pressed="${t===p}">${t}</button>`).join('');[...tp.children].forEach((b,i)=>b.onclick=()=>lukis(th[i]));
-gr.innerHTML=T.filter(t=>p==='Semua'||t[3].split(', ').includes(p)).map(t=>`<a href="${t[0]}/"><div class="g"><img src="${t[0]}/sampul.jpg" alt="" width="800" height="500"></div><h2>${t[1]}</h2><p>${t[2]}</p><div class="k"><span>${t[3].replace(', ',' dan ')}, ${t[4]} pelajaran</span>${s[t[0]]?`<i>${Math.round(s[t[0]]*100)}% siap</i>`:''}</div></a>`).join('')}
-lukis('Semua');
+const urut=(a,b)=>(a[1]==='i')-(b[1]==='i')||a.localeCompare(b),unik=f=>[...new Set(T.flatMap(f))];
+const pil={th:'Semua',mp:'Semua'},op={th:['Semua',...unik(t=>t[3].split(', ')).sort(urut)],mp:['Semua',...unik(t=>[t[5]])]},gr=document.getElementById('grid'),bil=document.getElementById('bil');
+const padan=(t,th,mp)=>(th==='Semua'||t[3].split(', ').includes(th))&&(mp==='Semua'||t[5]===mp);
+function lukis(){for(const k in op){const el=document.getElementById(k);el.innerHTML=op[k].map(v=>`<button aria-pressed="${v===pil[k]}"${T.some(t=>padan(t,k==='th'?v:pil.th,k==='mp'?v:pil.mp))?'':' disabled'}>${v}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{pil[k]=op[k][i];lukis();document.getElementById(k).children[i].focus()})}
+const L=T.filter(t=>padan(t,pil.th,pil.mp));bil.textContent=L.length+' topik';
+gr.innerHTML=L.map(t=>`<a href="${t[0]}/"><div class="g"><img src="${t[0]}/sampul.jpg" alt="" width="800" height="500" loading="lazy"></div><h2>${t[1]}</h2><p>${t[2]}</p><div class="k"><span>${t[5]}, ${t[3].replace(', ',' dan ')}</span>${s[t[0]]?`<i>${Math.round(s[t[0]]*100)}% siap</i>`:''}</div></a>`).join('')}
+lukis();

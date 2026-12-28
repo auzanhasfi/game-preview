@@ -16,3 +16,4 @@ h2{font:700 22px/1.2 Gabarito,Figtree,sans-serif;margin:12px 0 2px}.grid p{margi
 .k i{font-style:normal;color:#a8352b}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--garis);font-size:14px;color:var(--mut);max-width:75ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tapis+.tapis{margin-top:-14px}.tapis button:disabled{opacity:.35;cursor:default}header .bil{margin:-8px 0 18px;font-size:15px;font-weight:700}
