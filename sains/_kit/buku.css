@@ -91,3 +91,6 @@ body.gelap .lb{text-shadow:none;background:#1d2050;border:1px solid var(--garis)
 .aksi{flex-wrap:wrap}
 .lbk .lb{background:#fbf5e6;padding:3px 9px;border-radius:7px;text-shadow:none;box-shadow:0 1px 0 rgba(60,45,20,.25)}
 .lbk .gr path{stroke:#d9603a}.lbk .gr circle{stroke:#d9603a}
+
+/* kepala-baca: tajuk atas tetap jelas di atas latar terang */
+.tema-kaca .kepala{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.45)}

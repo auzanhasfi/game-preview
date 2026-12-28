@@ -1,7 +1,7 @@
 /* Hayat Bintang: kelahiran, keseimbangan dan pengakhiran bintang (Sains Tingkatan 2) */
-import {mula,T,bola,jisim,sinar,bunyi,label} from '../_kit/kit.js';
+import {mula,T,bola,jisim,sinar,bunyi,label} from '../_kit/kit.js';import {nebula as langitNebula} from '../_kit/benda.js';import {lubangHitam} from '../_kit/angkasa.js';
 let s;
-function langit(k){const p=new Float32Array(2100);for(let i=0;i<700;i++){const a=Math.random()*6.28,b=Math.acos(Math.random()*2-1),r=45+Math.random()*30;p.set([Math.sin(b)*Math.cos(a)*r,Math.cos(b)*r,Math.sin(b)*Math.sin(a)*r],i*3)}const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));k.tetap.add(new T.Points(g,new T.PointsMaterial({color:'#dfe6ff',size:.17,transparent:true,opacity:.85})))}
+function langit(k){const nb=langitNebula();k.tetap.add(nb);k.nb=nb;const p=new Float32Array(2100);for(let i=0;i<700;i++){const a=Math.random()*6.28,b=Math.acos(Math.random()*2-1),r=45+Math.random()*30;p.set([Math.sin(b)*Math.cos(a)*r,Math.cos(b)*r,Math.sin(b)*Math.sin(a)*r],i*3)}const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));k.tetap.add(new T.Points(g,new T.PointsMaterial({color:'#dfe6ff',size:.17,transparent:true,opacity:.85})))}
 const FS=`varying vec3 n;varying vec3 p;uniform float t;uniform vec3 w;uniform vec3 w2;
 float h(vec3 q){return fract(sin(dot(q,vec3(12.9,78.2,37.7)))*43758.5);}
 float ns(vec3 q){vec3 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -14,9 +14,9 @@ const RUPA={
  gergasi:()=>suria(.8,'#ff8a4a','#c22f14'),super:()=>suria(.92,'#ff6a4a','#a01616'),
  kerdil:()=>suria(.2,'#ffffff','#b8d8ff'),
  supernova(){const g=new T.Group;awan(g,['#ffd45e','#ff6a4a','#8fd0ff','#ffffff'],18,.8,.8,.4);for(let i=0;i<10;i++){const q=sinar('#ffe9b0',1.5,0,0,0,.6);q.scale.set(.09,2.2,1);q.material.rotation=i*Math.PI/10;g.add(q)}g.add(sinar('#ffffff',1.2));return g},
- lubang(){const g=new T.Group;const c=new T.Mesh(new T.RingGeometry(.42,.82,64),new T.MeshBasicMaterial({color:'#ffb45e',side:T.DoubleSide,transparent:true,opacity:.85}));c.rotation.x=-1.25;const d=new T.Mesh(new T.RingGeometry(.38,.45,64),new T.MeshBasicMaterial({color:'#fff0cf'}));d.position.z=.02;g.add(sinar('#ff9a4a',2.6,0,0,-.3,.5),new T.Mesh(new T.SphereGeometry(.38,32,24),new T.MeshBasicMaterial({color:'#000'})),c,d);return g}};
+ lubang(){const g=lubangHitam(.24,{cakera:1,luar:3.6});g.rotation.set(.32,0,-.25);g.userData.lh=1;return g}};
 const NM={nebula:'Nebula',suria:'Bintang seperti Matahari',biru:'Bintang besar',gergasi:'Gergasi merah',super:'Supergergasi merah',kerdil:'Kerdil putih',supernova:'Supernova',lubang:'Lohong hitam'};
-const kemasSuria=(k,t)=>k.grup.traverse(o=>{if(o.userData.m?.uniforms)o.userData.m.uniforms.t.value=t});
+const kemasSuria=(k,t)=>{k.grup.traverse(o=>{if(o.userData.lh)o.userData.tik(t);else if(o.userData.m?.uniforms)o.userData.m.uniforms.t.value=t});if(k.nb)k.nb.material.uniforms.t.value=t};
 /* tahap 1 */
 const kumpul={arah:'Tarik awan gas ke tengah',kecil:'Graviti mengumpulkan gas dan debu di dalam nebula',mula(k){s={gas:[],n:0};k.bingkai(8,9,{p:[0,0,0],sudut:0});const l=new T.Group;awan(l,['#7a4cff','#ff5aa8','#3f7bff'],22,4,4,.13);l.position.z=-3;k.grup.add(l);s.t=suria(.5,'#ffd45e','#d8551a');s.t.scale.setScalar(.25);k.grup.add(s.t);
   const W=innerWidth/innerHeight<1?3:4;for(let i=0;i<10;i++){const a=i/10*6.28+.3,g=new T.Group;awan(g,['#8fb4ff','#ff9fd0','#9ff0ff'],5,.25,.8,.5);const r=.86+(i%3)*.12;g.position.set(Math.cos(a)*W*r,Math.sin(a)*3.6*r,0);g.add(new T.Mesh(new T.SphereGeometry(.62,8,6),new T.MeshBasicMaterial({visible:false})));g.userData={a:i};k.grup.add(g);k.sentuh.push(g);s.gas.push(g)}},
@@ -35,7 +35,7 @@ const imbang={arah:'Tahan butang untuk melawan graviti',kecil:'Kekalkan bintang 
 const susun=(arah,urut,soalan)=>({arah,kecil:'Tekan mengikut urutan',soalan,mula(k){s={i:0,silap:0,o:{}};const n=urut.length,pt=innerWidth/innerHeight<1;const kol=pt?2:n,br=Math.ceil(n/kol);k.bingkai(kol*2.5+.3,pt?br*2.55+1:4.4,{p:[0,0,0],sudut:0});const ac=urut.map((_,i)=>i);do ac.sort(()=>Math.random()-.5);while(ac[0]===0);
   ac.forEach((x,i)=>{const id=urut[x],g=RUPA[id]();const w=new T.Group;const br2=Math.floor(i/kol),dl=Math.min(kol,n-br2*kol);w.position.set((i%kol-(dl-1)/2)*2.5,((br-1)/2-br2)*2.55+.2,0);w.add(g,new T.Mesh(new T.SphereGeometry(1.05,10,8),new T.MeshBasicMaterial({visible:false})));w.userData={id,g};k.grup.add(w);k.sentuh.push(w);s.o[id]=w})},
  tekan(k,o){const id=o.userData.id;if(o.userData.siap)return;if(id!==urut[s.i]){s.silap++;bunyi.salah();k.kata(NM[id]+' belum lagi.');return}o.userData.siap=true;s.i++;bunyi.nota(330*2**(s.i/6),.3,'triangle',.12,400*2**(s.i/6));k.lantun(o.userData.g,1.2);const l=label(s.i+'. '+NM[id],{saiz:NM[id].length>18?.24:.29});l.position.set(o.position.x,o.position.y-1.12,1);k.grup.add(l);if(s.i===urut.length)k.menang(s.silap===0)},
- kemas(k,dt,t){kemasSuria(k,t);Object.values(s.o).forEach((o,i)=>{o.userData.g.position.y=Math.sin(t*1.1+i*1.7)*.07;if(o.userData.id==='lubang')o.userData.g.children[2].rotation.z=t})},
+ kemas(k,dt,t){kemasSuria(k,t);Object.values(s.o).forEach((o,i)=>{o.userData.g.position.y=Math.sin(t*1.1+i*1.7)*.07;})},
  async auto(k,jeda){for(const id of urut){this.tekan(k,s.o[id]);await jeda(260)}}});
 /* Teroka bebas: ubah jisim bintang, lihat warna, suhu, hayat dan pengakhirannya */
 const JD=[[.2,3200,1000,'#ff6a3d','merah'],[.5,3800,60,'#ff8a4a','merah'],[.8,5200,20,'#ffb04a','jingga'],[1,5800,10,'#ffd45e','kuning'],[1.4,6700,3.5,'#fff0b8','putih kekuningan'],[2.1,8500,1.2,'#f2f5ff','putih'],[5,15000,.1,'#bcd4ff','biru keputihan'],[10,22000,.025,'#94bbff','biru'],[16,30000,.012,'#7fabff','biru'],[30,37000,.006,'#6a9bff','biru']];

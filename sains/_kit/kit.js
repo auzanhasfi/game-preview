@@ -1,6 +1,7 @@
 /* Kit bersama Makmal Sains 3D: pentas three.js, kamera, sentuhan, bunyi, soalan dan bintang.
    Setiap game hanya menulis dunia dan peraturannya sendiri. */
 import * as T from './three.module.js';
+import {kubahStudio} from './buku.js';
 export {T};
 const IK={balik:'<path d="M19 12H5M11 6l-6 6 6 6"/>',bunyi:'<path d="M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',senyap:'<path d="M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"/>',ulang:'<path d="M4 4v6h6M20 12a8 8 0 1 1-2.3-5.6L20 9"/>',bintang:'<path d="m12 2.5 2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.4 6 20.8l1.400-6.7-5-4.600 6.700-.8z"/>'};
 const svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IK[n]+'</svg>';
@@ -14,14 +15,14 @@ function nota(f,d=.14,j='sine',v=.12,ke=f,tunda=0){if(senyap)return;try{ac=ac||n
 export const bunyi={nota,klik:()=>nota(520,.07,'triangle',.1,680),betul:()=>[523,659,784].forEach((f,i)=>nota(f,.2,'triangle',.11,f,i*.07)),salah:()=>nota(200,.24,'sine',.14,130),menang:()=>[392,523,659,784,1047].forEach((f,i)=>nota(f,.32,'triangle',.1,f,i*.09))};
 
 /* pembantu bentuk */
-export const bahan=(w,o={})=>new T.MeshStandardMaterial({color:w,roughness:.62,metalness:.02,...o});
+export const bahan=(w,o={})=>new T.MeshPhysicalMaterial({color:w,roughness:.42,metalness:0,clearcoat:o.transparent?0:.5,clearcoatRoughness:.22,...o});
 export function jisim(g,m,x=0,y=0,z=0,o={}){const n=new T.Mesh(g,m.isMaterial?m:bahan(m));n.position.set(x,y,z);n.castShadow=o.bayang!==false;n.receiveShadow=o.terima!==false;return n}
 export function kotak(w,h,d,m,x,y,z,r=.08){r=Math.min(r,w/2.01,d/2.01,h/2.01);const s=new T.Shape(),a=w/2-r,b=d/2-r,e=r;
  s.moveTo(-a,-b-e);s.lineTo(a,-b-e);s.quadraticCurveTo(a+e,-b-e,a+e,-b);s.lineTo(a+e,b);s.quadraticCurveTo(a+e,b+e,a,b+e);s.lineTo(-a,b+e);s.quadraticCurveTo(-a-e,b+e,-a-e,b);s.lineTo(-a-e,-b);s.quadraticCurveTo(-a-e,-b-e,-a,-b-e);
  const v=Math.min(r*.6,h*.3),g=new T.ExtrudeGeometry(s,{depth:h-2*v,bevelEnabled:true,bevelThickness:v,bevelSize:v,bevelOffset:-v,bevelSegments:3,curveSegments:5});g.rotateX(-Math.PI/2);g.translate(0,-h/2+v,0);return jisim(g,m,x,y,z)}
-export const bola=(r,m,x,y,z)=>jisim(new T.SphereGeometry(r,32,22),m,x,y,z);
-export const silinder=(a,b,h,m,x,y,z,s=32)=>jisim(new T.CylinderGeometry(a,b,h,s),m,x,y,z);
-export function tiub(p,r,m,n=60){const c=new T.CatmullRomCurve3(p.map(q=>new T.Vector3(...q)));const g=jisim(new T.TubeGeometry(c,n,r,12),m);g.userData.lengkung=c;return g}
+export const bola=(r,m,x,y,z)=>jisim(new T.SphereGeometry(r,44,32),m,x,y,z);
+export const silinder=(a,b,h,m,x,y,z,s=48)=>jisim(new T.CylinderGeometry(a,b,h,s),m,x,y,z);
+export function tiub(p,r,m,n=60){const c=new T.CatmullRomCurve3(p.map(q=>new T.Vector3(...q)));const g=jisim(new T.TubeGeometry(c,n,r,20),m);g.userData.lengkung=c;return g}
 let texS=null;function texSinar(){if(texS)return texS;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,255,255,.5)');g.addColorStop(.45,'rgba(255,255,255,.17)');g.addColorStop(.72,'rgba(255,255,255,.04)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return texS=new T.CanvasTexture(c)}
 export function sinar(w,s,x=0,y=0,z=0,o=1){const p=new T.Sprite(new T.SpriteMaterial({map:texSinar(),color:w,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));p.scale.setScalar(s);p.position.set(x,y,z);return p}
 export function label(teks,o={}){const c=document.createElement('canvas'),x=c.getContext('2d'),f='700 56px Gabarito, Figtree, sans-serif';x.font=f;const w=Math.ceil(x.measureText(teks).width)+56;c.width=w;c.height=92;x.font=f;if(o.latar!==null){x.fillStyle=o.latar||'rgba(255,255,255,.94)';x.beginPath();x.roundRect(0,0,w,92,34);x.fill()}x.fillStyle=o.warna||'#1b2233';x.textAlign='center';x.textBaseline='middle';x.fillText(teks,w/2,49);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const p=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false,toneMapped:false}));const s=o.saiz||.42;p.scale.set(s*w/92,s,1);p.renderOrder=20;return p}
@@ -35,8 +36,8 @@ export function mula(def){
  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){lapis.className='lapis on mula';lapis.innerHTML='<div class="isi"><h2>Pelayar ini belum menyokong 3D</h2><p>Cuba buka dengan Chrome, Edge atau Safari versi terkini.</p></div>';return}
  R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;document.body.prepend(R.domElement);
  const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,200);
- S.add(new T.HemisphereLight(def.cahaya?.langit||'#ffffff',def.cahaya?.tanah||'#6b6480',def.cahaya?.kuat??1.5));
- const mt=new T.DirectionalLight(def.cahaya?.matahari||'#fff1d8',def.cahaya?.terus??2.2);mt.position.set(-5,11,6);mt.castShadow=true;mt.shadow.mapSize.set(1024,1024);Object.assign(mt.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:40});mt.shadow.bias=-.0006;mt.shadow.normalBias=.03;mt.shadow.radius=5;S.add(mt,mt.target);
+ C.layers.enable(1);S.environment=kubahStudio(R,!def.cerah);S.environmentIntensity=def.cahaya?.pantul??.6;S.add(new T.HemisphereLight(def.cahaya?.langit||'#ffffff',def.cahaya?.tanah||'#6b6480',(def.cahaya?.kuat??1.5)*.6));const tb=new T.DirectionalLight(def.cahaya?.tepi||'#cfe0ff',def.cahaya?.pantul!==undefined?def.cahaya.pantul*1.5:1);tb.position.set(7,5,-9);S.add(tb);
+ const mt=new T.DirectionalLight(def.cahaya?.matahari||'#fff1d8',def.cahaya?.terus??2.2);mt.position.set(-5,11,6);mt.castShadow=true;mt.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);Object.assign(mt.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:40});mt.shadow.bias=-.0006;mt.shadow.normalBias=.03;mt.shadow.radius=5;S.add(mt,mt.target);
  const k={T,S,C,R,matahari:mt,tetap:new T.Group(),grup:new T.Group(),sentuh:[],keadaan:'mula',idx:0,masa:0,skor:[]};S.add(k.tetap,k.grup);
 
  /* kamera: dunia selebar w dan setinggi h sentiasa muat di antara bar atas dan bawah */
@@ -44,10 +45,12 @@ export function mula(def){
  k.bingkai=(w,h,o={})=>{bk={w,h,p:o.p||[0,0,0],sudut:o.sudut??50,putar:o.putar??0}};
  function kamera(dt){const W=innerWidth,H=innerHeight,mu=k.keadaan==='mula',sisi=mu&&W>H*1.15,tepi=!mu&&H<=520&&W>H*1.3,at=mu?20:62,bw=mu?(sisi?20:Math.min(H*.6,($('.isi',lapis)?.offsetHeight||0)+24)):tepi?8:Math.min(H*.5,elBawah.offsetHeight+10),f=Math.max(110,H-at-bw),wx=sisi?W*.56:tepi?W*.56:W;C.aspect=W/H;const tn=Math.tan(C.fov*Math.PI/360)*2,d=Math.max(bk.h*H/f,bk.w*H/wx)/tn,a=bk.sudut*Math.PI/180,b=bk.putar*Math.PI/180;
   const t=new T.Vector3(...bk.p),p=new T.Vector3(Math.sin(b)*Math.cos(a)*d,Math.sin(a)*d,Math.cos(b)*Math.cos(a)*d).add(t),l=baru?1:1-Math.exp(-dt*(k.kejar||5));cp.lerp(p,l);ct.lerp(t,l);baru=false;C.position.copy(cp);C.lookAt(ct);gx+=((sisi?-W*.22:tepi?W*.21:0)-gx)*l;gy+=((H/2-(at+f/2))-gy)*l;C.setViewOffset(W,H,gx,gy,W,H)}
- function saiz(){R.setSize(innerWidth,innerHeight,false);baru=true}addEventListener('resize',saiz);
+ /* peranti perlahan: jika bingkai lazim melebihi 30 ms, kecilkan resolusi berperingkat; jika lancar semula, naikkan (paling banyak 4 kali) */
+ let skala=1,tj=0,lancar=0,naik=0;const bk_=[];function jimat(ms){const d=ms-tj;tj=ms;if(d>0&&d<400)bk_.push(d);if(bk_.length<50)return;const t=bk_.sort((a,b)=>a-b)[25];bk_.length=0;if(t>30){lancar=0;if(skala>.5){skala=Math.max(.5,skala*.8);saiz()}}else if(skala<1&&t<19&&++lancar>4&&naik<4){lancar=0;naik++;skala=Math.min(1,skala*1.25);saiz()}}
+ function saiz(){R.setPixelRatio(Math.min(devicePixelRatio||1,1.75)*skala);R.setSize(innerWidth,innerHeight,false);baru=true}addEventListener('resize',saiz);
 
  /* sentuhan */
- const ray=new T.Raycaster(),v2=new T.Vector2();
+ const ray=new T.Raycaster(),v2=new T.Vector2();ray.layers.enableAll();
  const arahRay=e=>{v2.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(v2,C)};
  k.titikDi=(e,y=0)=>{arahRay(e);const p=new T.Vector3();return ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-y),p)};
  const tahap=()=>k.bebas?def.teroka:def.tahap[k.idx];
@@ -94,7 +97,7 @@ export function mula(def){
  $('#bUlang').onclick=()=>{if(k.keadaan==='main'||k.keadaan==='hasil'||k.keadaan==='soalan'){bunyi.klik();k.bebas?k.mulaBebas():k.mulaTahap(k.idx)}};
 
  /* gelung */
- let l=performance.now();function gelung(n){requestAnimationFrame(gelung);const dt=Math.min(.05,(n-l)/1000);l=n;if(document.hidden)return;langkah(dt)}
+ let l=performance.now();function gelung(n){requestAnimationFrame(gelung);const dt=Math.min(.05,(n-l)/1000);l=n;if(document.hidden)return;jimat(n);langkah(dt)}
  function langkah(dt){k.masa+=dt;for(const a of [...gerak]){a.t+=dt;const u=Math.min(1,a.t/a.d);a.fn(u);if(u>=1){gerak.splice(gerak.indexOf(a),1);a.siap?.()}}
   btr=btr.filter(b=>{b.t+=dt;b.v.y-=9*dt;b.o.position.addScaledVector(b.v,dt);b.m.opacity=Math.max(0,1-b.t/1.1);if(b.t>1.1){S.remove(b.o);return false}return true});
   tahap().kemas?.(k,dt,k.masa);def.kemas?.(k,dt,k.masa);kamera(dt);R.render(S,C)}

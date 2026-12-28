@@ -1,6 +1,6 @@
 # Makmal Sains 3D
 
-46 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
+47 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
 
 - `_kit/kit.js` : pentas 3D, kamera yang muat di semua skrin, sentuhan, bunyi sintesis, soalan, bintang, kemajuan.
 - `<topik>/game.js` : dunia 3D, mod `teroka` (tanpa menang atau kalah) dan `tahap` (pelajaran + satu soalan).
@@ -70,7 +70,18 @@ Ujian: `__buku.auto()` menyelesaikan langkah semasa melalui peraturan sebenar; `
 | Ladang Kilat | Sains T2M 7.1, 10.1 | kaca | Lightning Farm |
 | Sihir Tiga Jirim | Sains T5 8.1, 8.2 | kaca | Spell VFX Pack |
 | Tingkap Kaca Warna | Matematik T2 11.2, 11.3, 11.4, 11.6 | kaca | Stained Glass |
+| Lukisan Rata Nampak Dalam | PSV T6: unsur seni ruang, bentuk dan ton | kaca | How Can a Flat Painting Look Deep? |
 
 Kod DSKP diambil daripada ringkasan standard yang ada, belum disemak baris demi baris dengan PDF rasmi. Bahagian yang melebihi DSKP ditanda "Pengayaan" di skrin.
+
+## Mesin 3D (28 Dis 2026)
+
+Semua 47 topik dibina semula dengan bahan nyata: pantulan studio, logam, cat berkilat, kaca, kulit, kayu dan batu.
+
+- `buku.js` : enjin buku dan panggung penuh. Bahan `cat`, `cat2`, `logam`, `kaca`, `pendar`; cahaya mekar; garis tinta hanya untuk topik bertinta.
+- `kit.js` : enjin permainan bertahap (8 topik asal). Pantulan studio yang sama.
+- `alat.js` tokoh, pokok, gugus instansi. `model.js` tayar, api, bilah. `kenderaan.js` kereta dan pesawat. `badan.js` badan, peparu, jantung, rusuk. `angkasa.js` bumi, matahari, lubang hitam. `benda.js` organ, lori, brek cakera, gua, alat tenaga, nebula. `robot.js` robot timah. `pentas.js` meja, pulau, galeri. `tekstur.js` tekstur dilukis dalam kanvas.
+
+Tiada fail model atau gambar luar. Semua bentuk dan tekstur dikira dalam pelayar.
 
 Ilham topik: iamtechartist.com/demos. Semua kod, model, teks dan bunyi di sini dibuat sendiri; tiada fail, teks atau lagu dari laman itu digunakan.

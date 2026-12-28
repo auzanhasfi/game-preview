@@ -1,4 +1,5 @@
 const T=[
+['lukisan-dalam','Lukisan Rata Nampak Dalam','Titik lenyap, saiz, ton dan titik warna','Tahun 6',3,'Seni'],
 ['kapal-terbang','Bagaimana Kapal Terbang Terbang','Empat daya, sayap, pegun dan membelok','Tingkatan 5',3,'Fizik'],
 ['enjin-jet','Enjin Jet','Pemampat, api, turbin dan tujahan','Tingkatan 4',3,'Fizik'],
 ['pesawat-penumpang','Di Dalam Pesawat Penumpang','Imbas sinar-X, tekanan kabin dan kepak','Tingkatan 5',3,'Fizik'],
