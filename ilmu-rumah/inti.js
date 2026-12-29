@@ -39,7 +39,7 @@ function gulungan(L,P){
 
 function bersih(){urut++;hal?.lepas?.forEach(f=>f());hal=null;bunyi.hentikan();app.innerHTML='';app.append(Object.assign(el('div'),{id:'cetak'}));isiCetak()}
 const BARIS=['Keran induk air','Kotak MCB','Katup atau regulator gas','Pemanas air','Keran paling tinggi','Detektor dinding','Leher angsa dibersihkan','Alarm asap diuji'];
-function isiCetak(){const c=$('#cetak');if(c)c.innerHTML=`<h1>Rumahku dalam satu halaman</h1><table>${BARIS.map((b,i)=>`<tr><th>${i+1}. ${b}</th><td>${(baca('catat-'+i)||'').replace(/[<&]/g,m=>m==='<'?'&lt;':'&amp;')||'……………………………………'}</td></tr>`).join('')}</table><p>${negara==='id'?'Darurat: 112. Pemadam kebakaran: 113. PLN: 123.':'Kecemasan dan bomba: 999. TNB: 15454.'}</p>`}
+function isiCetak(){const c=$('#cetak');if(c)c.innerHTML=`<h1>Rumahku dalam satu halaman</h1><table>${BARIS.map((b,i)=>`<tr><th>${i+1}. ${b}</th><td>${(baca('catat-'+i)||'').replace(/[<&]/g,m=>m==='<'?'&lt;':'&amp;')||'……………………………………'}</td></tr>`).join('')}</table><p>${negara==='id'?'Pemadam kebakaran: 113. PLN: 123. Darurat: 112 (belum aktif di semua daerah, tanyakan nomor setempat).':'Kecemasan dan bomba: 999. TNB (Semenanjung): 15454.'}</p>`}
 
 function depan(){
  bersih();document.title='Ilmu di Balik Dinding | Edu Game Labs';
