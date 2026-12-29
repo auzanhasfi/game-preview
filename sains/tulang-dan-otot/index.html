@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tulang dan Otot 3D | Makmal Sains 3D</title>
+<meta name="description" content="Dua belas pelajaran 3D tentang rangka, sendi dan otot manusia. Lukis dengan kapur merah dan rangka mula bergerak. Aras sekolah (DSKP) dan aras universiti.">
+<link rel="icon" href="../_kit/ikon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#efe6d2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="c" aria-label="Rangka manusia 3D"></canvas>
+<canvas id="kapur" aria-hidden="true"></canvas>
+<div id="tanda" aria-hidden="true"></div>
+<main id="kata" hidden>
+  <div class="baris"><button id="pel" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="senarai"><span></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button><div id="aras" role="group" aria-label="Aras"><button type="button" data-a="s">Sekolah</button><button type="button" data-a="u">Universiti</button></div></div>
+  <div id="senarai" role="menu" hidden></div>
+  <h1 id="tajuk"></h1>
+  <div id="badan"><p id="teks"></p><p id="buat" aria-live="polite"></p><p id="petua" role="status" hidden></p><div id="alatan"></div><p id="kod"></p></div>
+  <button id="lagi" type="button" aria-expanded="false">Baca penuh</button>
+</main>
+<div id="bawah" hidden>
+  <nav id="langkah" aria-label="Langkah"><button id="balik" type="button" class="bulat" aria-label="Langkah sebelum"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></button><div id="titik"></div><button id="terus" type="button" class="pil"><span>Seterusnya</span><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button><button id="tunjuk" type="button" class="pil"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg><span>Tunjukkan</span></button></nav>
+  <div id="dulang" role="toolbar" aria-label="Alat"><button type="button" data-alat="kapur" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="m4 16 1-4 8.500-8.500 3 3L8 15z M12 5l3 3"/></svg><span>Kapur</span></button><button type="button" data-alat="putar" aria-pressed="false"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8" ry="3.200"/><path d="M10 2c4 0 4 16 0 16S6 2 10 2"/></svg><span>Putar 3D</span></button><i></i><button id="ulang" type="button" aria-label="Ulang langkah ini"><svg viewBox="0 0 20 20"><path d="M4 9a6 6 0 1 1 1.500 5M4 4v5h5"/></svg></button><button id="bunyi" type="button" aria-label="Bunyi"><svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8z"/><path class="on" d="M13 7.500c1.500 1.500 1.500 3.500 0 5M15.300 5.500c2.500 2.500 2.500 6.500 0 9"/><path class="off" d="m13 8 4 4m0-4-4 4"/></svg></button></div>
+</div>
+<section id="kuiz" hidden aria-label="Latihan"></section>
+<footer id="kredit">Model: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (dipermudah)<br>© 2026 Edugame Labs</footer>
+<div id="muat"><div><svg id="logo" viewBox="0 0 120 120" aria-hidden="true"><g><path d="M38 86c-9 9-24 0-20-11-10-5-4-21 8-18l31-31c-3-12 13-18 18-8 11-4 20 11 11 20-9 9-13 6-18 11L49 68c-5 5-2 9-11 18z"/><path d="M34 78l8-8M76 36l9-7M30 66l5 1M66 30l1 5" /></g></svg><p class="jd">Tulang dan Otot</p><p class="sb">Makmal Sains 3D · Edugame Labs</p><div class="br"><i></i></div><div class="ms" hidden><button id="masuk" type="button">Masuk</button><button id="senyap" type="button">Masuk tanpa bunyi</button></div><p id="ralat" hidden></p></div></div>
+<script type="module" src="main.js"></script>
+<noscript>Pelajaran ini memerlukan JavaScript.</noscript>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Makmal Sains 3D
 
-47 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
+48 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
 
 - `_kit/kit.js` : pentas 3D, kamera yang muat di semua skrin, sentuhan, bunyi sintesis, soalan, bintang, kemajuan.
 - `<topik>/game.js` : dunia 3D, mod `teroka` (tanpa menang atau kalah) dan `tahap` (pelajaran + satu soalan).
@@ -82,6 +82,15 @@ Semua 47 topik dibina semula dengan bahan nyata: pantulan studio, logam, cat ber
 - `kit.js` : enjin permainan bertahap (8 topik asal). Pantulan studio yang sama.
 - `alat.js` tokoh, pokok, gugus instansi. `model.js` tayar, api, bilah. `kenderaan.js` kereta dan pesawat. `badan.js` badan, peparu, jantung, rusuk. `angkasa.js` bumi, matahari, lubang hitam. `benda.js` organ, lori, brek cakera, gua, alat tenaga, nebula. `robot.js` robot timah. `pentas.js` meja, pulau, galeri. `tekstur.js` tekstur dilukis dalam kanvas.
 
-Tiada fail model atau gambar luar. Semua bentuk dan tekstur dikira dalam pelayar.
+Kecuali Tulang dan Otot (lihat bawah), tiada fail model atau gambar luar. Semua bentuk dan tekstur dikira dalam pelayar.
 
 Ilham topik: iamtechartist.com/demos. Semua kod, model, teks dan bunyi di sini dibuat sendiri; tiada fail, teks atau lagu dari laman itu digunakan.
+
+## Tulang dan Otot
+
+Enjin sendiri di `tulang-dan-otot/`: 12 pelajaran, 40 soalan, dua aras (sekolah dan universiti). `enjin.js` pentas ukiran, `pelajaran.js` isi, `soalan.js` latihan.
+
+- Model: `model/rangka.bin.gz` diterbitkan daripada BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0. Dipermudah dan diberi sendi dengan `alat/bina_model.py`. Kredit di skrin mesti kekal.
+- DSKP: Sains Tahun 5 2.1, Sains Tingkatan 4 Bab 6, Biologi Tingkatan 4 Bab 14. Kod setakat bab, belum disemak dengan PDF rasmi. Selebihnya ditanda "Pengayaan".
+- Universiti: UM MBBS MIA1001, UM Sains Sukan VIB1103, UiTM SPS213 dan SPS260 (UiTM daripada ringkasan carian sahaja).
+- Ujian: `__to.buka(pelajaran, langkah)` kemudian `__to.auto()`.
