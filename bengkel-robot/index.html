@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bengkel Robot: 5 permainan robotik</title>
+<meta name="description" content="Lima permainan 3D untuk membina, menghidupkan, memberi penglihatan, menggerakkan dan melatih robot. RBT KSSM hingga aras universiti.">
+<meta name="theme-color" content="#1f6f5b">
+<link rel="icon" href="_kit/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--kertas:#fbfaf3;--dakwat:#13271f;--samar:#51635b;--garis:#d3d3c0;--alas:#1f6f5b;--kuning:#ffc233}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--dakwat);font:18px/1.5 Overpass,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:var(--alas);color:#fbfaf3;background-image:linear-gradient(rgba(214,240,220,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(214,240,220,.13) 1px,transparent 1px);background-size:32px 32px;padding:20px 0 56px}
+header a{color:inherit;font-weight:600;display:inline-block;padding:10px 0}
+h1{font-size:clamp(44px,8vw,84px);line-height:.95;letter-spacing:-.03em;font-weight:800;margin:36px 0 18px}
+header p{max-width:54ch;margin:0;font-size:20px;line-height:1.45}
+ol.p{list-style:none;margin:0;padding:12px 0 24px}
+ol.p>li{border-bottom:1px solid var(--garis)}
+ol.p a{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;padding:28px 0;color:inherit;text-decoration:none;align-items:center}
+ol.p img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:6px}
+h2{font-size:32px;line-height:1.05;letter-spacing:-.015em;margin:0 0 8px;font-weight:800}
+ol.p a:hover h2{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--kuning);text-underline-offset:5px}
+ol.p p{margin:0 0 8px;max-width:58ch}
+.m{color:var(--samar);font-size:16px}
+.main{display:inline-block;margin-top:6px;background:var(--kuning);border:2px solid var(--dakwat);border-radius:6px;padding:9px 20px 6px;font-weight:700;line-height:1.3}
+.b{margin-left:14px;font-weight:600;font-size:16px}
+:focus-visible{outline:3px solid #1f5fa8;outline-offset:3px}
+section{padding:24px 0 8px}
+section h2{font-size:26px;margin-bottom:12px}
+.t{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 9px 0;border-bottom:1px solid var(--garis)}
+section p,section li{max-width:70ch}
+section a{color:#17507f}
+footer{padding:24px 0 56px;color:var(--samar);font-size:16px}
+@media (max-width:700px){.w{padding:0 18px}header{padding-bottom:36px}h1{margin-top:20px}ol.p a{grid-template-columns:1fr;gap:16px;padding:22px 0}h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="../">Kembali ke semua permainan</a><h1>Bengkel Robot</h1><p>Lima permainan, satu robot. Bina kotak gearnya, hidupkan litarnya, beri ia mata, gerakkan lengannya, kemudian ajar ia belajar sendiri. Setiap permainan ada enam tahap, dari Tingkatan 2 hingga universiti.</p></div></header>
+<main class="w">
+<ol class="p" id="p"></ol>
+<section><h2>Padanan kurikulum</h2>
+<div class="t"><table><thead><tr><th>Permainan</th><th>Aras sekolah</th><th>Aras universiti</th></tr></thead><tbody>
+<tr><td>Kotak Gear</td><td>RBT Tingkatan 2, 2.2 Reka Bentuk Mekanikal: 2.2.1, 2.2.2, 2.2.4, 2.2.5</td><td>Gear majmuk, tork dan kecekapan (topik umum mekatronik)</td></tr>
+<tr><td>Papan Litar</td><td>RBT Tingkatan 2, 2.3 Reka Bentuk Elektrik dan 2.4 Reka Bentuk Elektronik: 2.3.1 hingga 2.3.3, 2.4.5 hingga 2.4.7</td><td>Antara muka mikropengawal dan pemacu motor (UniKL MSI, kursus pendek EEA)</td></tr>
+<tr><td>Mata Robot</td><td>RBT Tingkatan 3, 1.1 Reka Bentuk Mekatronik: 1.1.2, 1.1.3, 1.1.7</td><td>Computer Vision and Pattern Recognition (UM), pembelajaran mesin</td></tr>
+<tr><td>Lengan Kilang</td><td>RBT Tingkatan 3, 1.1 Reka Bentuk Mekatronik: 1.1.2 hingga 1.1.4, 1.1.7</td><td>Kinematik lengan robot (USM EEM343), perancangan gerakan</td></tr>
+<tr><td>Latih Robot</td><td>Pengayaan. Topik ini melebihi DSKP</td><td>Pembelajaran pengukuhan (UiTM CSC583), Autonomous Robots (UM)</td></tr>
+</tbody></table></div>
+<p>Kod Tingkatan 2 disemak dengan Rancangan Pelajaran Tahunan 2024/2025 yang dikongsi guru. Kod Tingkatan 3 mengikut susunan kandungan buku teks. Kedua-duanya belum disemak dengan PDF DSKP rasmi. Kursus universiti dipadankan daripada senarai kursus dan ringkasan awam, bukan silabus penuh, jadi pensyarah perlu menyemaknya dahulu.</p></section>
+<section><h2>Alat sebenar di sebalik permainan</h2>
+<p>Susunan lima peringkat ini diilhamkan oleh 20 projek sumber terbuka robotik. Tiada kod, model atau gambar daripada projek itu digunakan di sini; semuanya ditulis semula secara ringkas untuk pelayar. Setiap tahap yang selesai menunjukkan alat sebenar yang membuat kerja yang sama.</p>
+<p id="alat"></p></section>
+</main>
+<footer class="w">Simulasi menggunakan pengiraan sebenar yang dipermudah. Nilai motor, geseran dan komponen ialah contoh. Kemajuan disimpan dalam pelayar ini sahaja.</footer>
+<script>
+const P=[['gear','Bina: Kotak Gear','Pasang gear pada papan supaya robot bergerak ke arah yang betul, cukup laju, dan cukup kuat untuk mendaki.','RBT Tingkatan 2 dan universiti'],['litar','Hidupkan: Papan Litar','Lukis jejak tembaga, pilih perintang dan atur cara mikropengawal. Voltan setiap jejak dikira dan diwarnakan.','RBT Tingkatan 2 dan universiti'],['mata','Lihat: Mata Robot','Laras kamera di atas tali sawat supaya robot mengutip tomato yang betul: warna, luas, kedalaman, kemudian pembelajaran mesin.','RBT Tingkatan 3 dan universiti'],['lengan','Gerak: Lengan Kilang','Gerakkan sendi, rakam atur cara, kira kinematik songsang dan rancang laluan tanpa melanggar halangan.','RBT Tingkatan 3 dan universiti'],['latih','Belajar: Latih Robot','Beri ganjaran dan lihat robot belajar daripada kesilapannya, termasuk apabila ia mencari jalan untuk menipu.','Pengayaan sekolah dan universiti']];
+let s={};try{s=JSON.parse(localStorage.getItem('bengkel-robot')||'{}')}catch(e){}
+document.getElementById('p').innerHTML=P.map(([i,t,d,k])=>{const b=Object.values(s[i]||{}).reduce((a,v)=>a+v,0);return `<li><a href="${i}/"><img src="${i}/sampul.jpg" alt="" width="800" height="500"><div><h2>${t}</h2><p>${d}</p><p class="m">${k}</p><span class="main">${b?'Sambung':'Main'}</span>${b?`<span class="b">${b} daripada 18 bintang</span>`:''}</div></a></li>`}).join('');
+const A='FreeCAD/FreeCAD KiCad/kicad-source-mirror platformio/platformio-core atopile/atopile zephyrproject-rtos/zephyr espressif/esp-idf micro-ROS/micro_ros_arduino ros-controls/ros2_control opencv/opencv realsenseai/librealsense ultralytics/ultralytics isl-org/Open3D ros2/ros2 ros-navigation/navigation2 moveit/moveit2 PX4/PX4-Autopilot google-deepmind/mujoco isaac-sim/IsaacLab Genesis-Embodied-AI/Genesis huggingface/lerobot'.split(' '),N='FreeCAD,KiCad,PlatformIO,atopile,Zephyr,ESP-IDF,micro-ROS,ros2_control,OpenCV,librealsense,Ultralytics YOLO,Open3D,ROS 2,Nav2,MoveIt 2,PX4,MuJoCo,Isaac Lab,Genesis,LeRobot'.split(',');
+document.getElementById('alat').innerHTML=A.map((a,i)=>`<a href="https://github.com/${a}" target="_blank" rel="noopener">${N[i]}</a>`).join(', ')+'.';
+</script>
+</body>
+</html>
