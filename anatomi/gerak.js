@@ -1,0 +1,25 @@
+// Gerakan tubuh dan pola kerja otot (disederhanakan). Sudut dalam derajat; + pada x = condong ke depan.
+import { THREE } from './mesin.js';
+const D = Math.PI / 180, V = new THREE.Vector3(), mix = (a, b, t) => a + (b - a) * t, hal = x => x * x * (3 - 2 * x), kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pin = (m, L) => { const s = new THREE.Vector3(); for (const [seg, p] of L) s.add(m.titikSeg(seg, V.set(...p)).negate().add(new THREE.Vector3(...p))); return s.divideScalar(L.length); };
+const kurva = (P, t) => { t = ((t % 1) + 1) % 1; for (let i = 0; i < P.length - 1; i++) if (t <= P[i + 1][0]) return mix(P[i][1], P[i + 1][1], hal((t - P[i][0]) / (P[i + 1][0] - P[i][0]))); return P[P.length - 1][1]; };
+const kiri = 'lr';
+export const GERAK = {
+  squat: { lama: 4.2, kam: [2.3, 1.0, 3.6], pose(m, t) {
+      const u = t < .45 ? hal(t / .45) : t < .55 ? 1 : 1 - hal((t - .55) / .45), k = 104 * u, a = 27 * u, p = 34 * u, h = p + k - a, R = { panggul: [p * D, 0, 0], pinggang: [-3 * u * D, 0, 0], dada: [-5 * u * D, 0, 0], kepala: [-24 * u * D, 0, 0] };
+      for (const s of kiri) { const q = s === 'l' ? 1 : -1; R['paha_' + s] = [-h * D, q * 7 * u * D, q * 5 * u * D]; R['betis_' + s] = [k * D, 0, 0]; R['tempurung_' + s] = [k * .55 * D, 0, 0]; R['kaki_' + s] = [-a * D, -q * 5 * u * D, -q * 4 * u * D]; R['lengan_' + s] = [-88 * u * D, 0, q * -6 * u * D]; R['hasta_' + s] = [-12 * u * D, 0, 0]; }
+      m.pose(R, m => pin(m, [['kaki_l', m.J.sendi.kaki_l], ['kaki_r', m.J.sendi.kaki_r]])); const naik = t > .55 && t < .97 ? 1 : .72; return { u, naik }; },
+    aktif: (t, s, { u, naik }) => { const v = u * naik; return { 0: .95 * v, 5: Math.min(1, 1.08 * v), 7: .55 * v, 6: .38 * v, 20: .62 * u, 10: .42 * v, 1: .42 * v, 2: .35 * v, 11: .35 * u * (t < .5 ? 1 : .4), 21: .4 * u, 27: .22 * u, 28: .25 * u, 30: .45 * u }; } },
+  jalan: { lama: 1.5, kam: [3.6, .95, 2.4], pose(m, t) {
+      const H = [[0, 28], [.5, -11], [.62, -4], [.85, 32], [1, 28]], K = [[0, 5], [.14, 17], [.4, 5], [.52, 14], [.72, 62], [.95, 4], [1, 5]], A = [[0, 0], [.08, 6], [.42, -10], [.62, 18], [.78, 2], [1, 0]];
+      const R = { panggul: [3 * D, 6 * Math.cos(t * 6.283) * D, 0], dada: [0, -11 * Math.cos(t * 6.283) * D, 0], kepala: [-3 * D, 5 * Math.cos(t * 6.283) * D, 0] };
+      for (const s of kiri) { const f = (t + (s === 'l' ? 0 : .5)) % 1, h = kurva(H, f), k = kurva(K, f), a = kurva(A, f), c = Math.cos(f * 6.283); R['paha_' + s] = [-(h + 2) * D, 0, 0]; R['betis_' + s] = [k * D, 0, 0]; R['tempurung_' + s] = [k * .55 * D, 0, 0]; R['kaki_' + s] = [a * D, 0, 0]; R['jari_' + s] = [-kl((f - .4) / .15) * kl((.7 - f) / .08) * 26 * D, 0, 0]; R['lengan_' + s] = [22 * c * D, 0, 0]; R['hasta_' + s] = [-(20 - 12 * c) * D, 0, 0]; }
+      m.pose(R, m => { let y = 9; for (const s of kiri) { const j = m.J.sendi['jari_' + s], k = m.J.sendi['kaki_' + s]; for (const [seg, p] of [['jari_' + s, [j[0], 0, j[2] + .045]], ['kaki_' + s, [j[0], 0, j[2]]], ['kaki_' + s, [k[0], 0, k[2] - .045]]]) y = Math.min(y, m.titikSeg(seg, V.set(...p)).y); } return new THREE.Vector3(0, -y, 0); }); return {}; },
+    aktif: (t, s) => { const f = (t + (s === 'r' ? .5 : 0)) % 1, P = (c, l) => { let d = Math.abs(f - c); d = Math.min(d, 1 - d); return Math.exp(-((d / l) ** 2)); }; return { 0: .6 * P(.05, .1), 1: .75 * P(.12, .16), 2: .6 * P(.14, .16), 5: .62 * P(.08, .1) + .2 * P(.95, .06), 6: .65 * P(.95, .1), 10: .95 * P(.42, .13), 11: .7 * P(.02, .08) + .45 * P(.75, .13), 9: .55 * P(.62, .1), 7: .3 * P(.0, .1), 12: .5 * P(.3, .18), 13: .4 * P(.4, .14), 15: .3 * P(.45, .12), 20: .3 * P(.05, .1) + .3 * P(.55, .1), 30: .2 * P(.5, .15) }; } },
+  siku: { lama: 3.2, kam: [1.7, 1.25, 2.6], fokus: [0, 1.2, 0], pose(m, t) { const u = t < .42 ? hal(t / .42) : t < .5 ? 1 : 1 - hal((t - .5) / .5), R = {}; for (const s of kiri) { R['hasta_' + s] = [-122 * u * D, 0, 0]; R['lengan_' + s] = [-9 * u * D, 0, 0]; R['tangan_' + s] = [-10 * u * D, 0, 0]; } m.pose(R); return { u, n: t < .5 ? 1 : .62 }; },
+    aktif: (t, s, { u, n }) => { const v = Math.max(.12, Math.sin(Math.PI * Math.min(1, u * .62 + .02)) ** .8) * n * (u > .02 ? 1 : 0); return { 33: v, 34: .85 * v, 35: .12 * u, 37: .45 * u, 36: .3 * v, 30: .22 * u }; } },
+  jinjit: { lama: 3, kam: [2.2, .8, -3.4], fokus: [0, .72, 0], pose(m, t) { const u = t < .38 ? hal(t / .38) : t < .55 ? 1 : 1 - hal((t - .55) / .45), a = 34 * u, R = { panggul: [1.5 * u * D, 0, 0] }; for (const s of kiri) { R['kaki_' + s] = [a * D, 0, 0]; R['jari_' + s] = [-(a + 1.5 * u) * D, 0, 0]; } m.pose(R, m => pin(m, [['jari_l', m.J.sendi.jari_l], ['jari_r', m.J.sendi.jari_r]])); return { u, n: t < .55 ? 1 : .65 }; },
+    aktif: (t, s, { u, n }) => ({ 10: u * n, 12: .55 * u, 13: .5 * u, 15: .45 * u, 16: .4 * u, 0: .22 * u, 5: .2 * u, 20: .18 * u }) },
+};
+export function terapkanGerak(m, nama, t, kuat = 1) { const g = GERAK[nama], x = g.pose(m, t); const A = { l: g.aktif(t, 'l', x), r: g.aktif(t, 'r', x) }; A[''] = A.l; for (let i = 0; i < m.N; i++) { const b = m.B[i]; if (b.w === 'otot') m.aktif[i] = b.g < 0 ? 0 : (A[b.sisi][b.g] || 0) * kuat; } return A; }
+export const dudukTegak = m => { m.pose(null); m.aktif.fill(0); };

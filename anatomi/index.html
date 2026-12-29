@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14100d">
+<title>Bongkar Tubuh · Anatomi 3D</title>
+<meta name="description" content="Bongkar tubuh manusia otot demi otot dalam 3D, lalu pasang lagi. Film, jelajah, gerak, dan kuis.">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css">
+<script type="importmap">{"imports":{"three":"./pustaka/three.js"}}</script>
+</head>
+<body data-mode="film">
+<div id="panggung" role="application" aria-label="Model tubuh 3D"></div>
+<svg id="garis" aria-hidden="true"></svg><div id="label" aria-hidden="true"></div>
+<div id="muat"><div class="muat-isi"><p id="muat-teks"></p><div class="rel"><i id="muat-bar"></i></div></div></div>
+<header>
+  <a class="balik" href="../" aria-label="Game Preview"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="merek"><h1 data-t="judul"></h1><p data-t="sub"></p></div>
+  <div class="kanan"><div class="bahasa" role="group"><button data-bhs="id">ID</button><button data-bhs="ms">BM</button></div>
+  <button id="bunyi" class="bulat" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path class="gel" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button></div>
+</header>
+<section id="takarir" aria-live="polite"><p></p></section>
+<div id="hitung" aria-hidden="true"><b>0</b><span data-t="lepas"></span></div>
+<section id="tutup"><h2 data-t="judul"></h2><div><button class="utama" id="ke-jelajah" data-t="bongkarSendiri"></button><button class="sepi" id="ulang" data-t="ulang"></button></div></section>
+<section id="p-film" class="kendali"><button id="main" class="bulat besar"><svg viewBox="0 0 24 24"><path class="i-main" d="M8 5l11 7-11 7z"/><path class="i-jeda" d="M8 5v14M16 5v14"/></svg></button><input id="waktu" type="range" min="0" max="66" step="0.01" value="0"><output id="jam">0:00</output></section>
+<section id="p-jelajah" class="panel">
+  <div class="cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="cari" type="search" autocomplete="off"><ul id="hasil" hidden></ul></div>
+  <div class="cip" id="sistem"></div>
+  <label class="geser"><span><b data-t="urai"></b></span><input id="urai" type="range" min="0" max="1" step="0.005" value="0"></label>
+  <label class="geser" id="l-kupas"><span><b data-t="kupas"></b></span><input id="kupas" type="range" min="0" max="1" step="0.005" value="0"></label>
+  <div class="baris" id="pandang"></div>
+  <p class="petunjuk" data-t="ketuk"></p>
+</section>
+<section id="p-gerak" class="panel"><div class="cip" id="gerakan"></div><h3 data-t="aktif"></h3><ul id="aktif"></ul><div class="skala"><span data-t="santai"></span><i></i><span data-t="kuat"></span></div><label class="centang"><input type="checkbox" id="lambat"><span data-t="lambat"></span></label><p class="petunjuk" data-t="catatan"></p></section>
+<section id="p-kuis" class="panel"></section>
+<aside id="kartu" hidden><button class="bulat kecil" id="k-tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2></h2><p class="latin"></p><p class="fungsi"></p><div class="baris"><button class="utama" id="k-pisah"></button><button class="sepi" id="k-sembunyi"></button></div></aside>
+<button id="tampil" class="sepi melayang" hidden data-t="tampil"></button>
+<nav id="mode" role="tablist"><button data-m="film" role="tab" data-t="film"></button><button data-m="jelajah" role="tab" data-t="jelajah"></button><button data-m="gerak" role="tab" data-t="gerak"></button><button data-m="kuis" role="tab" data-t="kuis"></button></nav>
+<a id="sumber" href="lisensi.html" target="_blank" rel="noopener" data-t="sumber"></a>
+<script type="module" src="app.js"></script>
+</body>
+</html>
