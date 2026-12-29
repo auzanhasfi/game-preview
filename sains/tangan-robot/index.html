@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tangan Robot ORCA | Makmal Sains 3D</title>
+<meta name="description" content="Dua belas pelajaran robotik 3D dengan tangan ORCA sumber terbuka: sendi, tendon, kinematik, kawalan PID, penderia dan atur cara. Aras sekolah (RBT) dan universiti.">
+<link rel="icon" href="../_kit/ikon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfe3df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="c" aria-label="Tangan robot 3D. Seret untuk memutar."></canvas>
+<div id="label" aria-hidden="true"></div>
+<main id="panel" hidden>
+  <header><button id="pel" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="senarai"><span></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+  <div id="aras" role="group" aria-label="Aras"><button type="button" data-a="s">Sekolah</button><button type="button" data-a="u">Universiti</button></div>
+  <button id="bunyi" type="button" aria-label="Bunyi" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M9 4 5.500 7.500H3v5h2.500L9 16z"/><path class="on" d="M12.500 7.500a4 4 0 0 1 0 5M15 5a8 8 0 0 1 0 10"/><path class="off" d="m13 8 4 4m0-4-4 4"/></svg></button></header>
+  <div id="senarai" role="menu" hidden></div>
+  <div id="isi" tabindex="-1"></div>
+  <nav id="langkah" aria-label="Langkah"><button id="balik" type="button" class="bulat" aria-label="Langkah sebelum"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></button><div id="titik"></div><button id="tunjuk" type="button" class="pil">Tunjukkan</button><button id="terus" type="button" class="pil">Seterusnya</button></nav>
+</main>
+<footer id="kredit">Model: <a href="https://github.com/orcahand/orcahand_hardware" target="_blank" rel="noopener">ORCA Hand by ORCA Dexterity, Inc.</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (dipermudah). <a href="lesen.html">Lesen</a></footer>
+<div id="muat"><div><p class="jd">Tangan Robot</p><p class="sb">17 sendi, 5 jari, satu tangan yang boleh anda atur cara</p><div class="br"><i></i></div><div class="ms" hidden><button id="masuk" type="button">Mula belajar</button></div><p id="ralat" hidden></p></div></div>
+<script type="module" src="main.js"></script>
+<noscript>Pelajaran ini memerlukan JavaScript.</noscript>
+</body>
+</html>

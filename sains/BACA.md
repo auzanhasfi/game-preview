@@ -1,6 +1,6 @@
 # Makmal Sains 3D
 
-48 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
+49 topik interaktif (Bahasa Melayu): Sains, Fizik, Matematik, RBT dan Komputer, statik, tanpa proses bina. three.js r170 di `_kit/`.
 
 - `_kit/kit.js` : pentas 3D, kamera yang muat di semua skrin, sentuhan, bunyi sintesis, soalan, bintang, kemajuan.
 - `<topik>/game.js` : dunia 3D, mod `teroka` (tanpa menang atau kalah) dan `tahap` (pelajaran + satu soalan).
@@ -82,7 +82,7 @@ Semua 47 topik dibina semula dengan bahan nyata: pantulan studio, logam, cat ber
 - `kit.js` : enjin permainan bertahap (8 topik asal). Pantulan studio yang sama.
 - `alat.js` tokoh, pokok, gugus instansi. `model.js` tayar, api, bilah. `kenderaan.js` kereta dan pesawat. `badan.js` badan, peparu, jantung, rusuk. `angkasa.js` bumi, matahari, lubang hitam. `benda.js` organ, lori, brek cakera, gua, alat tenaga, nebula. `robot.js` robot timah. `pentas.js` meja, pulau, galeri. `tekstur.js` tekstur dilukis dalam kanvas.
 
-Kecuali Tulang dan Otot (lihat bawah), tiada fail model atau gambar luar. Semua bentuk dan tekstur dikira dalam pelayar.
+Kecuali Tulang dan Otot serta Tangan Robot (lihat bawah), tiada fail model atau gambar luar. Semua bentuk dan tekstur dikira dalam pelayar.
 
 Ilham topik: iamtechartist.com/demos. Semua kod, model, teks dan bunyi di sini dibuat sendiri; tiada fail, teks atau lagu dari laman itu digunakan.
 
@@ -94,3 +94,13 @@ Enjin sendiri di `tulang-dan-otot/`: 12 pelajaran, 40 soalan, dua aras (sekolah 
 - DSKP: Sains Tahun 5 2.1, Sains Tingkatan 4 Bab 6, Biologi Tingkatan 4 Bab 14. Kod setakat bab, belum disemak dengan PDF rasmi. Selebihnya ditanda "Pengayaan".
 - Universiti: UM MBBS MIA1001, UM Sains Sukan VIB1103, UiTM SPS213 dan SPS260 (UiTM daripada ringkasan carian sahaja).
 - Ujian: `__to.buka(pelajaran, langkah)` kemudian `__to.auto()`.
+
+## Tangan Robot ORCA
+
+Enjin sendiri di `tangan-robot/`: 12 pelajaran, 26 langkah, 30 soalan, dua aras (sekolah dan universiti). `enjin.js` pentas dan kinematik, `alat3d.js` benda bantu, `graf.js` graf, `pelajaran.js` isi, `soalan.js` latihan.
+
+- Model: `model/tangan.bin.gz` diterbitkan daripada ORCA Hand oleh ORCA Dexterity, Inc.: reka bentuk perkakasan CC BY 4.0, `orcahand_description` MIT. Dipermudah dengan `alat/bina_model.py`. Kredit di skrin dan `lesen.html` mesti kekal.
+- KSSM: RBT Tingkatan 2 (Reka Bentuk Mekanikal, Elektronik) dan RBT Tingkatan 3 (Reka Bentuk Mekatronik), disemak dengan kandungan buku teks, belum dengan DSKP rasmi. Selebihnya ditanda "Pengayaan".
+- Universiti: USM EEM343 Robotics, daripada ringkasan carian sahaja. Topik yang tiada dalam ringkasan itu ditanda "Topik umum kursus robotik".
+- Nombor motor, geseran, penderia dan beban dalam simulasi ialah nilai contoh.
+- Ujian: `__tr.buka(pelajaran, langkah)` kemudian `__tr.auto()`.

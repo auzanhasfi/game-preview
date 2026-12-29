@@ -32,6 +32,7 @@ const T=[
 ['kaca-warna','Tingkap Kaca Warna','Translasi, pantulan, putaran dan simetri','Tingkatan 2',3,'Matematik'],
 ['pokok-minum', 'Bagaimana Pokok Minum', 'Xilem, fotosintesis, stoma dan buih oksigen', 'Tahun 4, Tingkatan 3', 4,'Sains'],
 ['kemandirian-haiwan', 'Haiwan Bertahan Hidup', 'Sisik, penyamaran, gurun dan telur', 'Tahun 5', 4,'Sains'],
+['tangan-robot','Tangan Robot ORCA','Sendi, tendon, kawalan dan atur cara. Aras sekolah dan universiti','Tingkatan 2, Tingkatan 3',3,'RBT'],
 ['tulang-dan-otot','Tulang dan Otot','Lukis dengan kapur, rangka 3D bergerak. Aras sekolah dan universiti','Tahun 5, Tingkatan 4',3,'Sains'],
 ['rangka-otot', 'Rangka dan Otot', 'Tulang, sendi dan pasangan otot', 'Tahun 5', 3,'Sains'],
 ['sistem-saraf', 'Saraf', 'Neuron, refleks dan masa tindak balas', 'Tahun 6, Tingkatan 3', 4,'Sains'],
