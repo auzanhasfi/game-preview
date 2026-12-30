@@ -85,10 +85,9 @@ function grid(){
   });
   document.getElementById('grid').innerHTML = list.length ? list.map(function(i){
     return '<a class="card" href="'+i.path+'"><div class="thumb"><img src="'+i.img+'" alt="" loading="lazy" width="800" height="500">'+
-      '<span class="kat">'+esc(NAMA[i.kat]||i.kat)+'</span>'+
       '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>'+
       '<div class="body"><h2>'+esc(i.n)+'</h2><p class="topik">'+esc(i.topik)+'</p>'+
-      '<div class="chips"><span class="chip">'+esc(i.mapel)+'</span><span class="chip">'+esc(i.jenjang)+'</span></div></div></a>';
+      '<div class="chips"><span class="chip">'+esc(i.mapel)+'</span><span class="chip">'+esc(i.jenjang)+'</span><span class="chip">'+esc(NAMA[i.kat]||i.kat)+'</span></div></div></a>';
   }).join('') : '<p class="empty">Tidak ada yang cocok. Coba kata lain.</p>';
 }
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;S.kat=b.dataset.k;tabs();grid()});
